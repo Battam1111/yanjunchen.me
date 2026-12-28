@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://yanjunchen.me/pages.xml
+Sitemap: https://yanjunchen.me/sitemap.xml
