@@ -40,11 +40,29 @@
     font-variant-numeric: tabular-nums;
   }
 
+  // The round "back to top" button sits in the corner, and at the end of the page there is no scrolling the footer out
+  // from under it. So the footer keeps clear of it: the counter has a line of its own on a phone, and where the page
+  // reaches into the corner on a wider screen, the room is left free.
+  @media (min-width: 760px) and (max-width: 1167.98px) {
+    .site-footer__inner {
+      padding-inline-end: calc(var(--space-4) + 40px + var(--space-2));
+    }
+  }
+
   @media (max-width: 759.98px) {
     .site-footer__inner {
       flex-direction: column;
       align-items: center;
+      padding-block-end: calc(var(--space-5) + var(--space-3));
       text-align: center;
+    }
+
+    .visit-counter:not([data-vc-hidden]) {
+      display: block;
+    }
+
+    .vc-dot {
+      display: none;
     }
   }
 

@@ -296,10 +296,17 @@ GoatCounter's own, unchanged, served from here (`assets/js/count.js`): the addre
 answered 4 of 34 probes in mainland China on 2026-12-26, and a page does not count as loaded until every script on it has
 come. The receiving end stays compatible with it (https://www.goatcounter.com/help/countjs-host). The footer number is
 fetched client-side from `https://battam1111.goatcounter.com/counter/TOTAL.json` and inlined as
-plain text (no widget border). Dashboard: https://battam1111.goatcounter.com/ . The counter is
-**unique sessions** (same IP+UA within 8h = 1), not raw pageviews. Requires "Allow adding visitor
-counts on your website" enabled in GoatCounter site settings. Since 2026-12-26 the total also contains the events of
-the crayon line and the films (section 5): GoatCounter adds every path up, events included.
+plain text (no widget border). Dashboard: https://battam1111.goatcounter.com/ . A **visit** is somebody opening a page: the
+same browser at the same network address opening it again adds nothing until it has been away for 8 hours, another page adds
+one (https://www.goatcounter.com/help/sessions). So it counts neither people nor page loads, and it leaves out known robots,
+browsers driven by a program and readers whose ad blocker stops goatcounter.com. To leave a browser of your own out, open
+`https://yanjunchen.me/#toggle-goatcounter` in it once (a second time puts it back in). Requires "Allow adding visitor
+counts on your website" enabled in GoatCounter site settings.
+
+Since 2026-12-26 the total also contains the events of the crayon line, the films and the games (section 5): GoatCounter adds
+every path up, events included. About half of a day's growth is events, so the footer says "visits and interactions". The
+public counter takes `?start=` and `?end=` (days in UTC), so any past day can be read; it keeps each answer for four hours
+and often longer, by path and days.
 
 **Where readers come from.** The apps of most platforms do not say, so the link does: put `?ref=x` behind any address
 of the site (before a `#`), with a word of its own for each platform. `site.js` counts it once, as the event `from-x`, and

@@ -16,12 +16,13 @@
       {% if site.goatcounter_username and site.goatcounter_username != "" and site.goatcounter_show_counter %}
         {%- comment -%}
           The visit counter: assets/js/site.js fetches GoatCounter's public total and writes the plain number in;
-          it stays hidden (data-vc-hidden) until then, and for good if the fetch fails.
+          it stays hidden (data-vc-hidden) until then, and for good if the fetch fails. That total holds the visits and
+          what readers did with the line, the films and the games (DEVELOPMENT.md, section 8), so the words say both.
         {%- endcomment -%}
-        <span class="visit-counter" aria-label="Total unique visitors" data-vc-hidden data-vc-source="https://{{ site.goatcounter_username }}.goatcounter.com/counter/TOTAL.json">
-          <span lang="en">·&nbsp;</span><span lang="zh">·&nbsp;</span><span lang="ja">·&nbsp;</span>
+        <span class="visit-counter" data-vc-hidden data-vc-source="https://{{ site.goatcounter_username }}.goatcounter.com/counter/TOTAL.json">
+          <span class="vc-dot">·&nbsp;</span>
           <span class="vc-count" data-vc-count></span>
-          <span class="vc-unit" lang="en">&nbsp;views</span><span class="vc-unit" lang="zh">&nbsp;次访问</span><span class="vc-unit" lang="ja">&nbsp;回</span>
+          <span class="vc-unit" lang="en">&nbsp;visits and interactions</span><span class="vc-unit" lang="zh">&nbsp;次访问和互动</span><span class="vc-unit" lang="ja">&nbsp;回の訪問と操作</span>
         </span>
       {% endif %}
     </p>
