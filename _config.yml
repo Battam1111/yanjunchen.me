@@ -57,7 +57,7 @@ exclude_from_localization: ["assets", "CNAME", "robots.txt", "sitemap.xml", "fee
 parallel_localization: false
 icon: favicon.svg   # the agent of the crayon line, the same mark as in the bar (al-folio prepends assets/img/ automatically)
 
-url: https://yanjunchen.me # until 2026-12-28 battam1111.github.io, where every page now leads here (DEVELOPMENT.md section 1)
+url: https://yanjunchen.me # until 2026-12-28 battam1111.github.io, where every page now leads here (DEVELOPMENT.md section 2)
 baseurl: "" # personal site — leave empty
 last_updated: true # show last updated date in footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
@@ -93,7 +93,7 @@ goatcounter_username: battam1111       # e.g. battam1111 (without .goatcounter.c
 goatcounter_show_counter: true        # set true to display a discrete visit counter in the footer
 
 # For Google Search Console, see https://support.google.com/webmasters/answer/9008080?hl=en#meta_tag_verification&zippy=%2Chtml-tag
-google_site_verification: scxGXudtC95e-B0Fh_9REfoWQb_5B364DgFSjnDAwUY # Google Search Console, URL-prefix property https://battam1111.github.io/
+google_site_verification: scxGXudtC95e-B0Fh_9REfoWQb_5B364DgFSjnDAwUY # Google Search Console, for the old address: its home page takes this tag from ours. The domain itself is proved by a DNS record
 bing_site_verification: DB9366C57C5757063B5011E912343CAA # Bing Webmaster Tools (also feeds DuckDuckGo and some AI search)
 
 # -----------------------------------------------------------------------------

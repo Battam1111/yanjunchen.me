@@ -16,7 +16,7 @@ I do not mean reading for pleasure or picking something up out of interest. I me
 
 ## Learning is a compromise
 
-In [Taken to the End, Big Bench Is Compressing the World in Reverse](/blog/2026/big-bench-world-compression/) I made a point that is worth picking up again. People treat lifelong learning as something lofty, and we half-consciously assume AI should be the same: living its life while rewriting the weights in its own head through continual learning. Look at it from another angle, though, and the reason humans must keep learning turns out to be a compromise.
+In [Benchmark Everything, and You Compress the World in Reverse](/blog/2026/big-bench-world-compression/) I made a point that is worth picking up again. People treat lifelong learning as something lofty, and we half-consciously assume AI should be the same: living its life while rewriting the weights in its own head through continual learning. Look at it from another angle, though, and the reason humans must keep learning turns out to be a compromise.
 
 Our lives are finite, and one brain can hold only so much; we are born unable to know everything. The world we face is enormous, so we spend a long time stuffing it in bit by bit, slowly carving what we meet again and again into our neural connections. That cost is hard to shorten, and it cannot be copied to anyone else. Even if someone spends ten years mastering a field, the next newcomer still has to start again from page one.
 

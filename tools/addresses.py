@@ -8,11 +8,6 @@
 #   the page it opens, and tells it which short address the reader came by (assets/js/site.js counts that). It may also
 #   lead to a file, or away from this site; a film without an essay has one by itself, under its own name. A shortening
 #   service would do the same from an address that is not ours, and every link given out would end with it.
-#   The list of pages, under a second name. Google never read /sitemap.xml of this site ("Couldn't fetch" from 2026-09-29
-#   to 2026-12-27), as on many sites of GitHub Pages. Some got theirs read once the same file had another name or was a
-#   plain list (https://github.com/orgs/community/discussions/199426); as far as they say, all of those had a domain of
-#   their own, so on github.io this is a try. robots.txt names pages.xml, the same file, and pages.txt is the plain list.
-#   sitemap.xml stays: Bing reads it, and so do our own tools. New pages reach Google by asking for each of them.
 #
 #   python tools/addresses.py _site
 import json
@@ -117,12 +112,7 @@ def main():
         spot(site, "moved.tsv", old, new).write_text(PAGE.format(to=escape(HOST + new), host=HOST), encoding="utf-8", newline="\n")
     for name, to in brief:
         spot(site, "short.tsv", f"/{name}/", to.partition("#")[0]).write_text(short(site, name, to), encoding="utf-8", newline="\n")
-    listed = (site / "sitemap.xml").read_text(encoding="utf-8")
-    (site / "pages.xml").write_text(listed, encoding="utf-8", newline="\n")
-    urls = re.findall(r"<loc>([^<]+)</loc>", listed)
-    (site / "pages.txt").write_text("\n".join(urls) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(moved)} old addresses lead to where their content is now, {len(brief)} short ones to their pages; "
-          f"{len(urls)} pages listed in pages.xml and pages.txt")
+    print(f"{len(moved)} old addresses lead to where their content is now, {len(brief)} short ones to their pages")
 
 
 if __name__ == "__main__":
