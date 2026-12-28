@@ -16,7 +16,7 @@ comes from it.
 them, change them, and use them for anything that is not commercial; schools and universities may use them too. Whoever
 gets a copy from you must get that address and this line with it:
 
-Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 
 ## The drawings, the characters, the films and the essays
 
@@ -36,4 +36,4 @@ The fonts, the counting script and the brand icons are under the licenses named 
 The rest is not licensed: the name Wonky Crayon (歪蜡笔), my portrait, my CV, what the pages say about me and my work,
 and the two figures taken from papers, which belong to the authors of those papers.
 
-For any other use, ask me first. My address is on [the home page](https://battam1111.github.io).
+For any other use, ask me first. My address is on [the home page](https://yanjunchen.me).

@@ -1,6 +1,6 @@
 # Yanjun Chen: Academic Homepage
 
-Source for **[battam1111.github.io](https://battam1111.github.io)**. A heavily customized fork of
+Source for **[yanjunchen.me](https://yanjunchen.me)**. A heavily customized fork of
 [al-folio](https://github.com/alshedivat/al-folio) (Jekyll), iterated across 20+ versions.
 
 > **Working on this repo? Read [DEVELOPMENT.md](DEVELOPMENT.md) first.** It is the architecture map:

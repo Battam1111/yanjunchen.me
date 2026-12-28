@@ -14,7 +14,7 @@ permissions:
 # halfway could leave gh-pages half pushed); a newer pending deploy replaces an older pending one.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.repository != 'Battam1111/battam1111.github.io' }}
+  cancel-in-progress: ${{ github.repository != 'Battam1111/yanjunchen.me' }}
 
 jobs:
   deploy:
@@ -80,7 +80,7 @@ jobs:
       # it: git sends what has changed since the last preview, so it is there in seconds (an artifact of the whole site
       # took a minute and a half to come down). The two steps after this one run in the public repo alone.
       - name: Hand over the preview 📦
-        if: github.repository != 'Battam1111/battam1111.github.io'
+        if: github.repository != 'Battam1111/yanjunchen.me'
         run: |
           cd _site
           git init -q -b built
@@ -89,7 +89,7 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" built
 
       - name: Deploy 🚀
-        if: github.repository == 'Battam1111/battam1111.github.io'
+        if: github.repository == 'Battam1111/yanjunchen.me'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
@@ -101,17 +101,17 @@ jobs:
       # GitHub Pages has published the new gh-pages commit before a crawler comes. It follows the real publish
       # time (about 80 s) instead of a fixed pause; after ten minutes without it the engines are told anyway.
       - name: Submit the sitemap URLs to IndexNow 🔎
-        if: github.repository == 'Battam1111/battam1111.github.io'
+        if: github.repository == 'Battam1111/yanjunchen.me'
         continue-on-error: true
         run: |
           for i in $(seq 1 60); do
-            if curl -s "https://battam1111.github.io/?v=$RANDOM$RANDOM" | grep -Eq "name=\"?version\"? content=\"?${GITHUB_SHA::8}"; then break; fi
+            if curl -s "https://yanjunchen.me/?v=$RANDOM$RANDOM" | grep -Eq "name=\"?version\"? content=\"?${GITHUB_SHA::8}"; then break; fi
             sleep 10
           done
           python3 - <<'EOF'
           import json, re, urllib.request
           key = "b7d3bf4ebb505c273f1876f024b317a2"
-          host = "battam1111.github.io"
+          host = "yanjunchen.me"
           urls = re.findall(r"<loc>([^<]+)</loc>", open("_site/sitemap.xml", encoding="utf-8").read())
           body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,

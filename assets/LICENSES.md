@@ -1,7 +1,7 @@
 # Third-party assets
 
 Everything else under `assets/` is the site's own, and not free for every use: its terms are in
-[LICENSE.md](https://github.com/Battam1111/battam1111.github.io/blob/main/LICENSE.md) of the repository.
+[LICENSE.md](https://github.com/Battam1111/yanjunchen.me/blob/main/LICENSE.md) of the repository.
 
 ## Fonts (`assets/fonts/`)
 

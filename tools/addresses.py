@@ -3,7 +3,7 @@
 #   Moved pages. An address that was public once stays in use: search engines and assistants keep old copies for months,
 #   and people keep links. Each line of moved.tsv (old address, tab, where its content is now) becomes a small page that
 #   names the new one and goes there at once. Give a page another address, or take one away: add a line there.
-#   Short addresses. battam1111.github.io/smart opens the essay in the reader's own language, for where a link cannot be
+#   Short addresses. yanjunchen.me/smart opens the essay in the reader's own language, for where a link cannot be
 #   clicked and has to be typed. Each line of short.tsv becomes a small page that carries the title and the share card of
 #   the page it opens, and tells it which short address the reader came by (assets/js/site.js counts that). It may also
 #   lead to a file, or away from this site; a film without an essay has one by itself, under its own name. A shortening
@@ -22,7 +22,7 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).parent
-HOST = "https://battam1111.github.io"
+HOST = "https://yanjunchen.me"
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>

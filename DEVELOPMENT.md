@@ -1,4 +1,4 @@
-# DEVELOPMENT — battam1111.github.io
+# DEVELOPMENT — yanjunchen.me
 
 Internal architecture map and working guide. **Not published** (listed in `_config.yml`
 `exclude`). Read this first before changing anything. It exists so a fresh session (human
@@ -43,12 +43,19 @@ push to main
   -> tools/check_site.py fails the build on what has been live before: an empty link, a wrong-way opening quote, what
      makes a page slow, and three more (they are listed at its top)
   -> JamesIves/github-pages-deploy-action publishes _site/ to the gh-pages branch
-  -> GitHub Pages serves gh-pages at https://battam1111.github.io
+  -> GitHub Pages serves gh-pages at https://yanjunchen.me
 ```
+
+**The domain.** `yanjunchen.me` since 2026-12-28, registered at Dynadot, renewed by itself. Its records, kept at Dynadot:
+the four A and four AAAA addresses of GitHub Pages for the bare name, `www` as a CNAME to `battam1111.github.io`, and the
+TXT record by which Google knows the owner. `CNAME` at the root of this repo ties the name to this site; a deploy without
+that file would untie it. Before that the site was the account's own, `battam1111.github.io`, in the repo of that name.
+That repo now holds one small page per old address, which leads to the same address here with all that stood behind it. The
+domain was not set on the old site itself, because the other project pages of the account would have moved under this name.
 
 Watch a run: `gh run watch --exit-status <id>`. The **Deploy** step occasionally fails on a
 GitHub Pages auth hiccup; re-run with `gh run rerun <id> --failed`. Push over HTTPS, not SSH
-(SSH is flaky here): `git push https://github.com/Battam1111/battam1111.github.io.git main`.
+(SSH is flaky here): `git push https://github.com/Battam1111/yanjunchen.me.git main`.
 
 The live `/` URL is **Fastly-cached**; to confirm a fresh deploy, fetch `/index.html` (bypasses
 the `/` edge cache) or append a cache-buster query. The site is live once its page says
@@ -103,7 +110,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `_plugins/lang-blocks.rb` | Keeps only the build's own language in each page and in each post body (section 6). |
 | `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). The build also serves it as `pages.xml`, and as the plain list `pages.txt`: Google never managed to read `/sitemap.xml` here (`tools/addresses.py`). |
 | `tools/moved.tsv` | The addresses this site once had and where their content is now, one per line; the build makes a page at each that leads there (`tools/addresses.py`). Give a page another address, or take one away: add a line. |
-| `tools/short.tsv` | The short addresses, `battam1111.github.io/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`), or a file, or a page elsewhere. A film with an essay needs one, and the build stops without it; a film that leads elsewhere has one under its own name (`/c3`, `/vmaxrl`). |
+| `tools/short.tsv` | The short addresses, `yanjunchen.me/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`), or a file, or a page elsewhere. A film with an essay needs one, and the build stops without it; a film that leads elsewhere has one under its own name (`/c3`, `/vmaxrl`). |
 | `tools/cv/` | The CV->PDF pipeline (see section 7). Source, run manually; not part of the Jekyll build. |
 | `_data/socials.yml` | Email, ORCID, Scholar, GitHub, X. |
 | `_bibliography/papers.bib` | Real publications. |
