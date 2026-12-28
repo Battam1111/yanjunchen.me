@@ -9,7 +9,7 @@
 #               always the reader's own: a shared ground carries none)
 #   line.small, line.small_bent   the same line as a figure in Crooked Environments, Crooked Agents
 #   line.js     the status line, said by the dot itself: {n} tries so far, {m} the last tries looked at, {k} how many of
-#               them reached the flag
+#               them reached the flag; brag goes with the link to a ground the reader drew
 #   line.js.turn   the game "your turn" (assets/js/games/turn.js). door is the way in; {a} the reader's points, {b} the dot's;
 #               {c} how often the reader touched the coin, {d} the dot; end what happened; put who put the coin down (mine: the
 #               site's owner; yours: the reader, who had dropped it on the line; friends: whoever sent the link), for whoever
@@ -183,6 +183,7 @@ en:
       mine: "Try {n}. I can cross the ground you drew."
       share: "Send it to someone"
       copied: "Link copied"
+      brag: "I drew this ground, and the blue dot taught itself to cross it. Want to watch it learn?"
       turn:
         door: "Your turn"
         left: "Push left"
@@ -428,6 +429,7 @@ zh:
       mine: "试了 {n} 次，你画的地面我会走了"
       share: "发给别人试试"
       copied: "链接已复制"
+      brag: "这块地面是我画的，蓝点自己学会走了。你来看它学一遍？"
       turn:
         door: "换你来"
         left: "往左推"
@@ -673,6 +675,7 @@ ja:
       mine: "{n} 回目。あなたの地面、もう越えられます"
       share: "だれかに送る"
       copied: "リンクをコピーしました"
+      brag: "この地面は私が描きました。青い丸が自分で渡り方を覚えたので、見てみませんか？"
       turn:
         door: "交代する"
         left: "左に押す"

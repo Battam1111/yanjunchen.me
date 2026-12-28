@@ -103,6 +103,20 @@ if (window.Crayon) window.LineKit = (({ studio, CAST, clamp, lerp, seg, hash, E 
   // The games (assets/js/games) are fetched when somebody asks for one: `src` names what they share and then the game itself.
   const fetchGame = async (name, src) => { if (!window.LineGames?.[name]) await Promise.all(src.split(' ').filter(u => !window.GameKit || !u.includes('/kit.js')).map(u => new Promise((ok, no) => { const c = document.createElement('script'); c.async = false; c.src = u; c.onload = ok; c.onerror = no; document.head.append(c); }))); return window.LineGames[name]; };
 
+  // ---------- A link handed on ----------
+  // By the phone's own sheet, elsewhere by copying. The line about it and the address go as one piece of text: given apart,
+  // as `text` and `url`, an iPhone hands over two things, and WeChat sent the words and kept the address as a nameless file of
+  // 134 bytes (2026-12-28). Where the sheet fails they are copied, and the old way in the browsers inside apps that have no
+  // clipboard. True once they are on their way; the button says so when they were copied.
+  async function handOn(b, words, { copied, label }) {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) try { await navigator.share({ text: words }); return true; } catch (e) { if (e.name === 'AbortError') return false; /* the reader closed the sheet */ }
+    try { await navigator.clipboard.writeText(words); } catch (e) {
+      const box = Object.assign(document.createElement('textarea'), { value: words, readOnly: true }); box.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.append(box);
+      box.select(); box.setSelectionRange(0, words.length); const ok = document.execCommand('copy'); box.remove(); if (!ok) return false;
+    }
+    b.textContent = copied; setTimeout(() => { b.textContent = label; }, 2400); return true;
+  }
+
   // ---------- Canvases ----------
   const NAMES = ['line', 'faint', 'body', 'eye', 'hot', 'agent', 'dark', 'paper', 'moss', 'leaf', 'shell', 'sun'], sheets = new Set(), todo = new Set(); let raf = 0;
   const next = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -134,7 +148,7 @@ if (window.Crayon) window.LineKit = (({ studio, CAST, clamp, lerp, seg, hash, E 
   new MutationObserver(redo).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   // While the page is scrolling nobody starts to act: that would be drawing just when the browser has its hands full.
   let rolled = -1e9; addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true }); const calmly = f => { const d = 160 - (performance.now() - rolled); if (d > 0) setTimeout(calmly, d + 20, f); else f(); };
-  Object.assign(window.LineKit, { Sheet, scene, puff, tell }); // figs.js draws the figures of an essay on these, and assets/js/games the games
+  Object.assign(window.LineKit, { Sheet, scene, puff, tell, handOn }); // figs.js draws the figures of an essay on these, and assets/js/games the games
 
   // ---------- A character on its stretch of the line: <canvas data-who="crowd">. Without a name, the line alone ----------
   const ACT = 2.2;
@@ -295,7 +309,7 @@ if (window.Crayon) window.LineKit = (({ studio, CAST, clamp, lerp, seg, hash, E 
       take() { w.place(null); st = w.spawn(); mode = 'try'; clock = 1.6; ever = false; },
       over() { w.forget(); st = w.spawn(); mode = 'try'; clock = 0; ever = false; },
       how(b) { const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); q('[data-how]').hidden = !on; },
-      async share(b) { const u = new URL(location.href); u.hash = 'ground=' + w.pack(); try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: document.title, url: u.href }); else { await navigator.clipboard.writeText(u.href); b.textContent = T.copied; setTimeout(() => { b.textContent = T.share; }, 2400); } tell('line-share'); } catch (e) { /* the reader closed the sheet */ } },
+      async share(b) { const u = new URL(location.href); u.hash = 'ground=' + w.pack(); if (await handOn(b, T.brag + '\n' + u.href, { copied: T.copied, label: T.share })) tell('line-share'); },
       // The reader takes the dot's place. The game arrives when it is asked for, and draws on this canvas until it is put away.
       turn() { if (door && door.isConnected) enter('turn', door); },
     };

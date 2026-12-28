@@ -108,7 +108,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `_includes/metadata.liquid` | SEO: absolute-URL OpenGraph, `summary_large_image` Twitter card, a share card found by the page's name (`assets/og/<slug>.<lang>.jpg`), homepage **Person** JSON-LD (affiliation/alumniOf/jobTitle/knowsAbout/sameAs), per-page and per-language titles and descriptions. |
 | `_plugins/read-time.rb` | The minutes an essay takes to read, counted before anything is rendered, so every page shows the same number. |
 | `_plugins/lang-blocks.rb` | Keeps only the build's own language in each page and in each post body (section 6). |
-| `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). The build also serves it as `pages.xml`, and as the plain list `pages.txt`: Google never managed to read `/sitemap.xml` here (`tools/addresses.py`). |
+| `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). Google could not fetch it in the three months the site stood at `github.io`, under any of three names, and read it nine minutes after it was handed in at the site's own domain. |
 | `tools/moved.tsv` | The addresses this site once had and where their content is now, one per line; the build makes a page at each that leads there (`tools/addresses.py`). Give a page another address, or take one away: add a line. |
 | `tools/short.tsv` | The short addresses, `yanjunchen.me/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`), or a file, or a page elsewhere. A film with an essay needs one, and the build stops without it; a film that leads elsewhere has one under its own name (`/c3`, `/vmaxrl`). |
 | `tools/cv/` | The CV->PDF pipeline (see section 7). Source, run manually; not part of the Jekyll build. |
@@ -339,6 +339,9 @@ it (`count.js` counts under the canonical address). Who comes by a short address
   language links and the theme button carry none.
 - **Header CSP** (`head.liquid`): `'self'`, and GoatCounter for the count and the footer number. Nothing else is loaded
   from anywhere else, and `tools/check_site.py` stops a build whose pages ask for a script of somebody else's server.
+- **A link is handed on as one piece of text**, the line about it and the address together, and only by `handOn` in
+  `line.js`. `navigator.share({ text, url })` makes two things of them on an iPhone, and WeChat sends the text and keeps the
+  address as a nameless file of 134 bytes (a reader's friends got one on 2026-12-28).
 - **Publication badges** (Altmetric, Dimensions, Scholar and InspireHEP counts) are no longer rendered or loaded:
   no entry of `papers.bib` uses them, and their scripts and images would need CSP exceptions.
 - **CRLF**: `.gitattributes` normalizes text to LF (`* text=auto eol=lf`). The repo is canonical-LF
@@ -426,12 +429,11 @@ Most names in this repo are not ours to choose. What fixes each of them:
   the date and the slug from the file name, and the slug is the note's address. Its Chinese and Japanese versions
   carry the same name under `_posts/zh/` and `_posts/ja/` (jekyll-polyglot).
 - **jekyll-scholar**: `_bibliography/papers.bib`.
-- **GitHub**: the repo's own name (`<user>.github.io` is what makes it the user site), `.github/workflows/`,
-  `README.md`, `LICENSE.md`, `.gitattributes`, `.gitignore`. GitHub labels the whole repo with the license whose bare text
+- **GitHub**: `CNAME` (it ties the domain to this site, section 2), `.github/workflows/`, `README.md`, `LICENSE.md`, `.gitattributes`, `.gitignore`. GitHub labels the whole repo with the license whose bare text
   it finds at the top, so the MIT text of al-folio is in `LICENSES/` (until 2026-12-27 it stood at the top, and
   everything here passed for MIT); `LICENSE.md` says which files are under which license. Whatever is added from somebody
   else goes into `assets/LICENSES.md`; the notice at the head of our scripts is put there by `tools/finish.py`.
-- **Crawlers**: `robots.txt`, `sitemap.xml`, its copies `pages.xml` and `pages.txt` (the names given to Google), and
+- **Crawlers**: `robots.txt`, `sitemap.xml` (the name given to Google and Bing), and
   `b7d3bf4ebb505c273f1876f024b317a2.txt` (the IndexNow key: the file has to carry the key as its name).
 - **Old addresses**: every address in `tools/moved.tsv`. Search engines and assistants keep old copies for months.
 - **Short addresses**: every name in `tools/short.tsv` that has been given out. People have it in films, posts and notes.
