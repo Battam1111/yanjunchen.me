@@ -1,5 +1,5 @@
 /*!
-Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 */
@@ -90,7 +90,7 @@ vec4 cray(sampler2D s, vec2 px, vec2 q, float k, vec3 w, float b){
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /*!
-Wonky Crayon, the two leads. Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Wonky Crayon, the two leads. Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/
 SPDX-License-Identifier: CC-BY-NC-ND-4.0
 */
@@ -159,7 +159,7 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /*!
-Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 */
@@ -227,7 +227,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec2 q=px*uK; vec4 a=cra
 })(window);
 
 /*!
-Wonky Crayon, the characters of the essays. Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Wonky Crayon, the characters of the essays. Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/
 SPDX-License-Identifier: CC-BY-NC-ND-4.0
 */
