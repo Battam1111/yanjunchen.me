@@ -13,6 +13,15 @@
 #          the one that is playing, in this order (_includes/films.liquid).
 #   line   one picture out of the essay, under its title on the home page: a scene or a quote, never a maxim.
 #   secs   how long each version is; tools/check_site.py holds the numbers on the pages against the files.
+- slug: ai-wont-carry-this-wok
+  who: wok
+  zh: 这锅，AI 不背！
+  en: AI won’t carry this wok
+  line:
+    zh: 对着一张随机数画的假图，它面不改色地写：「我们的方法最好」。
+    en: It looks at a figure made of random numbers and writes that our method is the best.
+    ja: 乱数で描いた偽の図を前に、顔色ひとつ変えず「私たちの手法が最も良い」と書く。
+  secs: { zh: 48, en: 54 }
 - slug: being-above-others
   who: crowd
   zh: 做人上人还有意义吗？

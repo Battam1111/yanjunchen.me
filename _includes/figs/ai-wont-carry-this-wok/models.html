@@ -1,0 +1,2 @@
+{%- comment -%} The names under the columns of the figures of this essay, one per model. {%- endcomment -%}
+<div class="wk-grid wk-names">{% for m in site.data.wok_runs.models %}<span><b>{{ m[0] | replace: "-", "-<wbr>" }}</b>{{ m[1] }}</span>{% endfor %}</div>

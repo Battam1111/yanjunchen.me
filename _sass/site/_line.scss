@@ -527,7 +527,7 @@
     overflow-wrap: anywhere;
   }
 
-  :root:lang(ja) :is(.shelf__title, .cinema h2, .paper-card__film strong) {
+  :root:lang(ja) :is(.shelf__title, .cinema h2, .paper-card__film strong, .post-content :is(h2, h3)) {
     word-break: auto-phrase;
   }
 

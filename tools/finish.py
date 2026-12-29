@@ -43,7 +43,8 @@ LATIN = {
     "newsreader-latin": ({"opsz": (18, 60)}, ["liga", "rvrn", "tnum"]),
     "jetbrains-mono-latin": ({"wght": (400, 500)}, []),  # without its ligatures, which weigh as much as the letters
 }
-CJK = {"noto-serif-sc-display": ("NotoSerifSC-SemiBold.ttf", "zh"), "noto-serif-jp-display": ("NotoSerifJP-SemiBold.ttf", "ja")}
+# face: its source, and the languages whose --font-display names it (_tokens.scss), the one it is for first
+CJK = {"noto-serif-sc-display": ("NotoSerifSC-SemiBold.ttf", ("zh", "en")), "noto-serif-jp-display": ("NotoSerifJP-SemiBold.ttf", ("ja",))}
 ASCII = {chr(i) for i in range(32, 127)}
 WIDE = re.compile(r"[\u2e80-\u2fdf\u3000-\u30ff\u3190-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]")
 
@@ -197,20 +198,20 @@ def main():
             source = SOURCES / f"{face}.woff2"
             chars = text & {chr(c) for c in TTFont(source).getBestCmap()}
             faces[face] = [(write(face, cut(source, chars | ASCII, SHAPING + features, axes), len(chars)), None)] if chars else []
-    for face, (source, own) in CJK.items():
-        everywhere = set().union(*(needs[p] for p in pages if lang(p) in (own, "en")), set("，。、：；！？（）「」『』《》〈〉【】・…ー—～"))
-        name = set().union(*(needs[p] for p in pages if lang(p) == "en")) if own == "zh" else set()
-        home = needs[root / own / "index.html"] - name
+    for face, (source, langs) in CJK.items():
+        everywhere = set().union(*(needs[p] for p in pages if lang(p) in langs), set("，。、：；！？（）「」『』《》〈〉【】・…ー—～"))
+        name = set().union(*(needs[p] for p in pages if lang(p) == "en")) if "en" in langs else set()
+        home = needs[root / langs[0] / "index.html"] - name
         faces[face] = [(write(f"{face}-{part}", cut(SOURCES / source, chars, SHAPING + ["palt", "vpal"]), len(chars)), chars) for part, chars in (("name", name), ("home", home), ("rest", everywhere - name - home)) if chars]
-    rules = []  # each @font-face as (its text, the characters it is for)
+    rules = []  # each @font-face as (its text, the characters it is for, the languages whose pages can use it; None: every page)
     for block in re.findall(r"@font-face\{[^}]*\}", css):
         face = re.search(r"/assets/fonts/([\w-]+)\.woff2", block)[1]
         for file, chars in faces[face]:
             rule = block.replace(f"{face}.woff2", file)
-            rules.append((re.sub(r"unicode-range:[^;}]*", "unicode-range:" + spread(chars), rule) if chars else rule, chars))
+            rules.append((re.sub(r"unicode-range:[^;}]*", "unicode-range:" + spread(chars), rule), chars, CJK[face][1]) if chars else (rule, None, None))
     css = re.sub(r"@font-face\{[^}]*\}", "", css)
     order = re.match(r"(?:@charset[^;]*;)?\s*@layer [\w, ]+;", css)[0]  # the order of the cascade layers stays the first thing said
-    whole = order + "".join(r for r, _ in rules) + css[len(order):]
+    whole = order + "".join(rule for rule, *_ in rules) + css[len(order):]
     (root / "assets" / "css" / "main.css").write_text(whole, encoding="utf-8")
 
     # ---------- Styles ----------
@@ -223,7 +224,7 @@ def main():
                 html = html.replace(f"/assets/fonts/{face}.woff2", f"/assets/fonts/{files[0][0]}")
         here = {c for a, b in re.findall(r'\sclass=(?:"([^"]*)"|([^\s">]+))', html) for c in (a or b).split()} | {"js"}  # "js" is put there before anything is drawn (head.liquid)
         known = here | said | set(re.findall(r"[\w-]+", html))
-        style = order + "".join(r for r, chars in rules if chars is None or chars & needs[p]) + pick(css[len(order):], lambda c: c <= here, rest=True)
+        style = order + "".join(rule for rule, chars, langs in rules if not chars or lang(p) in langs and chars & needs[p]) + pick(css[len(order):], lambda c: c <= here, rest=True)
         late = pick(css[len(order):], lambda c: c <= known and not c <= here)
         html = html.replace("</main>", f"</main><style>{late}</style>", 1)
         sizes.append(len(style))

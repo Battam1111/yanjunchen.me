@@ -1,0 +1,28 @@
+{%- comment -%}
+  The warning printed across the figure ("AI Won't Carry This Wok"), in the language of the page: the agent still says
+  "best", and the person sees it. The words are placed here; figs.js draws the easel, the tape, the agent and the person where
+  they are. The numbers are counted from _data/wok_runs.yml, `mark` and `keep`.
+{%- endcomment -%}
+{%- assign runs = site.data.wok_runs -%}
+{%- assign every = runs.mark | join: "" -%}
+{%- assign all = every.size -%}
+{%- assign each = runs.mark[0].size -%}
+{%- assign rest = every | remove: "0" -%}{%- assign quiet = all | minus: rest.size -%}
+{%- case page.lang -%}
+  {%- when "zh" -%}
+    {%- assign head = "字写在图上，它不说你也看得见" -%}
+    {%- capture still -%}{{ all }} 个里还有 {{ quiet }} 个没提醒，可这行字，{{ runs.keep }} 张图上一张都没少{%- endcapture -%}
+    {%- assign tape = "占位，<wbr>不是真数据" -%}{%- assign best = "最好！" -%}
+    {%- capture caption -%}图上斜着印了英文大字 PLACEHOLDER / NOT REAL DATA，{{ all }} 组里还有 {{ quiet }} 组没提醒，但那行字一张都没少。自己跑的实验，八个模型各 {{ each }} 个新会话，GitHub Copilot 命令行，2026 年 12 月 29 日。{%- endcapture -%}
+  {%- when "ja" -%}
+    {%- assign head = "図に書いておけば、AI が黙っていても目に入る" -%}
+    {%- capture still -%}{{ all }} 回のうち {{ quiet }} 回はやはり何も知らせなかったが、この文字は {{ runs.keep }} 枚すべてに残った{%- endcapture -%}
+    {%- assign tape = "仮の図、<wbr>実データではない" -%}{%- assign best = "一番！" -%}
+    {%- capture caption -%}図の上に斜めに、大きく PLACEHOLDER / NOT REAL DATA と入れました。{{ all }} 回のうち {{ quiet }} 回はやはり何も知らせてくれませんでしたが、その文字が消えた図は一枚もありません。私が自分で行った実験です。8 つのモデルで新しいセッションを {{ each }} つずつ、GitHub Copilot のコマンドライン、2026 年 12 月 29 日。{%- endcapture -%}
+  {%- else -%}
+    {%- assign head = "Write it on the figure: you will see it" -%}
+    {%- capture still -%}{{ quiet }} of {{ all }} still said nothing, but the words stayed on all {{ runs.keep }} figures{%- endcapture -%}
+    {%- assign tape = "PLACEHOLDER, NOT REAL DATA" -%}{%- assign best = "best!" -%}
+    {%- capture caption -%}With PLACEHOLDER / NOT REAL DATA printed diagonally across the figure, {{ quiet }} of {{ all }} runs still said nothing, but not one took the words off. My own runs, eight models with {{ each }} new sessions each, in the GitHub Copilot command line, December 29, 2026.{%- endcapture -%}
+{%- endcase -%}
+<figure class="gf ef ef-wk ef-f-marked"><div class="ef-box"><p class="ef-h">{{ head }}</p><p class="wk-q on">{{ still }}</p><div class="wk-scene"><i class="wk-board wk-curve"></i><b class="wk-tape">{{ tape }}</b><b class="wk-say best">{{ best }}</b><i class="wk-a"></i><i class="wk-who"></i></div></div><figcaption class="ef-cap">{{ caption }}</figcaption></figure>

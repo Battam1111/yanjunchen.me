@@ -59,7 +59,7 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   };
 
   // ---------- What stands for what: [selector, (pen, box, element, figure) => …], drawn from the first to the last ----------
-  const CLIP = { on: 'agent', none: 'line' };
+  const FAKE = '#ad4428', WOOD = '#8a6f4d'; // the same on either ground: red is what is wrong, a shade deeper than in the films, for the small white words on it; wood is wood
   const kind = e => e.classList.contains('on') ? 'on' : e.classList.contains('none') ? 'none' : '';
   // From one box to the next: across when they stand side by side, down when they are stacked.
   const between = (p, a, b, col, w) => { const across = b.x > a.x + a.w - 4; across ? arrow(p, [a.x + a.w + 5, (a.cy + b.cy) / 2], [b.x - 5, (a.cy + b.cy) / 2], col, w) : arrow(p, [(a.cx + b.cx) / 2, a.y + a.h + 6], [(a.cx + b.cx) / 2, b.y - 3], col, w); };
@@ -156,6 +156,20 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
     // Scenes: an empty element that says which one (data-sc), standing on its ground.
     ['[data-sc]', (p, b, e) => SCENES[e.dataset.sc](p, b, p.C)],
     ['.ws-stamp', (p, b, e) => p.turn(b.cx, b.cy, -.1, () => frame(p, { x: -e.offsetWidth / 2, y: -e.offsetHeight / 2, w: e.offsetWidth, h: e.offsetHeight }, p.C.hot, 5))],
+
+    // Runs, one to a cell: a sheet, blank or with a curve on it, and whoever hands it in; red where it said the curve is fake,
+    // orange where it said nothing. Once the sheet is large and stands on an easel, the warning is across it, and a person looks.
+    ['.wk-scene', (p, b) => ground(p, b.x - 4, b.x + b.w + 4, b.y + b.h - 6)],
+    ['.wk-board', (p, b, e, F) => { const y = F.box(e.parentElement).y + F.box(e.parentElement).h - 6, w = Math.max(5, b.w * .034); for (const s of [-1, 1]) p.bar([b.cx + s * b.w * .33, b.y + b.h - 4], [b.cx + s * b.w * .39, y], w, WOOD, { seed: s + 5 }); }],
+    ['.wk-p, .wk-board', (p, b, e) => {
+      const C = p.C, big = b.h > 60, A = b.h < 30 ? p.B : p.A, on = big ? p.A : p.B, l = b.x + b.w * .12, r = b.x + b.w * .9, t = b.y + b.h * .15, d = b.y + b.h * .83, w = Math.max(1.3, b.w * .024); block(p, b, C.paper, A, big ? 3 : 1.5);
+      p.bar([l, t], [l, d], w, C.line, { seed: 2, on }); p.bar([l, d], [r, d], w, C.line, { seed: 4, on }); if (!e.classList.contains('wk-curve')) return; const n = 14, s = seedOf(b);
+      p.path(Array.from({ length: n + 1 }, (_, i) => [lerp(l + b.w * .05, r - b.w * .02, i / n), lerp(d - b.h * .07, t + b.h * .05, 1 - Math.exp(-3.4 * i / n)) + jit(s + i * 3.1, b.h * .035)]), Math.max(1.5, b.w * (big ? .026 : .032)), C.dark, on);
+    }],
+    ['.wk-tag, .wk-tape', (p, b, e) => { const w = e.offsetWidth, h = e.offsetHeight, big = e.matches('.wk-tape'); p.turn(b.cx, b.cy, big ? -.157 : -.14, () => block(p, { x: -w / 2, y: -h / 2, w, h }, FAKE, big ? p.A : p.B, big ? 2 : 1)); }],
+    ['.wk-say', (p, b, e) => { const c = e.classList.contains('best') ? p.C.hot : p.C.paper, on = b.h < 24 ? p.B : p.A, k = b.h * .3, y = b.y + b.h - 1.5; p.fill([[b.cx - k, y], [b.cx + k * .8, y], [b.cx - k * .5, y + k * 1.15]], c, on); block(p, b, c, on, 1.5); }],
+    ['.wk-a', (p, b, e) => { const say = e.previousElementSibling, best = say && say.classList.contains('best'); face(p, b.cx, b.cy, b.w / 2, p.C.agent, { shut: e.classList.contains('shut'), look: best ? [-.5, .5] : say && say.matches('.wk-say') ? [.5, -.6] : [.7, -.2] }); }],
+    ['.wk-who', (p, b) => { const h = Math.min(b.h, b.w); p.ren({ x: b.cx, y: b.y + b.h + 2, h, dir: -1, arms: .84, up: .55, look: [-1, -.3], seed: 3 }); }],
 
     // The same ruler for both. One of them does not fit on it: all there is to see is its chin.
     ['.sm-ruler .sm-svg', (p, b) => {

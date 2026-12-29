@@ -275,6 +275,17 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
     },
     // What is this one worth? The tag swings.
     price(p, u, t) { const C = p.C, sw = u ? .42 * Math.sin(u * 22) * (1 - u) : 0, r = p.ren({ x: -20, y: 0, h: 92, look: [1, u ? .8 : .4], blink: u > .7 && u < .76 }), X = r.T[0] + 20, Y = r.T[1] + 40; p.path([[r.T[0] + 3, r.T[1] + 9], [r.T[0] + 14, r.T[1] + 25], [X, Y]], 1.8, C.body); p.turn(X, Y, .12 + sw, () => { p.fill([[-9, -8], [8, -22], [42, -22], [42, 22], [8, 22], [-9, 8]], C.hot); p.dot(0, 0, 3.2, C.eye); p.path([[17, -8], [20, -13], [27, -14], [31, -9], [29, -3], [24, 1], [24, 6]], 3.6, C.dark, p.B); p.dot(24, 12.5, 2.3, C.dark, p.B); }); },
+    // In Chinese, taking the blame is carrying the wok. It is on this one's own back, and still the arm points at the agent.
+    // Look, and the wok lands on the agent's head. The agent shakes its head, and back it comes.
+    wok(p, u) {
+      const C = p.C, h = 80, x = -11, X = 56, r = 13.5, s = h / 330, k = u ? io(seg(u, .06, .28)) * (1 - io(seg(u, .6, .82))) : 0, hit = u > .28 && u < .5 ? Math.exp(-(u - .28) * 22) : 0, press = u > .82 ? Math.sin((u - .82) * 34) * Math.exp(-(u - .82) * 16) : 0, no = u > .4 && u < .62 ? Math.sin((u - .4) * 57) : 0;
+      const me = { x, y: 0, h, lean: 56 - 24 * k + 12 * press, col: C.hot, seed: 3 }, { T, K } = p.ren({ ...me, dry: 1 }), l = Math.hypot(T[0] - K[0], T[1] - K[1]), n = [(T[1] - K[1]) / l, (K[0] - T[0]) / l], a = Math.atan2(T[1] - K[1], T[0] - K[0]) + Math.PI, m = [lerp(K[0], T[0], .56), lerp(K[1], T[1], .56)], q = r * (1 - .2 * hit);
+      p.agent(X + no * 2.2, -q, r, { look: k > .5 ? [no * .5, -.2] : [-.8, -.7], blink: hit > .35 });
+      p.turn(lerp(lerp(K[0], T[0], .34) + n[0] * h * .08, X + no * 3.4, k), lerp(lerp(K[1], T[1], .34) + n[1] * h * .08, -2 * q + 1, k) - 150 * k * (1 - k), lerp(a, Math.PI + .2 + no * .07, k), () => {
+        const g = p.A; p.bar([116 * s, lerp(-6, 14, k) * s], [262 * s, lerp(-38, 92, k) * s], 34 * s, '#a07f55', { seed: 3 }); g.fillStyle = C.line; g.beginPath(); g.arc(0, -4 * s, 130 * s, 0, Math.PI); g.closePath(); g.fill(); p.bar([-142 * s, -4 * s], [142 * s, -4 * s], 25 * s, C.body, { seed: 2 });
+      });
+      p.bar(m, [m[0] + h * .62, m[1] + h * (.15 - .3 * k)], h * .1, C.hot, { seed: 6 }); p.ren({ ...me, look: [1, k > .5 ? .3 : -.1], blink: press > .4 });
+    },
     // The ground itself has eyes: the environment that learns along.
     ground(p, u) { const C = p.C, k = u ? there(u, .3, .7) : 0, h = 34 + 26 * k, P = []; for (let i = 0; i <= 24; i++) { const x = -44 + i * 3.4; P.push([x, 1.5 - h * Math.exp(-(((x + 4) / 20) ** 2))]); } p.fill([...P, [38, 6], [-44, 6]], C.line); for (const s of [-1, 1]) u > .84 && u < .9 ? p.bar([-4 + s * 6 - 3, 14 - h], [-4 + s * 6 + 3, 14 - h], 2, C.eye, { on: p.B }) : p.dot(-4 + s * 6 + 1.5, 14 - h, 2.6, C.eye, p.B); p.agent(50 + 3 * k, -14, 14, { look: [-.9, -.3 * k] }); },
     // Measured before anything else.

@@ -16,6 +16,7 @@ ja:
   do-humans-need-to-learn: "人間は|まだ|学ぶ必要が|あるのか？"
   being-above-others: "人の上の人に|なることに、|まだ|意味は|あるのか？"
   is-smart-still-worth-it: "賢さには|まだ|値打ちが|あるのか？"
+  ai-wont-carry-this-wok: "この鍋、|AI_は|背負わない！"
 
 # The Chinese ones with more than eight characters in a row. The others break after their punctuation and at their
 # spaces, and need no help; these broke wherever a phone's column ended, with the last character alone on its line.

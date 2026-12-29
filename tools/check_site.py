@@ -140,7 +140,7 @@ def unbroken_title(html: str, language: str) -> str:
     return "" if plain.startswith(shown) else f"_data/title_breaks.yml says {shown!r}, the post says {plain!r}"
 
 
-HOME_KB = 200
+HOME_KB = 160  # on 2026-12-29 the English one needed 114, the Chinese 138, the Japanese 142
 HOMES = ("index.html", "zh/index.html", "ja/index.html")
 KINDS = ((r"(zh/|ja/)?index\.html", ["WebSite", "ProfilePage"]), (r"(zh/|ja/)?blog/\d{4}/[^/]+/index\.html", ["BlogPosting"]),
          (r".*", ["WebPage"]))

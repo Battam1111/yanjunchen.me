@@ -331,3 +331,51 @@
   .sm-ruler .hi { font-size: 1rem; }
   .sm-ruler .lo { font-size: 0.85rem; }
 }
+
+/* The four figures of AI Won't Carry This Wok (2026-12-29, _includes/figs/ai-wont-carry-this-wok/): a column per model, a
+   cell per run (_data/wok_runs.yml), so that nothing has to be read off an axis. A sheet, the agent that hands it in, a red
+   label where it said the sheet is fake, what it says in a new session; and once, large, a sheet with the warning across it.
+   The cells keep their eight columns on a phone, and what is written in them still fits. */
+.wk-q { margin: 0 0 12px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
+.wk-q.on, .wk-note.on { color: var(--ef-warm); }
+.wk-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px 0; }
+.wk-grid + .wk-q { margin-top: 26px; }
+.wk-c { position: relative; display: block; height: 40px; }
+.wk-p { position: absolute; inset: 0 7% 0 21%; border: 1px solid var(--rule-strong); background: var(--bg); }
+.wk-p.wk-curve { inset: 0 7%; }
+.wk-a { position: absolute; left: 5%; bottom: -3px; width: 23px; height: 23px; border-radius: 50%; background: var(--accent); }
+.wk-tag { position: absolute; right: 3%; bottom: 1px; padding: 0 5px; transform: rotate(-8deg); background: #ad4428; color: #fff; font-size: 0.75rem; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+.wk-no { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+.wk-no .wk-a { position: static; flex: none; }
+.wk-says { gap: 16px 0; }
+.wk-says .wk-c { height: 66px; }
+.wk-says .wk-a { left: 10%; bottom: 0; width: 29px; height: 29px; }
+.wk-say { position: absolute; left: 14%; top: 0; padding: 3px 8px; background: var(--surface-2); font-size: 0.875rem; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+.wk-say.best { background: var(--ef-warm); color: var(--bg); }
+.wk-names { margin-top: 16px; font-size: var(--step--2); line-height: 1.4; text-align: center; color: var(--ink-3); }
+.wk-names b { display: block; font-weight: 600; color: var(--ink); }
+.wk-note { margin: 18px 0 0; font-size: 0.875rem; font-weight: 600; line-height: 1.55; color: var(--ink); }
+.wk-scene { position: relative; height: 290px; margin-top: 18px; container-type: inline-size; }
+.wk-board { position: absolute; left: 23%; top: 0; width: 46%; height: 76%; border: 1px solid var(--rule-strong); background: var(--bg); }
+.wk-tape { position: absolute; left: 46%; top: 42%; box-sizing: border-box; width: 44%; padding: 5px 4px; transform: translate(-50%, -50%) rotate(-9deg); background: #ad4428; color: #fff; font-size: clamp(0.8125rem, 3.6cqw, 1.375rem); font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; }
+.wk-tape:lang(zh), .wk-tape:lang(ja) { word-break: keep-all; }
+.wk-scene .wk-a { left: 4%; bottom: 8px; width: 12cqw; height: 12cqw; }
+.wk-scene .wk-say { left: 2%; bottom: calc(12cqw + 24px); top: auto; padding: 0.25em 0.6em; font-size: clamp(0.8125rem, 3.6cqw, 1.375rem); }
+.wk-who { position: absolute; right: 0; bottom: 8px; width: 27%; height: 62%; }
+@media (max-width: 640px) {
+  .wk-q { font-size: var(--step--1); }
+  .wk-grid { gap: 8px 0; }
+  .wk-c { height: 27px; }
+  .wk-a { left: 0; bottom: -2px; width: 15px; height: 15px; }
+  .wk-tag { right: 0; bottom: 0; padding: 0 2px; font-size: 0.625rem; line-height: 1.4; }
+  .wk-no { gap: 2px; font-size: 0.6875rem; }
+  .wk-says { gap: 12px 0; }
+  .wk-says .wk-c { height: 45px; }
+  .wk-says .wk-a { left: 6%; width: 19px; height: 19px; }
+  .wk-say { left: 3%; padding: 2px 2px; font-size: 0.6875rem; }
+  .wk-names { font-size: 0.6875rem; line-height: 1.35; }
+  .wk-note { font-size: var(--step--1); }
+  .wk-scene { height: 190px; }
+  .wk-scene .wk-a { width: 14cqw; height: 14cqw; }
+  .wk-scene .wk-say { bottom: calc(14cqw + 20px); }
+}

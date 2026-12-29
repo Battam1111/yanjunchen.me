@@ -41,7 +41,7 @@
 #              read but is not open source: it is never called that, and stays out of the Open Source list of about.md
 #   read, paper, code   where a film leads; TITLE is replaced
 en:
-  min: N min read
+  min: N&nbsp;min&nbsp;read
   film: Film
   one_minute: One-minute film
   close: Close
@@ -287,7 +287,7 @@ en:
         brag: "Three teachers. One is right {a} of the time, one {b}, one {c}. Whose student gets to the flag?"
 
 zh:
-  min: 读 N 分钟
+  min: 读&nbsp;N&nbsp;分钟
   film: 短片
   one_minute: 一分钟短片
   close: 关闭
@@ -533,7 +533,7 @@ zh:
         brag: "三个老师，一个 {a} 准，一个 {b}，一个 {c}，各教一个学生走到旗子那里。你押谁？"
 
 ja:
-  min: N 分で読めます
+  min: N&nbsp;分で読めます
   film: 短編
   one_minute: 一分の短編（英語）
   close: 閉じる

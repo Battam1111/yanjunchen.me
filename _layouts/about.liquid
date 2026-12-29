@@ -162,7 +162,10 @@ layout: default
       {% endif %}
     </div>
 
-    {% comment %} The one marked home_feature first, then the others with a film, the newest first. {% endcomment %}
+    {% comment %}
+      The one marked home_feature first, then the others with a film, the newest first: eight of them, two full rows of
+      four on a wide screen and four of two on a phone. A new essay comes in and the oldest goes to /blog/, where all are.
+    {% endcomment %}
     <section class="home-section">
       <h2 class="section-title section-title--more">
         <span>{{ w.essays }}</span>
@@ -172,6 +175,7 @@ layout: default
         {% assign turn = 0 %}
         {% if featured %}{% include cast-cell.liquid post=featured turn=turn %}{% assign turn = 1 %}{% endif %}
         {% for post in site.posts %}
+          {% if turn == 8 %}{% break %}{% endif %}
           {% if post.home_feature %}{% continue %}{% endif %}
           {% assign film = site.data.films | where: 'slug', post.slug | first %}
           {% if film %}{% include cast-cell.liquid post=post turn=turn %}{% assign turn = turn | plus: 1 %}{% endif %}
