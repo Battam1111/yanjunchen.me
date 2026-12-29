@@ -286,6 +286,16 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
       });
       p.bar(m, [m[0] + h * .62, m[1] + h * (.15 - .3 * k)], h * .1, C.hot, { seed: 6 }); p.ren({ ...me, look: [1, k > .5 ? .3 : -.1], blink: press > .4 });
     },
+    // Not born yet: asleep inside an egg that is only a line. Look, and it wakes, knocks until the egg rocks, and looks
+    // back at you. Then it goes to sleep again.
+    unborn(p, u) {
+      const C = p.C, up = there(u, .16, .84), v = u - .26, a = v > 0 && v < .56 ? .16 * Math.sin(v * 36) * Math.exp(-v * 4.4) : 0, x = -a * 82, y = -24 - 19 * up, r = 18, shut = up < .45, P = []; for (let i = 0; i <= 26; i++) { const q = i / 26 * 2 * Math.PI - 1.1, s = Math.sin(q); P.push([Math.cos(q) * 38 * (1 + .14 * s), -52 + 51 * s]); }
+      p.turn(0, 0, a, () => {
+        p.path(P, 5.4, C.body); p.agent(x, y, r, { look: [.75, -.35], blink: u > .66 && u < .71, eyes: shut ? 0 : 1 }); if (shut) for (const s of [-1, 1]) p.path([[x + s * 6.8 - 3.8, y - 1.6], [x + s * 6.8, y + .8], [x + s * 6.8 + 3.8, y - 1.6]], 2.4, C.dark, p.B); // asleep: two lids
+        if (Math.abs(a) > .055) for (const k of [-1, 0, 1]) { const s = -Math.sign(a), X = s * (47 + 2 * Math.abs(k)), Y = -46 + k * 13; p.bar([X, Y], [X + s * 9, Y + k * 4], 3, C.hot, { seed: k + 3 }); } // a knock
+      });
+      if (shut) [[39, -84, 7.5], [49, -98, 9.5], [61, -114, 12]].forEach(([X, Y, s], i) => p.path([[X, Y], [X + s, Y - .5], [X + .5, Y + s], [X + s + .5, Y + s]], 2.3 + i * .4, C.line));
+    },
     // The ground itself has eyes: the environment that learns along.
     ground(p, u) { const C = p.C, k = u ? there(u, .3, .7) : 0, h = 34 + 26 * k, P = []; for (let i = 0; i <= 24; i++) { const x = -44 + i * 3.4; P.push([x, 1.5 - h * Math.exp(-(((x + 4) / 20) ** 2))]); } p.fill([...P, [38, 6], [-44, 6]], C.line); for (const s of [-1, 1]) u > .84 && u < .9 ? p.bar([-4 + s * 6 - 3, 14 - h], [-4 + s * 6 + 3, 14 - h], 2, C.eye, { on: p.B }) : p.dot(-4 + s * 6 + 1.5, 14 - h, 2.6, C.eye, p.B); p.agent(50 + 3 * k, -14, 14, { look: [-.9, -.3 * k] }); },
     // Measured before anything else.

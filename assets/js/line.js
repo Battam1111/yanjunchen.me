@@ -155,7 +155,7 @@ if (window.Crayon) window.LineKit = (({ studio, CAST, clamp, lerp, seg, hash, E 
   function cast(cv) {
     const who = CAST[cv.dataset.who], owner = cv.closest('[data-acts]') || cv; let act = false, from = 0, to = 1, rest = 0, now = 0; // the act runs from 0 to 1 and rests at 0; a game may stop it half way (hold) and let it go on later
     const s = new Sheet(cv, (p, t, S) => {
-      const k = Math.min(S.H / 142, S.W / 150), y = who ? S.H - 20 * k : S.H / 2, u = now = act && S.live ? clamp(from + t / ACT, 1e-4, to) : rest; if (!who || !who.own) p.flat(0, S.W, y); if (!who) return;
+      const k = Math.min(S.H / 142, S.W / 150), y = who ? S.H - 20 * k : S.H / 2, u = now = act && S.live ? clamp(from + t / ACT, 1e-4, to) : rest; if (!who || !(who.own || 'bare' in cv.dataset)) p.flat(0, S.W, y); if (!who) return; // data-bare: somebody else has drawn the ground
       for (const g of [p.A, p.B]) { g.translate(S.W / 2, y - 1.5); g.scale(k, k); } who(p, u < 1 ? u : 0, Math.floor(t * 15) / 15, S.W / 2 / k); if (act && u >= to) { act = false; rest = to < 1 ? to : 0; S.stop(); }
     });
     if (!who) return; const run = (a, b) => { from = a; to = b; if (still.matches) { rest = b < 1 ? b : 0; s.paint(); } else { act = true; s.stop(); s.play(); } };

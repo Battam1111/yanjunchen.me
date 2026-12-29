@@ -83,10 +83,11 @@
   {% comment %}
     The share card, 1200x630, as an ABSOLUTE URL (Twitter / Slack / OG validators reject relative paths). An essay has
     its own, assets/og/<slug>.<language>.jpg; one with a film has a Chinese and an English card only, so its Japanese
-    page takes the English one. Every other page takes the card of the home page. tools/check_site.py fails the build
-    when a page names a card that is not there.
+    page takes the English one. A page that writes `card: <name>` in its front matter has its own too, in all three
+    languages. Every other page takes the card of the home page. tools/check_site.py fails the build when a page names a
+    card that is not there.
   {% endcomment %}
-  {% assign card_name = 'home' %}
+  {% assign card_name = page.card | default: 'home' %}
   {% assign card_lang = site.active_lang %}
   {% if is_blog_post %}
     {% assign card_name = page.slug %}
@@ -118,7 +119,7 @@
   <meta property="og:image" content="{{ og_image_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{% if is_blog_post %}{{ page_title }}{% else %}{{ author_name }}: {{ site.description | strip_newlines | truncate: 120 }}{% endif %}">
+  <meta property="og:image:alt" content="{% if is_blog_post or page.card %}{{ page_title }}{% else %}{{ author_name }}: {{ site.description | strip_newlines | truncate: 120 }}{% endif %}">
   <meta property="og:locale" content="{{ site.active_lang | default: site.lang }}">
   {% if is_blog_post %}
     <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">

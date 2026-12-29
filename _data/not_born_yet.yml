@@ -1,0 +1,24 @@
+# The words round "Hello, I'm not born yet": its page (/not-born-yet/) and the door to it on the home page. What the dot says,
+# its keys, the words on the stage and the note under it come with the film: assets/not-born-yet/words_<language>.json.
+#   title        <wbr> is where it may break (the Japanese one, and the Chinese one on its page, break nowhere else); the
+#                title of the film is the same, there and in the front matter of _pages/not-born-yet.md
+#   door, meta   on the home page, under the title       lede   on the page, under the title       noscript   on the dark stage
+# They say what it shows and that it is a goal, and nothing else about the model.
+en:
+  title: Hello, I’m not born yet
+  door: A model that has yet to be trained says hello, in crayon. Wake it up, and interrupt it whenever you like.
+  meta: About a minute, with sound
+  lede: A model that has yet to be trained acts out, in crayon, what it is meant to become. It listens, looks, talks and works all at once, and you can interrupt it at any moment.
+  noscript: This one is drawn as it plays, so it needs JavaScript.
+zh:
+  title: 你好，<wbr>我还没出生
+  door: 一个还没训出来的模型，先用蜡笔跟你打个招呼。叫醒它，随时可以打断。
+  meta: 约一分钟，有声音
+  lede: 一个还没训出来的模型，先用蜡笔演给你看它该长成什么样：听、看、说、做，同时来，你随时可以打断它。
+  noscript: 这一支是一边放一边画的，要打开 JavaScript 才看得到。
+ja:
+  title: こんにちは。<wbr>まだ生まれて<wbr>いません
+  door: 学習前のAIモデルが、クレヨンの絵でごあいさつ。起こしたら、いつでも「止まって」を押してみてください。
+  meta: 約1分、音声は英語
+  lede: 学習前のAIモデルが、めざす姿をひと足先にクレヨン画で演じます。声を聞くのも、お椀を見るのも、話すのも、手を動かすのも、全部同時です。途中でいつでも「止まって」を押せます。
+  noscript: 再生しながら描く作品なので、JavaScript を有効にするとご覧になれます。

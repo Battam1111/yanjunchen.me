@@ -1,0 +1,14 @@
+{% comment %}
+  The door to /not-born-yet/ on the home page: the one who is not born yet, asleep in its egg on a line of its own, and what
+  it is. It comes after the papers and the code, so that what is done stands before what is still to come.
+{% endcomment %}
+{% assign nby = site.data.not_born_yet[site.active_lang] %}
+<section class="home-section nby-door" data-acts>
+  <canvas class="nby-door__line" data-line aria-hidden="true"></canvas>
+  <canvas class="nby-door__who" data-who="unborn" data-bare aria-hidden="true"></canvas>
+  <div class="nby-door__words">
+    <h2><a class="cast__title" href="{{ '/not-born-yet/' | relative_url }}">{{ nby.title }}</a></h2>
+    <p>{{ nby.door }}</p>
+    <p class="cast__meta">{{ nby.meta }}</p>
+  </div>
+</section>

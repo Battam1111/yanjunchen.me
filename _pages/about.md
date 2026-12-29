@@ -43,7 +43,7 @@ thesis: >
 # What he is working on now, as his own direction (never the topic of the internship). It names no particular method
 # and draws no contrast with what others do.
 now: >
-  <span lang="en">Working out how these environments can keep getting better with training. I am also going through every stage of making a model myself, from pretraining to RL.</span><span lang="zh">在琢磨这些环境怎样才能越训越好。模型从预训练到 RL 这一整条路，我正在亲手走一遍。</span><span lang="ja">こうした環境を、訓練とともにどう良くしていくかを探っています。事前学習から RL まで、モデルができるまでの全工程も、いま自分の手で通っています。</span>
+  <span lang="en">Working out how these environments can keep getting better with training. I am also going through <a href="/not-born-yet/">every stage of making a model</a> myself, from pretraining to RL.</span><span lang="zh">在琢磨这些环境怎样才能越训越好。<a href="/not-born-yet/">模型从预训练到 RL 这一整条路</a>，我正在亲手走一遍。</span><span lang="ja">こうした環境を、訓練とともにどう良くしていくかを探っています。事前学習から RL まで、<a href="/not-born-yet/">モデルができるまでの全工程</a>も、いま自分の手で通っています。</span>
 photo: prof_pic.jpg
 # The content platforms (the Chinese ones and YouTube), after the academic links of the first screen. WeChat has no
 # address, so it is text only. A label that reads the same in all three languages carries no lang spans.
