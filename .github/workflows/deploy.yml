@@ -71,6 +71,16 @@ jobs:
           fail: true
           args: --offline --root-dir ${{ github.workspace }}/_site --index-files index.html --no-progress '_site/**/*.html'
 
+      # Pages that came whole, each in a folder of its own with its own styles and scripts (_whole/<name>/): put beside the
+      # others byte for byte, after everything that changes or judges a page of the site. A name that is taken stops it.
+      - name: Pages that came whole 📄
+        run: |
+          for page in _whole/*/; do
+            name=$(basename "$page")
+            if [ -e "_site/$name" ]; then echo "/$name/ is a page of the site already"; exit 1; fi
+            cp -r "$page" "_site/$name"
+          done
+
       # Pages that lead from addresses this site once had to where their content is now, and the list of pages under the
       # name Google reads (tools/addresses.py says why). Last, so the checks above judge the pages of the site alone.
       - name: Old addresses and the list of pages 🧾

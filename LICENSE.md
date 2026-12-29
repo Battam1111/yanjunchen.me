@@ -31,6 +31,10 @@ so at their heads: they are under this license too, not under the one above.
 The fonts, the counting script and the brand icons are under the licenses named in
 [assets/LICENSES.md](assets/LICENSES.md).
 
+## Pages that came whole
+
+A page in `_whole/` says at its foot which of its parts may be used how; what it says there holds for it.
+
 ## Everything else
 
 The rest is not licensed: the name Wonky Crayon (歪蜡笔), my portrait, my CV, what the pages say about me and my work,
