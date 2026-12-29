@@ -299,7 +299,7 @@ const inn = (id, sub, late = 0, d = .34) => seg(at(id, sub), late, late + d);
 const chapterOf = id => ({ o: 'hi', b: 'hi', r: 'soup', a: 'soup', s: 'soup', x: 'soup', k: 'soup', z: 'end', e: 'end' })[id[0]];
 const SCENE = {};
 function sheetOfWishes() {
-  const t = at('z1') - .7; if (t < 0) return; const u = E.out3(seg(t, 0, .6)), x = -214, y = -300, z = Math.min(WORD.itemSize, ...WORD.items.map(s => 56500 / wide(s, 100))); f.save(); f.translate(0, -70 * (1 - u)); sheet(f, x, y, 716, 508, { sc: E.back(Math.max(.01, u)), rot: -.012, say: k => { txt(k, WORD.sheet, 0, -172, WORD.sheetSize, C.ink, { lw: 0 }); } }); f.restore();
+  const t = at('z1') - .7; if (t < 0) return; const u = E.out3(seg(t, 0, .6)), x = -214, y = -300 + Math.min(30, 1.8 * (legible(25) - 25)), z = Math.min(WORD.itemSize, ...WORD.items.map(s => 56500 / wide(s, 100))); f.save(); f.translate(0, -70 * (1 - u)); sheet(f, x, y, 716, 508, { sc: E.back(Math.max(.01, u)), rot: -.012, say: k => { txt(k, WORD.sheet, 0, -172, WORD.sheetSize, C.ink, { lw: 0 }); } }); f.restore();
   if (u < .9) return; X.save(); X.translate(x, y); X.rotate(-.012); WORD.items.forEach((s, i) => { const k = seg(t, .55 + i * .16, .85 + i * .16), yy = -84 + i * 73; X.globalAlpha = k; X.strokeStyle = C.ink; X.lineWidth = 5; X.strokeRect(-328, yy - 38, 44, 44); X.globalAlpha = 1; flat(s, -262, yy, z, C.ink, { al: 'left', edge: .055, u: k }); }); X.restore();
   const give = at('z2', Q.test); if (give >= 0) { const v = E.back(seg(give, 0, .5)), o = 366, w = lerp(18, 62, v), p = mix2([o - 96, -96], [o - 322, -22], v), q = mix2([o - 60, -70], [o - 96, 58], v), m = mix2(p, q, .62); limb(f, [o - 52, -92], [lerp(o - 60, o - 150, v), -84], m, 17, C.blue); bar(f, p, q, w, C.ochre, { seed: 4 }); bar(f, mix2(p, q, -.12), p, w * .55, C.cream, { seed: 6 }); dot(f, m[0], m[1], 17, C.blue); }
   if (at('e4') >= 0) big(WORD.bye, 372, -330, Math.min(WORD.byeSize, 41500 / wide(WORD.bye, 100)), inn('e4', '', .05), C.ochre);
@@ -420,17 +420,19 @@ Talk.ev.state = show;
 out.addEventListener('webglcontextlost', e => { e.preventDefault(); location.reload(); });
 const point = e => { const r = out.getBoundingClientRect(); ptr = [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; ptrAt = real; kick(); }; when('pointermove', point); when('pointerdown', point);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Talk.ctx && !hold) Talk.ctx.resume(); }, { signal: off.signal });
-let mp3 = null, loaded = null, failed = false, hold = false, running = false, last = 0, owed = 0, touched = 0;
-const fetchVoice = () => loaded ??= Promise.all([fetch(`${base}voice_${WORD.voice}.json`).then(r => r.json()), hold ? null : fetch(`${base}voice_${WORD.voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)]).then(([j, a]) => { Talk.take(j, WORD.say); Talk.play(PLAY, FREE); mp3 = a; loaded.done = true; });
-async function rise() { Talk.open(); failed = false; risen = real; tell('wake'); kick(); try { await fetchVoice(); } catch (e) { console.warn(e); loaded = null; failed = true; risen = -1; paint(); show(); } }
+let mp3 = null, loaded = null, sound = null, failed = false, hold = false, running = false, last = 0, owed = 0, touched = 0;
+const fetchTimes = () => loaded ??= fetch(`${base}voice_${WORD.voice}.json`).then(r => r.json()).then(j => { Talk.take(j, WORD.say); Talk.play(PLAY, FREE); loaded.done = true; });
+const fetchSound = () => sound ??= fetch(`${base}voice_${WORD.voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null).then(a => { mp3 = a; sound.done = true; if (a && Talk.awake) Talk.wake(a); });
+async function rise() { Talk.open(); failed = false; risen = real; tell('wake'); kick(); if (sound?.done && !mp3) sound = null; fetchSound(); try { await fetchTimes(); } catch (e) { console.warn(e); loaded = null; failed = true; risen = -1; paint(); show(); } }
 const still = now => risen < 0 || Talk.awake && (Talk.ended || held()) && !Talk.D.id && !Talk.Y.id && now - touched > 6e4;
 function kick() { touched = performance.now(); if (running || hold || risen < 0) return; running = true; last = 0; requestAnimationFrame(loop); }
 function loop(now) {
   if (hold || still(now)) { running = false; return; } requestAnimationFrame(loop); const live = !Talk.ended; owed = Math.min(live ? .13 : .22, owed + (now - (last || now)) / 1000); last = now; if (owed < (live ? 1 / 31 : .2)) return;
-  advance(owed); owed = 0; if (loaded?.done && !Talk.awake && real - risen > 1.6) Talk.wake(mp3); paint(); show();
+  advance(owed); owed = 0; if (loaded?.done && !Talk.awake && real - risen > (sound.done ? 1.6 : 8)) Talk.wake(mp3); paint(); show();
 }
 paint(); show();
-const HANDLE = { canvas: out, title: WORD.title, Talk, show, run: runOn, press: k => { DO[k](); show(); }, at: async (id, sec) => { hold = true; if (risen < 0) risen = real; await fetchVoice(); const s = probe(id, sec); show(); return s; }, close: () => { hold = true; off.abort(); Talk.ctx?.close(); host.replaceChildren(); } };
+(globalThis.requestIdleCallback || (fn => setTimeout(fn, 300)))(() => { if (hold) return; fetchSound(); fetchTimes().catch(() => { loaded = null; }); });
+const HANDLE = { canvas: out, title: WORD.title, Talk, show, run: runOn, press: k => { DO[k](); show(); }, at: async (id, sec) => { hold = true; if (risen < 0) risen = real; await fetchTimes(); const s = probe(id, sec); show(); return s; }, close: () => { hold = true; off.abort(); Talk.ctx?.close(); host.replaceChildren(); } };
       return HANDLE;
     },
   };
