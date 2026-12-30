@@ -105,7 +105,8 @@ coauthored:
     venue: ACL 2025 Findings
     arxiv: "2502.18001"
 
-# What each one is good for, before what it is.
+# What each one is good for, before what it is. The last sentence of OmniSeek (he works with a team of agents every day)
+# is the owner's pick of 2026-12-30; both CVs and the GitHub profile README say the same: change them together.
 open_source:
   - name: C3
     href: https://github.com/EIT-EAST-Lab/C3
@@ -123,7 +124,7 @@ open_source:
   - name: OmniSeek
     href: https://github.com/Battam1111/omniseek
     text: >
-      <span lang="en">Lets Claude Code, Cursor and Codex look where web search cannot reach, from Bilibili and Zhihu to papers and what people say in podcasts and videos. Runs on your own computer.</span><span lang="zh">让 Claude Code、Cursor、Codex 去网页搜索够不到的地方找东西，比如 B 站、贴吧、知乎、论文，还有播客和视频里说过的话。在自己电脑上跑。</span><span lang="ja">Claude Code、Cursor、Codex が、Web 検索では届かないところまで探せるようになります。Bilibili や Zhihu、論文、ポッドキャストや動画の中の発言まで。自分のパソコンで動きます。</span>
+      <span lang="en">Lets Claude Code, Cursor and Codex look where web search cannot reach, from Bilibili and Zhihu to papers and what people say in podcasts and videos. Runs on your own computer. I work with a team of agents every day, and this is the part they search with.</span><span lang="zh">让 Claude Code、Cursor、Codex 去网页搜索够不到的地方找东西，比如 B 站、贴吧、知乎、论文，还有播客和视频里说过的话。在自己电脑上跑。我每天带着一群 Agent 干活，这是它们查资料的那一块，单独拿出来开源。</span><span lang="ja">Claude Code、Cursor、Codex が、Web 検索では届かないところまで探せるようになります。Bilibili や Zhihu、論文、ポッドキャストや動画の中の発言まで。自分のパソコンで動きます。私は毎日エージェントのチームと仕事をしていて、これはその調べものを受け持つ部分を切り出したものです。</span>
   - name: Myco
     href: https://github.com/Battam1111/Myco
     text: >
