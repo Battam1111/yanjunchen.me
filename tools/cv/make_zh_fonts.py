@@ -1,11 +1,11 @@
 """Build the CJK font subsets the Chinese CV needs.
 
 Reads every non-ASCII character out of cv_zh.html (plus the few that only exist
-in the build-time injected contact snippet), instances the Noto Serif SC variable
-font at the weights the stylesheet asks for, and writes one small woff2 per
-weight into tools/fonts/.
+in the build-time injected contact snippet), cuts the Noto Serif SC variable font
+down to them, instances it at the weights the stylesheet asks for, and writes one
+small woff2 per weight into tools/fonts/.
 
-Why instance-then-subset rather than shipping a stock face:
+Why this rather than shipping a stock face:
   - The stock Noto CJK OTFs carry CFF outlines, which Chromium's print pipeline
     embeds as anonymous Type3 glyph programs (same failure class as
     InterVariable). The google/fonts variable builds are glyf, so they survive
@@ -83,8 +83,9 @@ def build_one(src: pathlib.Path, weight: int, out: pathlib.Path, family: str, su
     font = TTFont(str(src))
     if font.sfntVersion != "\x00\x01\x00\x00":
         raise SystemExit(f"{src.name} is not glyf-flavored; CFF would embed as Type3")
-    instantiateVariableFont(font, {"wght": weight}, inplace=True, updateFontNames=False)
 
+    # The subset comes first: instancing goes glyph by glyph, and of the tens of thousands in the face the CV uses a
+    # few hundred. The other way round the outlines are the same and one run takes over five minutes.
     opts = Options()
     opts.flavor = "woff2"
     opts.hinting = False
@@ -94,6 +95,7 @@ def build_one(src: pathlib.Path, weight: int, out: pathlib.Path, family: str, su
     sub = Subsetter(options=opts)
     sub.populate(text=text)
     sub.subset(font)
+    instantiateVariableFont(font, {"wght": weight}, inplace=True, updateFontNames=False)
 
     full = f"{family} {subfamily}"
     ps = f"{family.replace(' ', '')}-{subfamily}"
