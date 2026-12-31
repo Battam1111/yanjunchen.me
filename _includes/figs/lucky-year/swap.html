@@ -1,0 +1,23 @@
+{%- comment -%}
+  The evening of September 26 twice ("This Seems to Be My Lucky Year"), in the language of the page: once the letter goes into
+  the box, and the way leads on to 中, "in" (a tick outside Chinese); once it stays on the ground, and the way leads nowhere.
+  figs.js draws both; the element at the end of a way says where it ends.
+{%- endcomment -%}
+{%- case page.lang -%}
+  {%- when "zh" -%}
+    {%- assign head = "只换掉 9 月 26 日那一步" -%}{%- assign got = "zhong" -%}
+    {%- assign posted = "卡着点投了出去" -%}{%- assign kept = "没投" -%}{%- assign nothing = "什么都<wbr>没有" -%}
+    {%- assign caption = "只换掉 9 月 26 日晚上那一步，后面照走一遍。" -%}
+  {%- when "ja" -%}
+    {%- assign head = "9 月 26 日夜の一歩だけを取り替える" -%}{%- assign got = "tick" -%}
+    {%- assign posted = "ぎりぎりで投稿した" -%}{%- assign kept = "投稿しなかった" -%}{%- assign nothing = "何も<wbr>なし" -%}
+    {%- assign caption = "9 月 26 日の夜の一歩だけを取り替えて、あとは同じように進めてみます。" -%}
+  {%- else -%}
+    {%- assign head = "Swap out only the September 26 step" -%}{%- assign got = "tick" -%}
+    {%- assign posted = "Submitted at the wire" -%}{%- assign kept = "Didn’t submit" -%}{%- assign nothing = "Nothing" -%}
+    {%- assign caption = "Swap out only the step on the evening of September 26, then walk through the rest again." -%}
+{%- endcase -%}
+<figure class="gf ef ef-f-swap"><div class="ef-box"><p class="ef-h">{{ head }}</p>
+<p class="yr-q on">{{ posted }}</p><div class="yr-way did"><i class="yr-end" data-it="{{ got }}"></i></div>
+<p class="yr-q">{{ kept }}</p><div class="yr-way"><b class="yr-end none">{{ nothing }}</b></div>
+</div><figcaption class="ef-cap">{{ caption }}</figcaption></figure>

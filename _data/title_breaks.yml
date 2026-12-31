@@ -17,6 +17,7 @@ ja:
   being-above-others: "人の上の人に|なることに、|まだ|意味は|あるのか？"
   is-smart-still-worth-it: "賢さには|まだ|値打ちが|あるのか？"
   ai-wont-carry-this-wok: "この鍋、|AI_は|背負わない！"
+  lucky-year: "今年は|どうやら、|私の|当たり年|らしい"
 
 # The Chinese ones with more than eight characters in a row. The others break after their punctuation and at their
 # spaces, and need no help; these broke wherever a phone's column ended, with the last character alone on its line.
@@ -25,3 +26,4 @@ zh:
   chinese-llms-and-rl: "为何|国产大模型|训不好_RL？"
   big-bench-world-compression: "大 bench 走到尽头，|其实是在|反向压缩世界"
   do-humans-need-to-learn: "人类还需要|学习吗？"
+  lucky-year: "今年似乎是|我的好运年"

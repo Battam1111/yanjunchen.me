@@ -1,0 +1,16 @@
+{%- comment -%}
+  The first evening in Singapore ("This Seems to Be My Lucky Year"), in the language of the page: a sign, a person with a
+  suitcase and a rooster twice as tall. figs.js draws them; the word on the sign is text.
+{%- endcomment -%}
+{%- case page.lang -%}
+  {%- when "zh" -%}
+    {%- assign head = "落地头一天，路上碰到的" -%}{%- assign sign = "新加坡" -%}
+    {%- assign caption = "9 月 23 日傍晚，新加坡路边。画得大了点，公鸡是真的。" -%}
+  {%- when "ja" -%}
+    {%- assign head = "着いた日、道で出会ったもの" -%}{%- assign sign = "シンガポール" -%}
+    {%- assign caption = "9 月 23 日の夕方、シンガポールの道ばた。少し大きく描きすぎましたが、雄鶏は本物です。" -%}
+  {%- else -%}
+    {%- assign head = "What I ran into on my first day" -%}{%- assign sign = "Singapore" -%}
+    {%- assign caption = "The evening of September 23, by the side of a road in Singapore. It’s drawn a bit too big, but the rooster is real." -%}
+{%- endcase -%}
+<figure class="gf ef ef-f-rooster"><div class="ef-box"><p class="ef-h">{{ head }}</p><div class="yr-road"><b class="yr-sign">{{ sign }}</b></div></div><figcaption class="ef-cap">{{ caption }}</figcaption></figure>

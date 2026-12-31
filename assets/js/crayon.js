@@ -296,6 +296,18 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
       });
       if (shut) [[39, -84, 7.5], [49, -98, 9.5], [61, -114, 12]].forEach(([X, Y, s], i) => p.path([[X, Y], [X + s, Y - .5], [X + .5, Y + s], [X + s + .5, Y + s]], 2.3 + i * .4, C.line));
     },
+    // A red packet is about to fall into these hands, and so this has to be a lucky year. Look, and it does: out come the
+    // coins, up jumps the person, twice, and then the packet goes back up to hang there for the next one.
+    lucky(p, u) {
+      const C = p.C, h = 56, w = 25, H = w * 1.36, a = u ? seg(u, .05, .2) ** 2 : 0, k = a * (1 - io(seg(u, .7, .92))), v = u - .2, hit = v > 0 && v < .2 ? Math.exp(-v * 22) : 0, jump = u > .3 && u < .62 ? 10 * Math.abs(Math.sin((u - .3) / .16 * Math.PI)) : 0, y = lerp(-93, -h * 1.12 - H / 2 + 3, k) - jump + 4 * hit;
+      p.ren({ x: -2, y: 0, h, hop: jump, sq: 1 - .1 * hit, arms: .98, up: .78, look: [.3, -1], col: C.hot, seed: 2, blink: u > .5 && u < .54 });
+      p.turn(7 - 6 * k, y, .2 - .16 * k + .08 * Math.sin(u * 40) * (k > .9), () => {
+        const P = []; for (let i = 0; i <= 8; i++) { const t = i / 8; P.push([lerp(-.49, .49, t) * w, (-.24 + .68 * t * (1 - t)) * H]); }
+        p.fill([[-w / 2, -H / 2 + .6], [w / 2, -H / 2], [w / 2, H / 2], [-w / 2, H / 2 + .6]], '#c4532f'); p.path(P, 1.8, '#8f3a20', p.B); p.dot(0, -.5, w * .16, C.sun, p.B);
+      });
+      if (k < 1) for (const [X, l] of [[-6, 5], [5, 7], [16, 4]]) if (l * (1 - k) > 1.5) p.bar([X + 2.4, y - H / 2 - 4 - l * (1 - k)], [X + 1, y - H / 2 - 4], 2.6, C.line, { seed: X + 9 }); // it is falling
+      if (v > 0 && v < .42) for (const [s, q] of [[-1, 1], [1, 1.1], [-.46, 1.24], [.5, 1.3]]) p.dot(1 + s * (15 + 116 * v), -92 - 150 * q * v + 760 * v * v, 3.4, C.sun);
+    },
     // The ground itself has eyes: the environment that learns along.
     ground(p, u) { const C = p.C, k = u ? there(u, .3, .7) : 0, h = 34 + 26 * k, P = []; for (let i = 0; i <= 24; i++) { const x = -44 + i * 3.4; P.push([x, 1.5 - h * Math.exp(-(((x + 4) / 20) ** 2))]); } p.fill([...P, [38, 6], [-44, 6]], C.line); for (const s of [-1, 1]) u > .84 && u < .9 ? p.bar([-4 + s * 6 - 3, 14 - h], [-4 + s * 6 + 3, 14 - h], 2, C.eye, { on: p.B }) : p.dot(-4 + s * 6 + 1.5, 14 - h, 2.6, C.eye, p.B); p.agent(50 + 3 * k, -14, 14, { look: [-.9, -.3 * k] }); },
     // Measured before anything else.

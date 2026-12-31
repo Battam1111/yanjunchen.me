@@ -379,3 +379,50 @@
   .wk-scene .wk-a { width: 14cqw; height: 14cqw; }
   .wk-scene .wk-say { bottom: calc(14cqw + 20px); }
 }
+
+/* The four figures of This Seems to Be My Lucky Year (2026-12-31, _includes/figs/lucky-year/): the road with the rooster, what
+   fell out of the sky and what was said, the evening of September 26 twice, and the red packet. figs.js draws the things
+   where these boxes are; the words on the sign, in the bubbles, on the letter and on the packet are text, so they change with
+   the language. A letter is 3 by 2, a packet 1 by 1.36. */
+.yr-road { position: relative; height: 336px; }
+.yr-sign { position: absolute; left: 0; top: 16px; padding: 0.35em 1.8em 0.35em 1em; background: #dba545; color: #14110e; font-size: 1.375rem; font-weight: 700; line-height: 1.5; white-space: nowrap; transform: rotate(-2.3deg); }
+.yr-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; }
+.yr-day { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.yr-say { padding: 0.4em 0.8em; background: var(--surface-2); color: var(--ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+.yr-it { position: relative; display: block; width: 100%; height: 112px; margin-top: 30px; }
+.yr-model { position: absolute; left: 0; right: 0; bottom: -4px; color: var(--accent); font-size: 0.875rem; line-height: 1.4; }
+.yr-letter { position: absolute; left: 50%; top: 50%; width: min(118px, 82%); aspect-ratio: 3 / 2; transform: translate(-50%, -50%) rotate(-2.9deg); container-type: inline-size; background: #efe6d3; color: #14110e; }
+.yr-paper { position: absolute; left: 0; right: 0; bottom: 5%; font-size: max(0.6875rem, 16cqw); line-height: 1.2; }
+.yr-no { position: absolute; right: 7%; top: 8%; width: 40cqw; height: 40cqw; border-radius: 50%; display: grid; place-items: center; background: #ad4428; color: #fff; font-size: max(0.6875rem, 21cqw); line-height: 1; transform: rotate(-8.6deg); }
+.yr-no:lang(en) { font-size: max(0.625rem, 16cqw); }
+.yr-when { margin-top: 12px; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
+.yr-under { display: block; height: 124px; margin-top: -24px; }
+.yr-q { margin: 0 0 4px; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
+.yr-q.on { color: var(--ef-warm); }
+.yr-way { position: relative; height: 176px; }
+.yr-way + .yr-q { margin-top: 26px; }
+.yr-end { position: absolute; right: 2%; bottom: 20px; width: 130px; height: 130px; display: grid; place-content: center; text-align: center; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; color: var(--ink-2); }
+.yr-end:is(:lang(zh), :lang(ja)) { word-break: keep-all; }
+.yr-end.none { border: 3px dashed var(--rule-strong); border-radius: 50%; }
+.yr-give { position: relative; height: 340px; }
+.yr-packet { position: absolute; left: 50%; bottom: 14px; width: 176px; aspect-ratio: 1 / 1.36; transform: translateX(-50%) rotate(-1.7deg); container-type: inline-size; background: #ad4428; color: #fff; text-align: center; }
+.yr-packet b, .yr-packet strong { position: absolute; left: 0; right: 0; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.yr-packet b { top: 10%; font-size: 16cqw; }
+.yr-packet strong { bottom: 13%; font-size: 26cqw; }
+.yr-packet strong:lang(ja) { font-size: 20cqw; }
+.yr-packet strong:lang(en) { font-size: 16.5cqw; }
+@media (max-width: 640px) {
+  .yr-road { height: 178px; }
+  .yr-sign { top: 6px; font-size: 0.9375rem; }
+  .yr-say { padding: 0.35em 0.5em; font-size: 0.8125rem; }
+  .yr-say:lang(en) { padding: 0.45em 0.35em; font-size: 0.6875rem; }
+  .yr-it { height: 78px; margin-top: 26px; }
+  .yr-model { font-size: 0.75rem; }
+  .yr-when { margin-top: 8px; font-size: 0.75rem; }
+  .yr-under { height: 92px; margin-top: 4px; }
+  .yr-way { height: 116px; }
+  .yr-way + .yr-q { margin-top: 18px; }
+  .yr-end { right: 0; bottom: 14px; width: 82px; height: 82px; font-size: 0.8125rem; }
+  .yr-give { height: 262px; }
+  .yr-packet { width: 136px; }
+}

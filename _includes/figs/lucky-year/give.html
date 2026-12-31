@@ -1,0 +1,13 @@
+{%- comment -%}
+  The red packet from February, handed to whoever reads this ("This Seems to Be My Lucky Year"), in the language of the page.
+  figs.js draws the person and the packet; what is written on it is text.
+{%- endcomment -%}
+{%- case page.lang -%}
+  {%- when "zh" -%}
+    {%- assign to = "送给你" -%}{%- assign year = "好运年" -%}{%- assign caption = "二月那个红包。" -%}
+  {%- when "ja" -%}
+    {%- assign to = "あなたへ" -%}{%- assign year = "当たり年" -%}{%- assign caption = "2 月のあの紅包。" -%}
+  {%- else -%}
+    {%- assign to = "For you" -%}{%- assign year = "Lucky year" -%}{%- assign caption = "The red packet from February." -%}
+{%- endcase -%}
+<figure class="gf ef ef-f-give"><div class="ef-box"><div class="yr-give"><div class="yr-packet"><b>{{ to }}</b><strong>{{ year }}</strong></div></div></div><figcaption class="ef-cap">{{ caption }}</figcaption></figure>

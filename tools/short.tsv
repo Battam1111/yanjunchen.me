@@ -3,6 +3,7 @@
 # in the reader's own language, a file, or a full address elsewhere. A name that has been given out stays.
 # Every film that has an essay has one here, or the build stops; a film that leads elsewhere (`href` in _data/films.yml)
 # has one by itself, under its own name: /c3, /vmaxrl.
+lucky	/blog/2026/lucky-year/
 wok	/blog/2026/ai-wont-carry-this-wok/
 above	/blog/2026/being-above-others/
 smart	/blog/2026/is-smart-still-worth-it/

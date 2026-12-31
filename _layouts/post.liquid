@@ -64,7 +64,7 @@ layout: default
     {% if post.slug == page.read_next %}{% continue %}{% endif %}
     {% if post.slug == page.slug %}{% assign after_this = true %}{% continue %}{% endif %}
     {% assign post_film = site.data.films | where: 'slug', post.slug | first %}
-    {% unless post_film %}{% continue %}{% endunless %}
+    {% unless post_film or post.line %}{% continue %}{% endunless %}
     {% if after_this %}{% assign older = older | push: post %}{% else %}{% assign newer = newer | push: post %}{% endif %}
   {% endfor %}
   {% assign next_two = older | concat: newer %}

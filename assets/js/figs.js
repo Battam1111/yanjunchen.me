@@ -19,7 +19,7 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   const jit = (s, k) => (hash(s) - .5) * 2 * k, seedOf = b => Math.round(b.x * 3.1 + b.y * 7.7) % 997;
   const block = (p, b, col, on, k = 2) => { const s = seedOf(b); p.fill([[b.x + jit(s, k), b.y + jit(s + 1, k)], [b.x + b.w + jit(s + 2, k), b.y + jit(s + 3, k)], [b.x + b.w + jit(s + 4, k), b.y + b.h + jit(s + 5, k * .5)], [b.x + jit(s + 6, k), b.y + b.h + jit(s + 7, k * .5)]], col, on); };
   const ledge = (p, b, col, w = 5, dy = 2) => { const s = seedOf(b), y = b.y + b.h + dy; p.bar([b.x - 1, y + jit(s, 1.4)], [b.x + b.w + 1, y + jit(s + 1, 1.4)], w, col, { seed: s }); };
-  const dashed = (p, a, b, col, w = 3.4, on) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.round(l / 15)); for (let i = 0; i < n; i++) p.bar([lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n)], [lerp(a[0], b[0], (i + .58) / n), lerp(a[1], b[1], (i + .58) / n)], w, col, { seed: i + 3, on }); };
+  const dashed = (p, a, b, col, w = 3.4, on, step = 15) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.round(l / step)); for (let i = 0; i < n; i++) p.bar([lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n)], [lerp(a[0], b[0], (i + .58) / n), lerp(a[1], b[1], (i + .58) / n)], w, col, { seed: i + 3, on }); };
   const frame = (p, b, col, w = 4) => { const s = seedOf(b), o = 3, X = b.x + b.w, Y = b.y + b.h; p.bar([b.x - o, b.y + jit(s, 1.5)], [X + o, b.y + jit(s + 1, 1.5)], w, col, { seed: s }); p.bar([X + jit(s + 2, 1.5), b.y - o], [X + jit(s + 3, 1.5), Y + o], w, col, { seed: s + 1 }); p.bar([X + o, Y + jit(s + 4, 1.5)], [b.x - o, Y + jit(s + 5, 1.5)], w, col, { seed: s + 2 }); p.bar([b.x + jit(s + 6, 1.5), Y + o], [b.x + jit(s + 7, 1.5), b.y - o], w, col, { seed: s + 3 }); };
   const voided = (p, b, col, w = 3) => { const X = b.x + b.w, Y = b.y + b.h; dashed(p, [b.x, b.y], [X, b.y], col, w); dashed(p, [X, b.y], [X, Y], col, w); dashed(p, [X, Y], [b.x, Y], col, w); dashed(p, [b.x, Y], [b.x, b.y], col, w); };
   const arrow = (p, a, b, col, w = 4.4, head = 2.7) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], k = Math.min(w * head, l * .7), c = [b[0] - u[0] * k, b[1] - u[1] * k]; p.bar(a, [c[0] + u[0] * 2, c[1] + u[1] * 2], w, col, { seed: 4 }); p.fill([b, [c[0] - u[1] * k * .62, c[1] + u[0] * k * .62], [c[0] + u[1] * k * .62, c[1] - u[0] * k * .62]], col); };
@@ -32,7 +32,8 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   const spiral = (p, x, y, r, turns, w, col, on, from = 0) => { const P = [], n = Math.round(turns * 26); for (let i = 0; i <= n; i++) { const f = i / n, a = from + f * turns * TAU, q = r * (.06 + .94 * f); P.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); } p.path(P, w, col, on); };
   const turtle = (p, x, y, w) => { const C = p.C; [-.66, -.26, .34, .7].forEach((k, i) => p.bar([x + k * w, y - 1], [x + k * w, y + w * .32], w * .21, C.leaf, { seed: i })); p.dot(x + w * 1.18, y - w * .22, w * .26, C.leaf); p.dot(x + w * 1.27, y - w * .3, Math.max(1.1, w * .05), C.dark, p.B); const g = p.A; g.fillStyle = C.moss; g.beginPath(); g.arc(x, y, w, Math.PI, 0); g.closePath(); g.fill(); for (const k of [-.5, 0, .5]) p.bar([x + k * w * .7, y - w * .82 * (1 - k * k)], [x + k * w * 1.3, y - 2], Math.max(1.6, w * .07), C.shell, { seed: k * 4 + 5 }); };
   const hare = (p, x, y, r) => { for (const s of [-1, 1]) { const a = -Math.PI / 2 + s * .27 + .12; p.bar([x + Math.cos(a) * r * .7, y + Math.sin(a) * r * .7], [x + Math.cos(a) * r * 2.2, y + Math.sin(a) * r * 2.2], r * .44, p.C.agent, { seed: s + 3 }); } p.agent(x, y, r, { look: [.8, -.2] }); };
-  const cast = (p, who, x, y, k) => { for (const g of [p.A, p.B]) { g.save(); g.translate(x, y); g.scale(k, k); } K.CAST[who](p, 0, 0, 60); p.A.restore(); p.B.restore(); };
+  const scaled = (p, x, y, k, fn) => { for (const g of [p.A, p.B]) { g.save(); g.translate(x, y); g.scale(k, k); } fn(); p.A.restore(); p.B.restore(); };
+  const cast = (p, who, x, y, k) => scaled(p, x, y, k, () => K.CAST[who](p, 0, 0, 60));
   // The outline of an SVG shape, as points in the figure.
   const trace = (F, e, step = 7) => { const L = e.getTotalLength(), n = Math.max(2, Math.ceil(L / step)), m = e.getScreenCTM(), P = []; for (let i = 0; i <= n; i++) { const q = e.getPointAtLength(L * i / n); P.push([m.a * q.x + m.c * q.y + m.e - F.x, m.b * q.x + m.d * q.y + m.f - F.y]); } return P; };
   const along = (p, P, col, w = 3.4) => { let run = 0; for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (run % 15 < 9) p.path([P[i - 1], P[i]], w, col); run += l; } };
@@ -43,6 +44,18 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   const fallen = (p, x, y, w, h, a, col) => p.turn(x, y, a, () => p.fill([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], col));
   const open = (p, x, y, s) => { for (const k of [-1, 1]) { p.fill([[x, y - 7 * s], [x + k * 32 * s, y - 15 * s], [x + k * 32 * s, y + 9 * s], [x, y + 17 * s]], p.C.paper); for (let i = 0; i < 3; i++) p.bar([x + k * 5 * s, y + (-1.4 + i * 6) * s], [x + k * 27 * s, y + (-7 + i * 6) * s], Math.max(1.1, 1.7 * s), p.C.line, { on: p.B, seed: i }); } };
   const big = (p, x, y, s, ok) => ok ? (p.bar([x - 11 * s, y], [x - 2 * s, y + 10 * s], 6 * s, p.C.hot), p.bar([x - 3 * s, y + 11 * s], [x + 14 * s, y - 12 * s], 6 * s, p.C.hot, { seed: 4 })) : cross(p, x, y, 1.9 * s, p.C.line, p.A);
+  // The things of a year: a red packet and a letter (x, y is the middle, w how wide), a letter box and a rooster (x, y is where
+  // they stand). They are those of the pictures the essay has elsewhere (SelfMedia/03_content/2026-12-31_year_in_review/props.js).
+  const RED = '#c4532f', DEEP = '#8f3a20';
+  const packet = (p, x, y, w, a, col = RED, edge = DEEP) => p.turn(x, y, a, () => { const h = w * 1.36, on = w < 90 ? p.B : p.A, P = []; p.fill([[-w / 2, -h / 2 + 1], [w / 2, -h / 2 - 1], [w / 2 - 1, h / 2], [-w / 2 + 1, h / 2 + 1]], col); for (let i = 0; i <= 10; i++) { const t = i / 10, s = t * (1 - t); P.push([lerp(-.49, .49, t) * w, (-.24 + .68 * s) * h]); } p.path(P, w * .055, edge, on); p.dot(0, -h * .03, w * .15, p.C.sun, on); });
+  const letter = (p, x, y, w, a, on = p.B) => p.turn(x, y, a, () => { const h = w * .66; p.fill([[-w / 2, -h / 2 + 1], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2 + 1]], p.C.paper); for (const s of [-1, 1]) p.bar([s * w * .47, -h * .45], [0, h * .1], Math.max(1.6, w * .035), p.C.line, { seed: s + 4, on }); });
+  const postbox = (p, x, y, k) => scaled(p, x, y, k, () => { const g = p.A; p.fill([[-135, -430], [135, -430], [137, 0], [-135, 0]], RED); g.beginPath(); g.arc(0, -428, 135, Math.PI, 0); g.closePath(); g.fill(); p.bar([-160, -8], [160, -8], 40, DEEP, { seed: 4 }); p.fill([[-98, -395], [98, -395], [98, -349], [-98, -349]], p.C.dark, p.B); });
+  const rooster = (p, x, y, k) => scaled(p, x, y, k, () => {
+    const C = p.C, g = p.A, LEG = '#c98a2e'; g.lineWidth = 30; g.lineCap = 'round'; [C.moss, C.line, RED, C.moss].forEach((c, i) => { g.strokeStyle = c; g.beginPath(); g.moveTo(62, -165); g.quadraticCurveTo(140 + i * 10, -330 + i * 44, 196 + i * 6, -250 + i * 62); g.stroke(); });
+    [[-22, -92, -26, 0, 15], [24, -90, 26, 0, 15], [-52, -3, -8, -3, 12], [0, -3, 46, -3, 12]].forEach(([a, b, c, d, w], i) => p.bar([a, b], [c, d], w, LEG, { seed: i + 2 }));
+    g.fillStyle = C.sun; g.beginPath(); g.moveTo(-92, -232); g.quadraticCurveTo(-138, -150, -58, -86); g.quadraticCurveTo(26, -52, 98, -140); g.quadraticCurveTo(66, -200, 4, -200); g.quadraticCurveTo(-30, -216, -36, -300); g.lineTo(-100, -300); g.closePath(); g.fill(); p.path([[-20, -170], [20, -136], [64, -150]], 9, '#a9792a');
+    p.dot(-74, -312, 42, C.sun); [[-100, -352, 17], [-74, -362, 20], [-48, -352, 17], [-104, -272, 15]].forEach(([X, Y, r]) => p.dot(X, Y, r, RED)); p.fill([[-110, -326], [-158, -314], [-110, -308]], LEG); p.fill([[-110, -308], [-154, -304], [-110, -294]], '#b0761f'); p.dot(-88, -320, 8, C.dark, p.B);
+  });
   // ---------- Scenes: k is how tall one is against 190, y the ground ----------
   const SCENES = {
     // A person keeps it one of three ways: in mind, on paper, over the years. Only the last one holds.
@@ -170,6 +183,31 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
     ['.wk-say', (p, b, e) => { const c = e.classList.contains('best') ? p.C.hot : p.C.paper, on = b.h < 24 ? p.B : p.A, k = b.h * .3, y = b.y + b.h - 1.5; p.fill([[b.cx - k, y], [b.cx + k * .8, y], [b.cx - k * .5, y + k * 1.15]], c, on); block(p, b, c, on, 1.5); }],
     ['.wk-a', (p, b, e) => { const say = e.previousElementSibling, best = say && say.classList.contains('best'); face(p, b.cx, b.cy, b.w / 2, p.C.agent, { shut: e.classList.contains('shut'), look: best ? [-.5, .5] : say && say.matches('.wk-say') ? [.5, -.6] : [.7, -.2] }); }],
     ['.wk-who', (p, b) => { const h = Math.min(b.h, b.w); p.ren({ x: b.cx, y: b.y + b.h + 2, h, dir: -1, arms: .84, up: .55, look: [-1, -.3], seed: 3 }); }],
+
+    // A year (yr-). On the road: a sign on its pole, a person with a suitcase, and a rooster that looks down on both.
+    ['.yr-road', (p, b, e, F) => {
+      const C = p.C, y = b.y + b.h - 10, k = Math.min((b.h - 16) / 384, b.w / 800), s = e.querySelector('.yr-sign'), q = F.box(s), w = s.offsetWidth, h = s.offsetHeight, X = b.x + b.w - 232 * k, c = X - 220 * k; ground(p, b.x - 4, b.x + b.w + 4, y);
+      p.bar([q.x + h * .5, y], [q.x + h * .52, q.cy], Math.max(6, 17 * k), WOOD, { seed: 4 }); p.turn(q.cx, q.cy, -.04, () => p.fill([[-w / 2, -h / 2 + 1], [w / 2 - h * .42, -h / 2 - 1], [w / 2, 0], [w / 2 - h * .42, h / 2], [-w / 2, h / 2 + 1]], C.sun));
+      p.ren({ x: X - 326 * k, y, h: 192 * k, col: C.hot, look: [1, -.7], seed: 3 }); for (const i of [-1, 1]) p.bar([c + i * 12 * k, y - 62 * k], [c + i * 12 * k, y - 84 * k], 6.4 * k, C.moss, { seed: i + 3 }); p.bar([c - 15 * k, y - 85 * k], [c + 15 * k, y - 85 * k], 7 * k, C.moss, { seed: 4 }); p.fill([[c - 33 * k, y - 64 * k], [c + 32 * k, y - 65 * k], [c + 33 * k, y - 3 * k], [c - 32 * k, y - 2 * k]], C.moss);
+      rooster(p, X, y, k);
+    }],
+    // What was said, and what had fallen out of the sky; under the four days, whoever it fell on.
+    ['.yr-say', (p, b) => { block(p, b, p.C.paper, b.h < 30 ? p.B : p.A, 1.6); p.path([[b.cx + 1, b.y + b.h + 4], [b.cx + 4, b.y + b.h + 12], [b.cx, b.y + b.h + 22]], 2.8, p.C.line); }],
+    ['.yr-it', (p, b, e) => { const h = b.h, it = e.dataset.it; it === 'packet' ? packet(p, b.cx, b.cy, h * .7, .05) : it === 'model' ? p.agent(b.cx, b.y + h * .39, h * .38, { look: [.5, .6] }) : it === 'zhong' ? p.glyph('中', b.cx, b.cy, h * .94, p.C.hot, .16) : it === 'tick' && big(p, b.cx, b.cy, h / 38, true); }],
+    ['.yr-letter', (p, b, e) => letter(p, b.cx, b.cy, e.offsetWidth, -.05)],
+    ['.yr-no', (p, b, e) => p.dot(b.cx, b.cy, e.offsetWidth / 2, FAKE, p.B)],
+    ['.yr-under', (p, b) => { const y = b.y + b.h - 8; ground(p, b.x - 4, b.x + b.w + 4, y); p.ren({ x: b.cx, y, h: b.h - 14, col: p.C.hot, look: [-.3, -1], seed: 3 }); }],
+    // One evening twice: the letter goes in, or it stays on the ground. The rest of the way follows from that.
+    ['.yr-way', (p, b, e, F) => {
+      const C = p.C, did = e.matches('.did'), end = e.firstElementChild, z = F.box(end), y = b.y + b.h - 8, k = (b.h - 12) / 320, X = b.x + 452 * k; ground(p, b.x - 4, b.x + b.w + 4, y);
+      p.ren({ x: b.x + 168 * k, y, h: 256 * k, dir: did ? 1 : -1, col: did ? C.hot : C.line, arms: did ? .8 : 0, up: .3, look: did ? [1, 0] : [-1, .3], seed: 3 });
+      if (did) letter(p, X - 90 * k, y - 206 * k, 158 * k, 0, p.A); postbox(p, X, y, .54 * k); if (!did) letter(p, X - 122 * k, y - 43 * k, 132 * k, .22);
+      dashed(p, [X + 122 * k, z.cy], [z.x - 6, z.cy], did ? C.hot : C.line, Math.max(6, 16 * k), p.A, 58 * k);
+      if (did) end.dataset.it === 'zhong' ? p.glyph('中', z.cx, z.cy, z.h * .94, C.hot, .16) : big(p, z.cx, z.cy, z.h / 36, true);
+      else for (let i = 0; i < 9; i++) p.path([0, 1, 2, 3].map(j => { const a = i * .698 + j * .14; return [z.cx + Math.cos(a) * z.w * .48, z.cy + Math.sin(a) * z.h * .48]; }), Math.max(3.4, 11 * k), C.line);
+    }],
+    ['.yr-give', (p, b, e) => { const w = e.firstElementChild.offsetWidth, y = b.y + b.h - 8; ground(p, b.x - 4, b.x + b.w + 4, y); p.ren({ x: b.cx - w * .03, y, h: w * 1.818, col: p.C.hot, arms: .92, up: .42, look: [0, .1], seed: 3 }); }],
+    ['.yr-packet', (p, b, e) => packet(p, b.cx, b.cy, e.offsetWidth, -.03, FAKE, '#742a16')],
 
     // The same ruler for both. One of them does not fit on it: all there is to see is its chin.
     ['.sm-ruler .sm-svg', (p, b) => {

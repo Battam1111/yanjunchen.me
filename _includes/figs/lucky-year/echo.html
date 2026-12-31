@@ -1,0 +1,31 @@
+{%- comment -%}
+  What fell out of the sky, and what was said right away ("This Seems to Be My Lucky Year"), in the language of the page. A
+  column is a day: what was said, what had fallen (data-it says which, figs.js draws it), the date. The last one is 中, "in",
+  in Chinese and a tick in the other two languages. Under the four stands the person they fell on.
+{%- endcomment -%}
+{%- case page.lang -%}
+  {%- when "zh" -%}
+    {%- assign head = "掉下来什么，嘴里就冒出来什么" -%}
+    {%- assign said = "好运年|失业|麻了|中了" | split: "|" -%}
+    {%- assign days = "2 月 1 日|2 月 6 日|8 月 21 日|12 月 17 日" | split: "|" -%}
+    {%- assign model = "新模型" -%}{%- assign paper = "论文" -%}{%- assign stamp = "退" -%}{%- assign got = "zhong" -%}
+    {%- assign caption = "天上掉下来什么，我嘴里就冒出来什么。" -%}
+  {%- when "ja" -%}
+    {%- assign head = "落ちてきたものが、そのまま口から出る" -%}
+    {%- assign said = "当たり年|無職|麻痺|通った" | split: "|" -%}
+    {%- assign days = "2 月 1 日|2 月 6 日|8 月 21 日|12 月 17 日" | split: "|" -%}
+    {%- assign model = "新モデル" -%}{%- assign paper = "論文" -%}{%- assign stamp = "否" -%}{%- assign got = "tick" -%}
+    {%- assign caption = "空から落ちてきたものが、そのまま口から出ていました。" -%}
+  {%- else -%}
+    {%- assign head = "Whatever falls, that’s what I say" -%}
+    {%- assign said = "Lucky year|Jobless|Numb|Got in" | split: "|" -%}
+    {%- assign days = "Feb 1|Feb 6|Aug 21|Dec 17" | split: "|" -%}
+    {%- assign model = "New model" -%}{%- assign paper = "Paper" -%}{%- assign stamp = "NO" -%}{%- assign got = "tick" -%}
+    {%- assign caption = "Whatever fell out of the sky came straight out of my mouth." -%}
+{%- endcase -%}
+<figure class="gf ef ef-f-echo"><div class="ef-box"><p class="ef-h">{{ head }}</p><div class="yr-days">
+  <div class="yr-day"><b class="yr-say">{{ said[0] }}</b><i class="yr-it" data-it="packet"></i><span class="yr-when">{{ days[0] }}</span></div>
+  <div class="yr-day"><b class="yr-say">{{ said[1] }}</b><span class="yr-it" data-it="model"><b class="yr-model">{{ model }}</b></span><span class="yr-when">{{ days[1] }}</span></div>
+  <div class="yr-day"><b class="yr-say">{{ said[2] }}</b><span class="yr-it" data-it="letter"><span class="yr-letter"><b class="yr-paper">{{ paper }}</b><b class="yr-no">{{ stamp }}</b></span></span><span class="yr-when">{{ days[2] }}</span></div>
+  <div class="yr-day"><b class="yr-say">{{ said[3] }}</b><i class="yr-it" data-it="{{ got }}"></i><span class="yr-when">{{ days[3] }}</span></div>
+</div><i class="yr-under"></i></div><figcaption class="ef-cap">{{ caption }}</figcaption></figure>

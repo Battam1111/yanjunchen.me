@@ -104,9 +104,9 @@
 
 /* Drawn: the plain shapes go. Their boxes stay where they are, the crayon reads them. The class is written three times
    so that it outweighs whatever rule gave the shape its colour. */
-.ck.ck.ck :is(.ef-dot, .ef-verdict, .ef-bar, .ef-node, .ef-chip, .ef-model, .ef-sw, .ef-bb-sw, .ef-group8, .c, .ef-dots .d, .rs, .ag, .dv i, .tk i, .sm-b i, .sm-door, .ef-codebox, .ef-brow .b, .gf-step, .gf-say, .gf-q, .ws-stamp, .wk-p, .wk-a, .wk-tag, .wk-say, .wk-board, .wk-tape),
+.ck.ck.ck :is(.ef-dot, .ef-verdict, .ef-bar, .ef-node, .ef-chip, .ef-model, .ef-sw, .ef-bb-sw, .ef-group8, .c, .ef-dots .d, .rs, .ag, .dv i, .tk i, .sm-b i, .sm-door, .ef-codebox, .ef-brow .b, .gf-step, .gf-say, .gf-q, .ws-stamp, .wk-p, .wk-a, .wk-tag, .wk-say, .wk-board, .wk-tape, .yr-sign, .yr-say, .yr-letter, .yr-no, .yr-end, .yr-packet),
 .ck.ck.ck.gf-replay { background: none; border-color: transparent; outline: 0; }
-.ck.ck.ck .wk-say { color: #14110e; }
+.ck.ck.ck :is(.wk-say, .yr-say) { color: #14110e; }
 /* Small words on a painted ground: right behind them the same colour once more, thin, because the paper that shows in the
    grain takes the contrast below 4.5 here and there. (Six classes: one more than the rule above, whose list has a pair.) */
 .ck.ck.ck.ck.ck .wk-tag { background: rgb(173 68 40 / 0.6) content-box; }
