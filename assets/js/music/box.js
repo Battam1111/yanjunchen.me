@@ -211,7 +211,8 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   // music, and the film stops where it is; so does the crayon film that talks (not-born-yet.js), at the button it has for that.
   const films = () => [...document.querySelectorAll('video, audio')].filter(v => !v.paused && !v.ended && !v.muted && v.volume > 0), waits = () => films().length > 0 || document.hidden && !asked;
   const instead = () => { for (const v of films()) v.pause(); document.querySelector('.nby-stop:not([hidden])')?.click(); };
-  const channel = root.BroadcastChannel ? new BroadcastChannel(KEY) : null; if (channel) channel.onmessage = () => { if (on) Box.stop('elsewhere'); }; // one page at a time
+  // One page at a time. Whoever leaves a page hangs up: a word that reaches a page the browser keeps for the way back has it thrown away.
+  let channel = null; const dial = () => { if (!root.BroadcastChannel) return; channel = new BroadcastChannel(KEY); channel.onmessage = () => { if (on) Box.stop('elsewhere'); }; }; dial();
   // The tune of the ground in sight, or of the essay one is reading; late at night, away from the line, the quiet one.
   const here = () => { const l = stage(), e = SONGS.findIndex(s => s.essay && location.pathname.includes(s.essay)); return l && !l.own ? l.kind : e >= 0 ? e : new Date().getHours() < 5 && !l ? 3 : cur?.k ?? 0; };
 
@@ -266,5 +267,5 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   document.addEventListener('visibilitychange', () => hush(waits()));
   document.addEventListener('click', e => { if (on && e.target.closest?.('.nby')) Box.stop('elsewhere'); }, true); // the crayon film that talks (not-born-yet.js) has been woken: it has a voice and a sound of its own
   // A page the browser has kept and brings back goes on where the reader has got to since, and is quiet if they have stopped it.
-  addEventListener('pagehide', () => { if (on) { on = false; clearInterval(timer); ac.suspend(); } }); addEventListener('pageshow', e => { if (!e.persisted || !B) return; B.quiet(ac.currentTime); if (before()) Box.auto(); else { root.Theatre?.lower(0); show(); } });
+  addEventListener('pagehide', () => { channel?.close(); channel = null; if (on) { on = false; clearInterval(timer); ac.suspend(); } }); addEventListener('pageshow', e => { if (!e.persisted) return; dial(); B?.quiet(ac.currentTime); if (before() && (B || !document.querySelector('[data-quiet]'))) Box.auto(); else if (B) { root.Theatre?.lower(0); show(); } });
 })(typeof window === 'undefined' ? globalThis : window);

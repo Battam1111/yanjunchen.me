@@ -116,7 +116,7 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
     // It opens with record k on: wound up as it comes, the lid goes up, the two stand up on the record and wait for the needle.
     // going: there was music on the page before, so it is simply there. Seconds until the needle may come down.
     raise(k, going) {
-      build(); const there = !wrap.hidden && V.lid > .9; clearTimeout(closing); wrap.hidden = false; wrap.classList.remove('is-off'); drop('rise', 'lid', 'spin', 'folk', 'arm', 'up', 'bow', 'wind'); const other = there && k !== kind; if (!other) was = kind = k; mark(); end = null; if (!going) say(there ? 5000 : 8000, there ? 0 : 1000); air.length = 0; stuck = 0; V.bow = 0;
+      build(); const there = !wrap.hidden && V.lid > .9; clearTimeout(closing); wrap.hidden = false; wrap.classList.remove('is-off'); drop('rise', 'lid', 'spin', 'folk', 'arm', 'up', 'bow', 'wind'); const other = there && !going && k !== kind; if (!other) was = kind = k; mark(); end = null; if (!going) say(there ? 5000 : 8000, there ? 0 : 1000); air.length = 0; stuck = 0; V.bow = 0;
       if (K.still.matches) { set({ rise: 1, lid: 1, arm: 118, up: 0, folk: 1, flip: 0 }); was = kind = k; mark(); paint(); return 0; } live(true);
       if (going) { set({ rise: .4, lid: 1, arm: 118, up: 0, spin: 1, folk: 1, flip: 0 }); to('rise', 1, 260, 0, slow); return 0; }
       if (there) { set({ rise: 1, lid: 1, folk: 1 }); to('spin', 1, 300); return other ? Theatre.swap(k) : 0; }
