@@ -142,18 +142,18 @@ announcements:
 
 <div lang="en" markdown="1">
 
-<p class="acknowledgement"><small><em>Thanks to Xiaoyu Shen and Dawei Zhu, who have guided me all along. Much of how I do research, I learned from them.</em></small></p>
+<p class="acknowledgement"><small><em>Thanks to Xiaoyu Shen and Dawei Zhu, who have guided me all along. Much of how I do research, I learned from them. Thanks also to Jiawen Zhang. Besides the two of them, nobody has talked research through with me as often or as deeply, and there is a lot I could not have done without Jiawen.</em></small></p>
 
 </div>
 
 <div lang="zh" markdown="1">
 
-<p class="acknowledgement"><small><em>感谢 Xiaoyu Shen 老师和 Dawei Zhu 师兄一直带着我，我做研究的方式，很多是跟他们学来的。</em></small></p>
+<p class="acknowledgement"><small><em>感谢 Xiaoyu Shen 老师和 Dawei Zhu 师兄一直带着我，我做研究的方式，很多是跟他们学来的。也感谢 Jiawen Zhang：除了他们两位，我跟 Jiawen 探讨研究最多，也最深；没有 Jiawen，我很多事情都做不成。</em></small></p>
 
 </div>
 
 <div lang="ja" markdown="1">
 
-<p class="acknowledgement"><small><em>いつも導いてくださる Xiaoyu Shen 先生と Dawei Zhu 先輩に感謝します。研究の進め方の多くは、お二人から学びました。</em></small></p>
+<p class="acknowledgement"><small><em>いつも導いてくださる Xiaoyu Shen 先生と Dawei Zhu 先輩に感謝します。研究の進め方の多くは、お二人から学びました。Jiawen Zhang さんにも感謝します。お二人のほかに、研究についてこれほど多く、深く話し合ってきた人はいません。Jiawen さんがいなければ、できなかったことがたくさんあります。</em></small></p>
 
 </div>
