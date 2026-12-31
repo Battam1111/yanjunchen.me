@@ -2,7 +2,8 @@
 # assets/video/<slug>/{zh,en}.{mp4,jpg}: portrait 720x1280 with the subtitles in the picture, and its cover, the one it
 # has wherever it is posted, title included, moved up a little so that the buttons of the player hide nothing (the
 # self-media window makes it: `web.py poster <essay>`). Chinese pages play the Chinese one, English and Japanese pages
-# the English one.
+# the English one. A film there is only in Chinese has no `en`, here and among its files: it is then on the Chinese pages
+# alone, and for the others its essay is one without a film.
 #   slug   the address of the essay it belongs to: the essay then shows it by itself (_layouts/post.liquid), and it
 #          brings the essay its character in the lists. A film without an essay says where it leads instead: `href`,
 #          `work` (the name there) and `kind` (paper or code); the paper or project links it with `film: <slug>`
@@ -13,6 +14,14 @@
 #          the one that is playing, in this order (_includes/films.liquid).
 #   line   one picture out of the essay, under its title on the home page: a scene or a quote, never a maxim.
 #   secs   how long each version is; tools/check_site.py holds the numbers on the pages against the files.
+- slug: lucky-year
+  who: lucky
+  zh: 今年似乎是我的好运年
+  line:
+    zh: 二月拆红包手气好，随口一说。年底翻回去看，好像还真说中了。
+    en: I said it in February, over a lucky red packet. By December, it seems I’d called it.
+    ja: 2 月、紅包の引きがよくて口にした一言。年末に読み返すと、どうやら当たっていた。
+  secs: { zh: 61 }
 - slug: ai-wont-carry-this-wok
   who: wok
   zh: 这锅，AI 不背！

@@ -6,8 +6,6 @@ date: 2026-12-31 12:00:00 +0800
 description: "今年送ったメッセージを最初から読み返して書いた、2026 年の振り返りです。2 月に「当たり年らしい」と言ってから、年末まで弱音は途切れませんでした。論文で使った方法で一年をたどり直し、本当に効いていた一歩を探します。"
 tags: [year-in-review, credit-assignment]
 categories: [essays]
-character: lucky
-line: "2 月、紅包の引きがよくて口にした一言。年末に読み返すと、どうやら当たっていた。"
 read_next: credit-assignment-outdated
 ---
 

@@ -13,6 +13,7 @@ layout: default
 {% endif %}
 {% assign w = site.data.words[site.active_lang] %}
 {% assign film = site.data.films | where: 'slug', page.slug | first %}
+{% unless film.en or site.active_lang == 'zh' %}{% assign film = nil %}{% endunless %}
 
 <div class="post single-post">
   <header class="post-header stand" data-acts>

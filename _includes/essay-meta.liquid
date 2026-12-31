@@ -1,4 +1,5 @@
-{%- comment -%} How long an essay takes to read, and its film if it has one: 13 min read · Film 0:57. The dot never starts a line. {%- endcomment -%}
+{%- comment -%} How long an essay takes to read, and its film if it has one that this page's reader can follow: 13 min read · Film 0:57. The dot never starts a line. {%- endcomment -%}
 {{- site.data.words[site.active_lang].min | replace: 'N', include.post.read_time -}}
 {%- assign essay_film = site.data.films | where: 'slug', include.post.slug | first -%}
+{%- unless essay_film.en or site.active_lang == 'zh' -%}{%- assign essay_film = nil -%}{%- endunless -%}
 {%- if essay_film %}&nbsp;· {% include film-link.liquid slug=include.post.slug %}{% endif -%}

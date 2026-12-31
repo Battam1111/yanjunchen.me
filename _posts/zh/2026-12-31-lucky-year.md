@@ -6,8 +6,6 @@ date: 2026-12-31 12:00:00 +0800
 description: "年底把自己今年发过的消息从头翻了一遍。二月随口说「今年似乎是我的好运年」，往后的丧气话就没断过；12 月 17 日下午五点还在说毕业即失业，晚上八点多，论文中了。"
 tags: [year-in-review, credit-assignment]
 categories: [essays]
-character: lucky
-line: "二月拆红包手气好，随口一说。年底翻回去看，好像还真说中了。"
 read_next: credit-assignment-outdated
 ---
 

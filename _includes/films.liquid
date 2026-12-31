@@ -1,11 +1,14 @@
 {%- comment -%}
-  Every film, for the screening room that assets/js/line.js opens (one film playing, the others under it by their
-  characters): title, files, and where it leads. Polyglot does not reach links inside JSON, so the language is put in here.
+  Every film in a language of this page's reader, for the screening room that assets/js/line.js opens (one film playing,
+  the others under it by their characters): title, files, and where it leads. Polyglot does not reach links inside JSON, so
+  the language is put in here.
 {%- endcomment -%}
 {%- assign film_words = site.data.words[site.active_lang] -%}
 {%- capture film_dir -%}{% if site.active_lang != site.default_lang %}/{{ site.active_lang }}{% endif %}{%- endcapture -%}
+{%- assign film_list = site.data.films -%}
+{%- if site.active_lang != 'zh' -%}{%- assign film_list = film_list | where_exp: 'f', 'f.en != nil' -%}{%- endif -%}
 <script type="application/json" id="films">{"films":[
-{%- for film in site.data.films -%}
+{%- for film in film_list -%}
   {%- assign film_title = film.en -%}{%- if site.active_lang == 'zh' -%}{%- assign film_title = film.zh -%}{%- endif -%}
   {%- capture film_src -%}{% include film-href.liquid film=film.slug %}{%- endcapture -%}
   {%- if film.href -%}

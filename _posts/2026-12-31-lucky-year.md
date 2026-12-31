@@ -6,8 +6,6 @@ date: 2026-12-31 12:00:00 +0800
 description: "I read back every message I sent in 2026. In February I said it seemed to be my lucky year, then spent the rest of it saying I was cooked. On December 17 the paper got in, and I went looking for the step that did it."
 tags: [year-in-review, credit-assignment]
 categories: [essays]
-character: lucky
-line: "I said it in February, over a lucky red packet. By December, it seems I'd called it."
 read_next: credit-assignment-outdated
 ---
 
