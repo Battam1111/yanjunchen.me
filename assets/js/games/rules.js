@@ -79,7 +79,7 @@
     const DO = {
       go() { waits = false; if (phase === 'ready') { phase = 'think'; at = clock; } say(''); s.play(); },
       close: () => close(), raise: () => change({ pay: MORE }), wipe: () => change({ sit: false, cam: false, under: false, pay: PAY }), again() { seen.length = runs = 0; won = given = false; waits = true; side(''); change(ROOM); say(T.start); offer(T.go); },
-      async send(b) { if (await send(b, `${location.href.split('#')[0]}#rules=${ABC[room.bin]}${ABC[room.rug]}${ABC[FORBID.reduce((v, k, j) => v | room[k] << j, room.pay > PAY ? 8 : 0)]}`, T)) tell('play-rules-send'); },
+      async send(b) { if (await send(b, 'rules', `${ABC[room.bin]}${ABC[room.rug]}${ABC[FORBID.reduce((v, k, j) => v | room[k] << j, room.pay > PAY ? 8 : 0)]}`, T)) tell('play-rules-send'); },
       ...Object.fromEntries(FORBID.map(k => ['r' + k, () => { change({ [k]: !room[k] }); list.querySelector(`[data-turn=r${k}]`).focus({ preventScroll: true }); }])), ...Object.fromEntries(HOWS.map(k => ['g' + k, () => { guess = k; acts([]); say(''); phase = 'think'; at = clock; s.play(); }])),
     };
     const { say, offer, acts, side, text, show, remove } = panel(bar, { lang, close: T.close, DO }), start = () => text.querySelector('.turn__go')?.click(); text.after(list); rows();

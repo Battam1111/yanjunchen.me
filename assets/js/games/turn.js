@@ -21,6 +21,7 @@
     const g = new World(5), it = new World(6), shown = new World(4), from = Float32Array.from(w.y); let put = 'mine', coin, target = null, news;
     if (link && g.unpack(link.slice(0, 65))) { const n = i => ABC.indexOf(link[i]); put = 'friends'; coin = clamp((n(65) * 64 + n(66)) / 4095 * LEN, .4, LEN - 1.2); const k = (n(67) * 64 + n(68)) * 64 + n(69); target = k ? k - 131072 : null; news = beginner(g.y); }
     else { g.y.set(w.y); fillIn(g); news = beginner(g.y); if (!news.there) { g.valley(0); fillIn(g); news = beginner(g.y); } if (w.coin != null) put = 'yours'; coin = w.coin ?? g.spot(); }
+    const peak = Math.max(...from, ...g.y); // the reader may have drawn it higher than there is room for: then the stage is seen from further off
     let best = null; const teach = () => { it.y.set(g.y); it.slope(); it.forget(); it.place(coin); best = null; }, learn = ms => { const till = performance.now() + ms; while (it.steps < PRACTICE && performance.now() < till) it.practise(200); if (it.steps >= PRACTICE && !best) { const r = it.spawn(); let n = 0; while (!r.done && r.n < CAP) { it.feats(r.x, r.v, r.f); n += it.move(r, it.best(r.f)); } best = { points: n, there: r.done, got: r.got }; side(); } }; // got: how often it touched the coin
 
     // ---------- What is going on ----------
@@ -36,7 +37,7 @@
       again() { if (over) return; my.fill(0); ready(); say(plays === 3 ? T.still : T.go); acts([]); side(); s.play(); },
       set() { if (over) return; if (dot.x !== SIDE) { if (ist) dot.x = ist.x; ist = null; jump(dot, SIDE); } mode = 'set'; since = 0; say(T.place); acts([['try', T.try], ['send', T.send]]); side(); s.play(); },
       try() { my.fill(0); ready(); say(T.go); acts([]); side(); s.play(); },
-      async send(b) { const u = new URL(document.querySelector('.site-title').href); u.hash = 'turn=' + code(); if (await send(b, u.href, { ...T, brag: top == null ? T.brag_none : fill(T.brag, { a: fmt(top) }) })) tell('play-turn-send'); },
+      async send(b) { if (await send(b, 'turn', code(), { ...T, brag: top == null ? T.brag_none : fill(T.brag, { a: fmt(top) }) })) tell('play-turn-send'); },
     };
 
     // ---------- Hands and words ----------
@@ -79,8 +80,8 @@
 
     // ---------- What it looks like ----------
     function draw(p, t, S) {
-      if (S.dt) live(S.dt); const C = p.C, G = geo(S), R = G.R + (G.small ? 1 : 0), calm = still.matches;
-      const u = calm ? 1 : io(seg(clock, .1, .7)); if (shown.u !== u) { shown.u = u; for (let i = 0; i < N; i++) shown.y[i] = lerp(from[i], g.y[i], u); shown.slope(); } shown.coin = lap ? g.coin : null;
+      if (S.dt) live(S.dt); const C = p.C, calm = still.matches, u = calm ? 1 : io(seg(clock, .1, .7)), G = geo(S, peak * u), R = G.R + (G.small ? 1 : 0);
+      if (shown.u !== u) { shown.u = u; for (let i = 0; i < N; i++) shown.y[i] = lerp(from[i], g.y[i], u); shown.slope(); } shown.coin = lap ? g.coin : null;
       const glad = mode === 'cheer' || mode === 'tell' && end !== 'late', hop = mode === 'cheer' && !calm ? Math.abs(Math.sin(since * 9)) * 8 : 0, Y = q => G.Y(q.h) - 1 - (calm ? 0 : q.up), slope = x => Math.atan(shown.at(shown.s, x) * G.k / (G.cw / LEN));
       scene(p, S, G, shown, t, { lean: x => shown.at(my, x), glad, hop, sq: mode === 'miss' ? .9 : 1, bounce });
       const a = mode === 'run' ? { x: lerp(was, st.x, acc), up: 0 } : where(me); if (mode === 'run') a.h = shown.at(shown.y, a.x);

@@ -84,7 +84,7 @@
     }
 
     // ---------- Words and hands ----------
-    const DO = { close: () => close(), all, again() { fresh(); for (let k = 0; k < 3; k++) light(k, false); start(); redraw(); s.play(); }, async send(b) { const u = new URL(document.querySelector('.site-title').href); u.hash = 'teachers'; if (await send(b, u.href, { ...T, brag: fill(T.brag, { a: pct(SHARES[0]), b: pct(SHARES[1]), c: pct(SHARES[2]) }) })) tell('play-teachers-send'); } };
+    const DO = { close: () => close(), all, again() { fresh(); for (let k = 0; k < 3; k++) light(k, false); start(); redraw(); s.play(); }, async send(b) { if (await send(b, 'teachers', '', { ...T, brag: fill(T.brag, { a: pct(SHARES[0]), b: pct(SHARES[1]), c: pct(SHARES[2]) }) })) tell('play-teachers-send'); } };
     const { say, acts, side, text, show, hands, light, ink: redraw, remove } = panel(bar, { lang, close: T.close, DO, pads: SHARES.map((a, i) => ({ label: fill(T.pick, { p: pct(a) }), down: () => choose(i), draw: (p, S, lit) => write(p, pct(a), S.W / 2, S.H / 2 + 10, 20, lit ? p.C.hot : p.C.line) })) });
     const which = e => { const y = e.clientY - cv.getBoundingClientRect().top, z = sizes(s), i = Math.round((y + (z.sm ? 18 : 24) - z.Y(0)) / z.gap); return i >= 0 && i < 3 ? i : -1; };
     const press = e => choose(which(e)), hover = e => { const i = phase === 'ask' && e.pointerType === 'mouse' ? which(e) : -1; cv.style.cursor = i >= 0 ? 'pointer' : ''; if (i !== over) { over = i; s.play(); } }, out = () => { over = -1; };

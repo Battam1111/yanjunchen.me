@@ -24,7 +24,7 @@ layout: default
       {%- assign game = site.data.games[page.slug] -%}
       {%- if game -%}
         {%- capture game_script -%}/assets/js/games/{{ game }}.js{%- endcapture -%}
-        <button type="button" class="stand__door" data-game="{{ game }}" data-src="{{ '/assets/js/games/kit.js' | relative_url | bust_file_cache }} {{ game_script | relative_url | bust_file_cache }}" aria-label="{{ w.games[game].door }}"></button><script type="application/json">{{ w.games[game] | jsonify }}</script>
+        <button type="button" class="stand__door" data-game="{{ game }}" data-card="{{ w.cards[game] | jsonify | escape }}" data-src="{{ '/assets/js/games/kit.js' | relative_url | bust_file_cache }} {{ game_script | relative_url | bust_file_cache }}" aria-label="{{ w.games[game].door }}"></button><script type="application/json">{{ w.games[game] | jsonify }}</script>
       {%- endif -%}
     </div>
     {% comment %} A no-break space before each dot: a line that wraps ends with it, never starts with it. {% endcomment %}

@@ -110,7 +110,7 @@
     }
 
     // ---------- Words and hands ----------
-    const DO = { close: () => close(), go, again: go, saw: () => look(true), missed: () => look(false), async send(b) { if (await send(b, location.href.split('#')[0] + '#sums=' + pack(times), { ...T, brag: fill(T.brag, { s: one(total) }) })) tell('play-sums-send'); } };
+    const DO = { close: () => close(), go, again: go, saw: () => look(true), missed: () => look(false), async send(b) { if (await send(b, 'sums', pack(times), { ...T, brag: fill(T.brag, { s: one(total) }) })) tell('play-sums-send'); } };
     const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0], tap = (d, i) => { type(d); light(i, true); setTimeout(() => light(i, false), 110); };
     const { say, offer, acts, side, text, show, light, hands, remove } = panel(bar, { lang, close: T.close, DO, cols: 5, pads: DIGITS.map((d, i) => ({ label: String(d), down: () => tap(d, i), draw: (p, S, lit) => write(p, String(d), S.W / 2, S.H / 2 + 11, 22, lit ? p.C.hot : p.C.body) })) });
     const key = e => { if (e.key === 'Escape') { close(); return; } if (e.metaKey || e.ctrlKey || e.altKey) return; if (/^[0-9]$/.test(e.key)) { e.preventDefault(); if (phase === 'ready') start(); else type(e.key); } else if (e.key === 'Backspace' && phase === 'run') { e.preventDefault(); typed = typed.slice(0, -1); } }; addEventListener('keydown', key);

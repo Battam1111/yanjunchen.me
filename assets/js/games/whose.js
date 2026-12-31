@@ -109,8 +109,8 @@
     // The number of the i-th: orange for the one that is on, pale once it was not that one, and for whoever never had a turn.
     const tone = (C, i) => marks?.[i] > 0 || i === pick ? C.hot : marks?.[i] < 0 || q && i > q.last && phase !== 'ready' && phase !== 'build' ? C.faint : C.line;
     const DO = {
-      close: () => close(), go, replay, other() { fresh(Date.now() % 9e8 + 1e3 | 0, T.new_one); },
-      async send(b) { const u = new URL(document.querySelector('.site-title').href); u.hash = `whose=${seed}-${Math.min(9, asked.length)}`; if (await send(b, u.href, { ...T, brag: fill(seed === today() ? T.brag_today : T.brag, { n: asked.length }) })) tell('play-whose-send'); },
+      close: () => close(), go, replay, other() { fresh(Date.now() % 9e8 + 1e3 | 0, T.new_one); history.replaceState(history.state, '', '#whose=' + seed); /* the address leads to this one now */ },
+      async send(b) { if (await send(b, 'whose', `${seed}-${Math.min(9, asked.length)}`, { ...T, brag: fill(seed === today() ? T.brag_today : T.brag, { n: asked.length }) })) tell('play-whose-send'); },
     };
     const { say, offer, acts, side, text, show, hands, ink: redraw, remove } = panel(bar, { lang, close: T.close, DO, pads: Array.from({ length: N }, (_, i) => ({ label: fill(T.pick, { i: i + 1 }), down: () => ask(i), draw: (p, S) => { write(p, String(i + 1), S.W / 2, S.H / 2 + 10, 20, tone(p.C, i)); if (marks?.[i] < 0) cross(p, S.W / 2, S.H / 2, 11, 2.4, p.C.line); } })) });
     const key = e => { if (e.key === 'Escape') { close(); return; } if (/^[1-7]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) ask(+e.key - 1); }; addEventListener('keydown', key);

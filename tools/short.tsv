@@ -3,11 +3,21 @@
 # in the reader's own language, a file, or a full address elsewhere. A name that has been given out stays.
 # Every film that has an essay has one here, or the build stops; a film that leads elsewhere (`href` in _data/films.yml)
 # has one by itself, under its own name: /c3, /vmaxrl.
+# One that leads to a game (its address ends in #<game>), or to a ground somebody drew, is also what a reader sends to
+# somebody else, so it has a title and a picture of its own in each language, /whose/, /zh/whose/ and /ja/whose/, and takes
+# along what is behind the #: /zh/whose/#20261231-3 opens that very tower. Words: `cards` in _data/words.yml; pictures:
+# assets/og/play-<name>.<language>.jpg.
+whose	/#whose
+turn	/#turn
+teachers	/#teachers
+line	/#ground
+treat	/blog/2026/credit-assignment-outdated/#treat
+rules	/blog/2026/shortcut-never-touches-grader/#rules
+sums	/blog/2026/is-smart-still-worth-it/#sums
 lucky	/blog/2026/lucky-year/
 wok	/blog/2026/ai-wont-carry-this-wok/
 above	/blog/2026/being-above-others/
 smart	/blog/2026/is-smart-still-worth-it/
-sums	/blog/2026/is-smart-still-worth-it/#sums
 learn	/blog/2026/do-humans-need-to-learn/
 bench	/blog/2026/big-bench-world-compression/
 credit	/blog/2026/credit-assignment-outdated/

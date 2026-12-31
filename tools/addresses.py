@@ -8,12 +8,16 @@
 #   the page it opens, and tells it which short address the reader came by (assets/js/site.js counts that). It may also
 #   lead to a file, or away from this site; a film without an essay has one by itself, under its own name. A shortening
 #   service would do the same from an address that is not ours, and every link given out would end with it.
+#   What a reader sends to somebody. A link to a game carries its tower or its rules behind the #, which no server gets to
+#   see, so wherever it was pasted it showed the home page. A short address that leads to a game is therefore a page in
+#   each language, with a title and a picture of that game to show (`cards` in _data/words.yml), which hands on what is
+#   behind the #. Up to 2026-12-31 fourteen of seventeen visits to the games came from links that friends had sent.
 #
 #   python tools/addresses.py _site
 import json
 import re
 import sys
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -62,6 +66,45 @@ AWAY = """  try {{
       navigator.sendBeacon("https://battam1111.goatcounter.com/count?p=from-{name}&t=from-{name}&e=true");
   }} catch (e) {{}}
   location.replace("{to}");"""
+# The page under a game. Nothing but a script leads on from it, and that only once somebody looks at it: what fetches a page
+# to make a card of it stays here and finds the card.
+CARD = """<!DOCTYPE html>
+<html lang="{tongue}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>{title} | Yanjun Chen</title>
+<meta name="description" content="{text}">
+<meta property="og:site_name" content="Yanjun Chen">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:url" content="{url}">
+<meta property="og:description" content="{text}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}">
+<meta property="og:locale" content="{tongue}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{text}">
+<meta name="twitter:image" content="{image}">
+<link rel="canonical" href="{page}">
+<script>
+(function () {{
+  var to = {pages}, key = "{key}", q = location.search, h = location.hash.slice(1);
+  if (!/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref={name}";
+  h = h.indexOf(key + "=") === 0 ? "#" + h : h ? "#" + key + "=" + h : "{bare}";
+  requestAnimationFrame(function () {{ location.replace((to[(navigator.language || "").slice(0, 2).toLowerCase()] || to["{tongue}"]) + q + h); }});
+}})();
+</script>
+</head>
+<body><p><a href="{page}{bare}">{title}</a></p></body>
+</html>
+"""
+TONGUES = ("en", "zh", "ja")
 
 
 def rows(name):
@@ -99,6 +142,32 @@ def short(site, name, to):
                         go=OURS.format(pages=json.dumps(pages), name=name, part=hash_ + part))
 
 
+def cards(site):
+    """What each game goes out as, in each language: the line of the home page carries the words for the title of the page."""
+    found = {}
+    for tongue in TONGUES:
+        home = built(site, "/" if tongue == "en" else f"/{tongue}/").read_text(encoding="utf-8")
+        words = re.search(r"""data-cards=(?:"([^"]*)"|'([^']*)')""", home) or sys.exit(f"the home page in {tongue} says nothing about the games (data-cards)")
+        found[tongue] = json.loads(unescape(words[1] or words[2]))
+    return found
+
+
+def plays(site, name, to, said):
+    """The pages under a game, one in each language: where each is, and what is in it. The one in English is also typed from
+    a slide, so that one opens in the reader's own language, like every short address; the others were sent by somebody who
+    was reading in that language."""
+    page, _, key = to.partition("#")
+    where = {t: ("" if t == "en" else f"/{t}") + page for t in TONGUES}
+    for tongue in TONGUES:
+        title, text = said[tongue][name]
+        image = f"/assets/og/play-{name}.{tongue}.jpg"
+        if not built(site, image).exists():
+            sys.exit(f"/{name} has no picture in {tongue}: {image}")
+        address = ("" if tongue == "en" else f"/{tongue}") + f"/{name}/"
+        yield address, CARD.format(tongue=tongue, title=escape(title.replace("|", "")), text=escape(text), url=HOST + address, image=HOST + image, page=HOST + where[tongue],
+                                   pages=json.dumps(where if tongue == "en" else {tongue: where[tongue]}), key=key, name=name, bare="" if name == "line" else "#" + key)
+
+
 def main():
     site = Path(sys.argv[1])
     moved, brief = rows("moved.tsv"), rows("short.tsv")
@@ -110,9 +179,17 @@ def main():
             sys.exit(f"short.tsv has no short address for the essay of {slug}")
     for old, new in moved:
         spot(site, "moved.tsv", old, new).write_text(PAGE.format(to=escape(HOST + new), host=HOST), encoding="utf-8", newline="\n")
+    said = cards(site)
+    for name in said["en"]:
+        if not any(name == n and "#" in to for n, to in brief):
+            sys.exit(f"words.yml has a card for {name}, and short.tsv no address that leads to it")
     for name, to in brief:
-        spot(site, "short.tsv", f"/{name}/", to.partition("#")[0]).write_text(short(site, name, to), encoding="utf-8", newline="\n")
-    print(f"{len(moved)} old addresses lead to where their content is now, {len(brief)} short ones to their pages")
+        if name in said["en"]:
+            for address, html in plays(site, name, to, said):
+                spot(site, "short.tsv", address, to.partition("#")[0]).write_text(html, encoding="utf-8", newline="\n")
+        else:
+            spot(site, "short.tsv", f"/{name}/", to.partition("#")[0]).write_text(short(site, name, to), encoding="utf-8", newline="\n")
+    print(f"{len(moved)} old addresses lead to where their content is now, {len(brief)} short ones to their pages, {len(said['en'])} of them with a card in {len(TONGUES)} languages")
 
 
 if __name__ == "__main__":

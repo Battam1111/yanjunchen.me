@@ -2,7 +2,7 @@
 // and the stage that opens at the head of an essay. Fetched together with a game, never before somebody asks for one.
 (function () {
   'use strict';
-  const { Sheet, still, puff, handOn } = window.LineKit;
+  const { Sheet, still, puff, handOn, address } = window.LineKit;
 
   // ---------- Numbers in crayon ----------
   // Each figure is one or two strokes in a box .58 wide and 1 high; a stroke of more than three points is rounded off.
@@ -80,8 +80,8 @@
   // People roll back into whatever lies behind the hill on the left and cannot get out: it is filled in up to the hilltop.
   const fillIn = w => { let top = 0; const n = w.y.length; for (let i = 0; i < n / 3; i++) if (w.y[i] > w.y[top]) top = i; for (let i = 0; i < top; i++) w.y[i] = w.y[top]; w.slope(); };
 
-  // A line about how it went, and under it a link that opens the game with that in it.
-  const send = (b, url, { brag, copied, send: label }) => handOn(b, brag + '\n' + url, { copied, label });
+  // A line about how it went, and under it a link that opens the game `name` with that, `code`, in it.
+  const send = (b, name, code, { brag, copied, send: label }) => handOn(b, brag + '\n' + address(name, code), { copied, label });
 
   // ---------- The stage at the head of an essay ----------
   // The line under the title goes down and makes room; the game plays on it. The date and the film step aside for its words.
