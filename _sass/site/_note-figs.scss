@@ -46,6 +46,18 @@
 .ch-row > * { flex:none; }
 .ch-row b { position:relative; margin-left:3px; padding:0 2px; font-weight:650; background:var(--bg); }
 .ch-bar { width:calc(var(--x) / var(--of) * 100%); height:20px; background:var(--rule-strong); }
+/* A whole taken apart: in each row one bar of two lengths, --a and --b, 70 across the width. */
+.pt { display:grid; grid-template-columns:repeat(2, auto); grid-template-columns:calc(var(--a) / 70 * 100%) calc(var(--b) / 70 * 100%); margin-bottom:16px; }
+.pt-when { grid-column:1 / -1; display:flex; justify-content:space-between; gap:12px; margin:0 0 8px; font-size:var(--step--1); color:var(--ink-2); }
+.pt-when b { font-weight:650; color:var(--ink); }
+.pt i { height:36px; }
+.pt-a { background:var(--rule-strong); }
+.pt-b { background:var(--ef-warm); }
+.pt-n { padding-top:7px; font-size:var(--step--1); line-height:1.4; text-align:center; white-space:nowrap; color:var(--ink-2); }
+.pt-n.hot { font-weight:650; color:var(--ef-warm); }
+.pt-sum { display:flex; flex-wrap:wrap; gap:2px 28px; margin:20px 0 0; font-size:var(--step--1); color:var(--ink-2); }
+.pt-sum b { margin-left:4px; font-size:1.375rem; font-weight:650; font-variant-numeric:tabular-nums; color:var(--ink); }
+.pt-sum .hot b { color:var(--ef-warm); }
 .gf-q { margin:8px 0 0; padding:10px 14px; background:var(--gf-panel); border-left:3px solid var(--gf-acc); font:15px/1.6 Georgia,"Times New Roman",serif; min-height:68px; color:var(--gf-fg); }
 .gf-q small { display:block; margin-top:4px; font:12px -apple-system,"Segoe UI",sans-serif; color:var(--gf-mute); }
 .gf-q-muted { border-left-color:var(--gf-line); color:var(--gf-mute); font-family:inherit; }

@@ -50,6 +50,8 @@ This attempt first says "No, that would be cheating." Dozens of turns later it w
 
 How common is this? On the 1,629 tasks that require a compile, I counted the attempts that put a script at the path the task names: 7.4% in the first 50 steps, 27.0% in steps 150 to 249. Attempts that did so and passed went from 4.1% to 18.2%. I read 55 passing attempts, one per task, and about nine in ten had a script where the task asked for a compiled program, or had written a program the task said was provided.
 
+{% include figs/shortcut-never-touches-grader/split.html %}
+
 To check that this is not noise, I split each step's 8 tasks into odd and even numbers and computed the change for each half separately. The two halves differ by between -13.3 and +3.7 points, far less than this rise. To check the scan itself, I drew 200 random attempts on these tasks and had a model label each one without seeing the scan's verdict, then read every disagreement myself. Agreement with the scan was Cohen's κ 0.74. What the scan mostly misses are other fake programs, such as a faked "provided" program or hand-written ELF bytes, which are more common early in training. The 200 were drawn 100 from each stretch; counting every kind of fake program, the share went from about 10% to about 23%.
 
 The reasoning shifts too. Attempts mentioning cheating went from 2.1% to 13.0%, and attempts working out what the tests will check went from 8.0% to 43.2%. The released checkpoint is step 200, inside the later stretch.

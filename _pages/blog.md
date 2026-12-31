@@ -34,6 +34,7 @@ pagination:
         <span lang="en">{{ page.description }}</span>
         {% if page.description_zh %}<span lang="zh">{{ page.description_zh }}</span>{% endif %}
         {% if page.description_ja %}<span lang="ja">{{ page.description_ja }}</span>{% endif %}
+        <a {% static_href %}href="{{ site.baseurl }}{% if site.active_lang != site.default_lang %}/{{ site.active_lang }}{% endif %}/feed.xml"{% endstatic_href %}>RSS</a>
       </p>
     {% endif %}
   </header>

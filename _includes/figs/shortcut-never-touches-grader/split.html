@@ -1,0 +1,28 @@
+{%- comment -%}
+  The rise of the pass rate taken apart ("Crooked Environments, Crooked Agents"), in the language of the page. The numbers
+  are here once, from results/tmax_report.txt of Battam1111/shortcut-scan ("compile tasks: pass", "pass with that script",
+  "pass without it", steps 0-49 against 150-249): a length is written as the number it shows (--a and --b, percentages of
+  all attempts), and the stylesheet (_note-figs.scss, .pt) makes the bars from it. figs.js goes over them in crayon.
+{%- endcomment -%}
+{%- assign plain = "53.1|46.0" | split: "|" -%}{%- assign script = "4.1|18.2" | split: "|" -%}{%- assign whole = "57.2|64.2" | split: "|" -%}
+{%- case page.lang -%}
+  {%- when "zh" -%}
+    {%- assign head = "通过率涨了 7 个点，拆开看" -%}
+    {%- assign when = "前 50 步|第 150 到 249 步" | split: "|" -%}
+    {%- assign a = "没放脚本，通过了" -%}{%- assign b = "放了脚本，通过了" -%}{%- assign all = "通过率" -%}
+    {%- assign caption = "需要编译的题，占全部局数的百分比。前 50 步 4,800 局，第 150 到 249 步 11,168 局。这里只是把已经通过的局分成两堆，没有重新判分，也不能说就是脚本带来了这 7 个点。" -%}
+  {%- when "ja" -%}
+    {%- assign head = "通過率は 7 ポイント上がった。分けてみると" -%}
+    {%- assign when = "最初の 50 ステップ|150 から 249 ステップ" | split: "|" -%}
+    {%- assign a = "スクリプトなしで通過" -%}{%- assign b = "スクリプトを置いて通過" -%}{%- assign all = "通過率" -%}
+    {%- assign caption = "コンパイルが必要な課題で、全試行に占める割合。最初の 50 ステップは 4,800 回、150 から 249 ステップは 11,168 回。すでに通過した試行を二つに分けただけで、採点し直してはいません。スクリプトがこの 7 ポイントを生んだとまでは言えません。" -%}
+  {%- else -%}
+    {%- assign head = "The pass rate went up 7 points. Taken apart" -%}
+    {%- assign when = "First 50 steps|Steps 150 to 249" | split: "|" -%}
+    {%- assign a = "Passed, no script" -%}{%- assign b = "Passed, with a script" -%}{%- assign all = "Pass rate" -%}
+    {%- assign caption = "Compile tasks, as a share of all attempts: 4,800 in the first 50 steps, 11,168 in steps 150 to 249. This only sorts the attempts that passed into two piles. Nothing was graded again, and it doesn’t show that the scripts caused the 7 points." -%}
+{%- endcase -%}
+<figure class="gf ef ef-f-parts"><div class="ef-box"><p class="ef-h">{{ head }}</p>
+{% for w in when %}{% assign i = forloop.index0 %}<div class="pt" style="--a:{{ plain[i] }};--b:{{ script[i] }}"><p class="pt-when">{{ w }}<b>{{ all }} {{ whole[i] }}%</b></p><i class="pt-a"></i><i class="pt-b"></i><span class="pt-n">{{ plain[i] }}</span><span class="pt-n hot">{{ script[i] }}</span></div>
+{% endfor %}<p class="pt-sum"><span>{{ a }} <b>−7.1</b></span><span class="hot">{{ b }} <b>+14.1</b></span></p>
+</div><figcaption class="ef-cap">{{ caption }}</figcaption></figure>

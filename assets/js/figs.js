@@ -230,6 +230,7 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
     // figure is about: orange, with the agent on it at the step the slider is at. The second is plain, the third grey.
     ['.ch-late', (p, b) => { for (let x = b.x + 8; x < b.x + b.w - 10; x += 15) p.bar([x, b.y + b.h - 4], [x + 12, b.y + b.h - 22], 2, p.C.faint, { seed: x }); }],
     ['.ch-bar', (p, b) => block(p, b, p.C.paper, p.A, 1.6)],
+    ['.pt-a', (p, b) => block(p, b, p.C.paper)], ['.pt-b', (p, b) => block(p, b, p.C.hot)], // a whole taken apart: what it is about in orange
     ['.ch-rule', (p, b, e) => dashed(p, [b.cx, b.y], [b.cx, b.y + b.h], e.classList.contains('now') ? p.C.hot : p.C.line, 2.8, p.B)],
     ['.ch polyline', (p, b, e, F) => { const m = e.getScreenCTM(); p.path([...e.points].map(q => [m.a * q.x + m.e - F.x, m.d * q.y + m.f - F.y]), 4.4, p.C[SERIES[nth(e, F, '.ch polyline')]]); }],
     ['.ch-key i', (p, b, e, F) => p.bar([b.x - 2, b.cy], [b.x + b.w, b.cy], 4.4, p.C[SERIES[nth(e, F, '.ch-key i')]], { on: p.B })],
