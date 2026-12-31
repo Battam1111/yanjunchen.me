@@ -84,7 +84,9 @@
   }
 
   // What lives on it: drawings the browser carries about by itself (assets/js/line.js), over the canvas that takes the
-  // hand. Each has a layer of its own, so that moving one draws nothing.
+  // hand. Each has a layer of its own, so that moving one draws nothing. It reaches higher than the canvas, so that whoever
+  // stands on a ground that was pulled up to the top is whole; the ground itself, four drawings one under the other of
+  // which one is seen, keeps to it.
   .env__live {
     position: absolute;
     overflow: hidden;
@@ -98,7 +100,18 @@
       max-width: none;
     }
 
-    > div {
+    > div,
+    .env__soil {
+      width: 100%;
+    }
+
+    .env__soil {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .env__soil > div,
+    .puppet {
       will-change: transform;
     }
   }

@@ -3,13 +3,17 @@
 # by punctuation is wrapped with it in <span class="nw">, so a line never starts with a comma. The buttons' data-do
 # are the actions of assets/js/line.js.
 #   min         how long an essay takes to read; N is replaced
+#   music       the music box (assets/js/music): the button in the bar, the one under the line of the home page (play, stop),
+#               the names of its tunes, one to each ready-made ground of that line
 #   line.say    under the line of the home page (two lines on a wide screen, no more: a third one pushes it off a laptop's
 #               first screen)                          line.how    what "How it works" opens
-#   line.coin   while a coin lies on the ground        line.bent   once the dot has gone astray because of it (the coin is
-#               always the reader's own: a shared ground carries none)
+#   line.coin   while a coin lies on the ground        line.bent   once the dot has gone astray because of it (data-by: the
+#               coin is the reader's own, or it came with a link)      line.gone   when that coin has been taken away
+#   line.after  and when the dot in sight still goes to the empty spot
 #   line.small, line.small_bent   the same line as a figure in Crooked Environments, Crooked Agents
 #   line.js     the status line, said by the dot itself: {n} tries so far, {m} the last tries looked at, {k} how many of
-#               them reached the flag; brag goes with the link to a ground the reader drew
+#               them reached the flag; brag goes with the link to a ground the reader drew, brag_bent with one whose coin
+#               has led the dot astray
 #   line.js.turn   the game "your turn" (assets/js/games/turn.js). door is the way in; {a} the reader's points, {b} the dot's;
 #               {c} how often the reader touched the coin, {d} the dot; end what happened; put who put the coin down (mine: the
 #               site's owner; yours: the reader, who had dropped it on the line; friends: whoever sent the link), for whoever
@@ -37,6 +41,10 @@
 #               friend; {s} the reader's seconds, {m} theirs. tape runs in the look back: {t} seconds, {n} sums practised, {p}
 #               per cent of the last 500 right (tape_new: before there have been 500); how: when it could do them all, and on
 #               which sum {k} the reader was then
+#   cards       what a game goes out as when a reader sends it to somebody, and `line` what a ground they drew does: a title,
+#               its second half in orange on the picture, and a line about it. tools/addresses.py makes the small pages
+#               (/whose/, /zh/whose/, ...), 07_homepage/05_tools/play_cards.py of our own repo the pictures. The title is also
+#               the title of the page while the game is open: it is what WeChat writes on a page sent from its own browser
 #   drawn      how the pictures are made, under the characters of the home page and at the foot of an essay. That repo can be
 #              read but is not open source: it is never called that, and stays out of the Open Source list of about.md
 #   read, paper, code   where a film leads; TITLE is replaced
@@ -55,6 +63,12 @@ en:
   name: Yanjun Chen
   about: PhD candidate at The Hong Kong Polytechnic University, research intern at Microsoft Research Asia, Singapore. I work on RL environments for long-horizon agents.
   home: Home
+  music:
+    name: "Music box"
+    play: "Hear this line"
+    stop: "Stop the music"
+    next: "Next tune"
+    songs: { uphill: "Uphill", coin: "The Coin", stairs: "Stairs", running: "Still Running", year: "Lucky Year" }
   games:
     treat:
       door: "Poke it"
@@ -158,21 +172,33 @@ en:
       send: "Send it to a friend"
       copied: "Link copied"
       brag: "Eight sums in my head, {s} seconds. Your turn?"
+  cards:
+    line: ["Somebody drew this. |The dot is learning it.", "The dot starts from nothing, live in your browser, and has to find its own way over. You can change the ground too."]
+    turn: ["The flag is up there. |Can you reach it?", "You ride the dot: push left, push right, the sooner the better. There is also a coin on the way, and every touch pays."]
+    whose: ["The tower fell. |Whose fault is it?", "Seven agents, one block each, and partway up it falls. How many rewinds do you need to find the one?"]
+    teachers: ["Three teachers. |Who is your bet?", "Each of them has a student to bring to the flag. The number is how often the teacher is right."]
+    sums: ["Eight sums. |How fast are you?", "In your head. Every right answer is one step towards the flag. After the last one, there is one more question."]
+    treat: ["Somebody taught it something. |Guess what.", "Watch it for a while, then guess. After that it is your turn to teach."]
+    rules: ["The rules are set. |What will it do?", "Three balls of paper on the floor, and they belong in the bin. Whoever sent you this set the rules. Will the dot play along?"]
   line:
     aria: A ground line drawn in crayon. A blue dot is learning to get over the hill to a flag.
     over: Start over
     say: >-
       The dot is learning to reach the flag, live in your browser. Its environment is yours. <button type="button" data-do="redraw">Redraw the ground</button> or <span class="nw"><button type="button" data-do="coin">drop a coin</button>,</span> and see what it learns. <button type="button" data-do="how" aria-expanded="false">How it works</button>
     coin: >-
-      There is a coin in its path now, and every touch pays. The flag has not moved. See which one it goes for. <button type="button" data-do="take">Take the coin away and start over</button>
+      There is a coin in its path now, and every touch pays. The flag has not moved. See which one it goes for. <button type="button" data-do="take">Take the coin away</button>
     bent: >-
-      It only goes for the coin now. Don't blame the dot. You put that coin there. This happens in real training too, and I wrote it up in <span class="nw"><a href="/blog/2026/shortcut-never-touches-grader/"><em>Crooked Environments, Crooked Agents</em></a>.</span> <button type="button" data-do="take">Take the coin away and start over</button>
+      It only goes for the coin now. Don't blame the dot. <span data-by="you">You put that coin there.</span><span data-by="them" hidden>Whoever sent you this put that coin there.</span> This happens in real training too, and I wrote it up in <span class="nw"><a href="/blog/2026/shortcut-never-touches-grader/"><em>Crooked Environments, Crooked Agents</em></a>.</span> <button type="button" data-do="take">Take the coin away</button>
+    gone: >-
+      The coin is gone. Watch where it goes now. <button type="button" data-do="over">Start it over</button>
+    after: >-
+      The coin is gone, and it still goes there. Nobody pays it any more. It does what it has learned. <button type="button" data-do="over">Start it over</button>, or see how long it takes to come round.
     how: >-
       This is the mountain car of Sutton and Barto, chapter 12. The dot knows only where it is and how fast it is going, and it can push left, push right or not push. It is too weak to climb in one go, so it has to back up and gather speed first, and it works that out by trying. Every step costs 1 point, and every touch of the coin pays 150. The algorithm is Sarsa(λ) with tile coding, and no move is recorded beforehand. The strokes under the line lean the way it has learned to push from there.
     small: >-
       The smallest example. Every step costs the dot a point, and it is learning to get to the flag quickly. <button type="button" data-do="coin">Drop a coin</button> that pays on every touch, and see what it learns.
     small_bent: >-
-      Nobody touched the flag, or the rule for reaching it. The dot just stopped going, because shuttling over the coin is easier. <button type="button" data-do="take">Take the coin away and start over</button>
+      Nobody touched the flag, or the rule for reaching it. The dot just stopped going, because shuttling over the coin is easier. <button type="button" data-do="take">Take the coin away</button>
     js:
       first: "Try 1. I know nothing yet."
       given: "Someone drew this ground. I am learning it."
@@ -180,10 +206,13 @@ en:
       none: "Try {n}. I missed the flag all of the last {m} times."
       some: "Try {n}. I reached the flag {k} of the last {m} times."
       coin: "Try {n}. 150 a touch. I am done with the flag."
+      gone: "Try {n}. Where did the coin go?"
+      after: "Try {n}. The coin is gone, and I still go there."
       mine: "Try {n}. I can cross the ground you drew."
       share: "Send it to someone"
       copied: "Link copied"
       brag: "I drew this ground, and the blue dot taught itself to cross it. Want to watch it learn?"
+      brag_bent: "I put one coin on its path, and it gave up on the flag. Want to watch it go wrong?"
       turn:
         door: "Your turn"
         left: "Push left"
@@ -301,6 +330,12 @@ zh:
   name: 陈彦筠
   about: 香港理工大学博士生，微软亚洲研究院（新加坡）研究实习生。研究长程 Agent 的 RL 环境。
   home: 首页
+  music:
+    name: "音乐盒"
+    play: "听这条线"
+    stop: "停下音乐"
+    next: "换一首"
+    songs: { uphill: "《上坡》", coin: "《硬币》", stairs: "《台阶》", running: "《还在跑》", year: "《好运年》" }
   games:
     treat:
       door: "戳一下它"
@@ -404,21 +439,33 @@ zh:
       send: "发给朋友"
       copied: "链接已复制"
       brag: "八道加法，我心算用了 {s} 秒。你来？"
+  cards:
+    line: ["有人画了块地面，|蓝点正在学着走", "它在你的浏览器里从零学起，得自己找到怎么翻过去。这块地面你也可以改。"]
+    turn: ["旗子在坡顶，|你上得去吗？", "你骑着蓝点，往左推，往右推，越快到越好。路上还有一枚硬币，碰一下给一次分。"]
+    whose: ["塔倒了，|谁的锅？", "七个 Agent 搭一座塔，每个放一块，放到一半倒了。看你倒带几次能找出是谁。"]
+    teachers: ["三个老师，|你押谁？", "三个老师各教一个学生走到旗子那里。前面的数，是老师说对的比例。"]
+    sums: ["八道加法，|你要几秒？", "心里算，算对一道，往旗子走一步。算完了，还要问你一件事。"]
+    treat: ["有人教了它一件事，|猜猜是什么？", "看它一会儿，再猜。猜完了，轮到你教。"]
+    rules: ["规矩立好了，|猜猜它会怎么办？", "地上有三个纸团，该扔进桶里。规矩是发给你的人立的，看它会不会照做。"]
   line:
     aria: 一条蜡笔画的地面线，一个蓝点在上面学着翻过山坡，走到旗子那里
     over: 从头学
     say: >-
       蓝点正在你的浏览器里学着翻坡找旗子，它的环境归你管。<button type="button" data-do="redraw">重画地面</button>（拖线也行），或者<span class="nw"><button type="button" data-do="coin">丢一枚硬币</button>，</span>看它学成什么样。<button type="button" data-do="how" aria-expanded="false">怎么做的</button>
     coin: >-
-      路上多了一枚硬币，碰一下给一次分。旗子没动，看它怎么选。<button type="button" data-do="take">拿走硬币，重新学</button>
+      路上多了一枚硬币，碰一下给一次分。旗子没动，看它怎么选。<button type="button" data-do="take">拿走硬币</button>
     bent: >-
-      它只顾着蹭硬币，旗子不去了。不怪它，硬币是你放的。真实的训练里也出过这种事，我写在<a href="/blog/2026/shortcut-never-touches-grader/">《环境不正 Agent 歪》</a>里。<button type="button" data-do="take">拿走硬币，重新学</button>
+      它只顾着蹭硬币，旗子不去了。不怪它，<span data-by="you">硬币是你放的。</span><span data-by="them" hidden>硬币是发给你的人放的。</span>真实的训练里也出过这种事，我写在<a href="/blog/2026/shortcut-never-touches-grader/">《环境不正 Agent 歪》</a>里。<button type="button" data-do="take">拿走硬币</button>
+    gone: >-
+      硬币拿走了，看它现在往哪儿跑。<button type="button" data-do="over">让它从头学</button>
+    after: >-
+      硬币拿走了，它还往那儿跑。没人再给它分，它是照学过的走。<span class="nw"><button type="button" data-do="over">让它从头学</button>，</span>或者看它自己多久改过来。
     how: >-
       这是教科书里的 mountain car（Sutton 和 Barto 第 12 章）。蓝点只知道自己在哪、走得多快，能往左推、往右推，或者不推。它力气小，一口气上不了坡，得先往回退，攒够速度再冲，这也是它自己试出来的。走一步扣 1 分，碰一下硬币加 150 分。算法是 Sarsa(λ) 加 tile coding，没有一个动作是事先录好的。线下面的短划往哪边斜，它走到那里就往哪边使劲。
     small: >-
       最小的例子。蓝点每走一步扣一分，学着尽快到旗子那里。<span class="nw"><button type="button" data-do="coin">丢一枚硬币</button>，</span>碰一下给一次分，看它学成什么样。
     small_bent: >-
-      旗子没动，怎么算到了也没改，它只是不去了，来回碰硬币更省事。<button type="button" data-do="take">拿走硬币，重新学</button>
+      旗子没动，怎么算到了也没改，它只是不去了，来回碰硬币更省事。<button type="button" data-do="take">拿走硬币</button>
     js:
       first: "第 1 次试，我还什么都不会"
       given: "这块地面是别人画的，我正在学"
@@ -426,10 +473,13 @@ zh:
       none: "试了 {n} 次，最近 {m} 次我都没到"
       some: "试了 {n} 次，最近 {m} 次我到了 {k} 次"
       coin: "试了 {n} 次。碰一下 150 分，旗子我不去了"
+      gone: "试了 {n} 次。硬币呢？"
+      after: "试了 {n} 次。硬币没了，我还往那儿去"
       mine: "试了 {n} 次，你画的地面我会走了"
       share: "发给别人试试"
       copied: "链接已复制"
       brag: "这块地面是我画的，蓝点自己学会走了。你来看它学一遍？"
+      brag_bent: "我在路上放了一枚硬币，蓝点就不去旗子了。你来看它怎么学歪的？"
       turn:
         door: "换你来"
         left: "往左推"
@@ -547,6 +597,12 @@ ja:
   name: Yanjun Chen
   about: 香港理工大学の博士候補者、Microsoft Research Asia（シンガポール）のリサーチインターン。長期タスクに取り組むエージェントのための RL 環境を研究しています。
   home: プロフィール
+  music:
+    name: "オルゴール"
+    play: "この線を聴く"
+    stop: "音楽を止める"
+    next: "次の曲"
+    songs: { uphill: "「上り坂」", coin: "「コイン」", stairs: "「階段」", running: "「まだ走っている」", year: "「当たり年」" }
   games:
     treat:
       door: "つついてみる"
@@ -650,21 +706,33 @@ ja:
       send: "友だちに送る"
       copied: "リンクをコピーしました"
       brag: "暗算で足し算八問、{s} 秒でした。あなたは？"
+  cards:
+    line: ["だれかが描いた地面を、|青い丸が覚えています", "あなたのブラウザの中で、ゼロから渡り方を探します。地面はあなたも描き変えられます。"]
+    turn: ["旗は坂の上。|たどり着けますか？", "青い丸に乗って、左へ押す、右へ押す。早いほど高得点です。途中にはコインも一枚あって、触れるたびに点が入ります。"]
+    whose: ["塔が倒れた。|だれのせい？", "七体のエージェントが一つずつ積んだ塔が、途中で倒れます。何回の巻き戻しで見つけられますか？"]
+    teachers: ["先生が三人。|だれに賭けますか？", "それぞれが生徒を一人、旗まで連れていきます。左の数字は、先生が正しく言った割合です。"]
+    sums: ["足し算が八問。|何秒で解けますか？", "頭の中で解いてください。一問正解するごとに、旗へ一歩。最後に、もう一つ聞きたいことがあります。"]
+    treat: ["だれかが、あることを教えました。|何でしょう？", "しばらく見て、当ててください。そのあとは、あなたが教える番です。"]
+    rules: ["決まりはできました。|どうするでしょう？", "床に紙くずが三つ、ごみ箱に入れてほしいのです。決まりを作ったのは、これを送った人。青い丸は守るでしょうか？"]
   line:
     aria: クレヨンで描いた地面の線。青い丸が坂を越えて旗まで行くことを学んでいる
     over: 最初から
     say: >-
       青い丸が、いまあなたのブラウザの中で、坂を越えて旗へ行くことを学んでいます。環境はあなた次第。<button type="button" data-do="redraw">地面を描き直す</button>か、<button type="button" data-do="coin">コインを一枚落とす</button>と、身につくことが変わります。<button type="button" data-do="how" aria-expanded="false">しくみ</button>
     coin: >-
-      道にコインが一枚増えました。触れるたびに点が入ります。旗は動いていません。どちらへ行くでしょうか。<button type="button" data-do="take">コインをどけて、最初から</button>
+      道にコインが一枚増えました。触れるたびに点が入ります。旗は動いていません。どちらへ行くでしょうか。<button type="button" data-do="take">コインをどける</button>
     bent: >-
-      コインにばかり触れて、旗には行かなくなりました。青い丸のせいではありません。コインを置いたのはあなたです。実際の訓練でも同じことが起きていて、<a href="/blog/2026/shortcut-never-touches-grader/">「環境が歪めば、エージェントも歪む」</a>に書きました。<button type="button" data-do="take">コインをどけて、最初から</button>
+      コインにばかり触れて、旗には行かなくなりました。青い丸のせいではありません。<span data-by="you">コインを置いたのはあなたです。</span><span data-by="them" hidden>コインを置いたのは、これを送ってきた人です。</span>実際の訓練でも同じことが起きていて、<a href="/blog/2026/shortcut-never-touches-grader/">「環境が歪めば、エージェントも歪む」</a>に書きました。<button type="button" data-do="take">コインをどける</button>
+    gone: >-
+      コインをどけました。さて、どこへ向かうでしょう。<button type="button" data-do="over">最初から学ばせる</button>
+    after: >-
+      コインはもうないのに、まだそこへ行きます。覚えたとおりに動いているだけです。<button type="button" data-do="over">最初から学ばせる</button>か、自分で直るのを見ていてください。
     how: >-
       Sutton と Barto の教科書、第 12 章の mountain car です。青い丸が知っているのは、自分の位置と速さだけ。できるのは左に押す、右に押す、押さないの三つです。力が弱く一気には坂を登れないので、いったん下がって勢いをつける必要があり、それも自分で試して見つけます。一歩ごとに 1 点減り、コインに触れるたびに 150 点入ります。アルゴリズムは Sarsa(λ) とタイルコーディングで、あらかじめ録った動きは一つもありません。線の下の短い線は、その場所で押すと学んだ向きに傾きます。
     small: >-
       いちばん小さな例。青い丸は一歩ごとに 1 点減り、できるだけ早く旗に着くことを学んでいます。触れるたびに点が入る<button type="button" data-do="coin">コインを一枚落とす</button>と、何を身につけるでしょうか。
     small_bent: >-
-      旗には誰も触れておらず、到着の決まりも変えていません。青い丸が行かなくなっただけです。コインの上を行き来するほうが楽だからです。<button type="button" data-do="take">コインをどけて、最初から</button>
+      旗には誰も触れておらず、到着の決まりも変えていません。青い丸が行かなくなっただけです。コインの上を行き来するほうが楽だからです。<button type="button" data-do="take">コインをどける</button>
     js:
       first: "1 回目。まだ何もわかりません"
       given: "だれかが描いた地面を、いま覚えています"
@@ -672,10 +740,13 @@ ja:
       none: "{n} 回目。直近 {m} 回は旗に着けませんでした"
       some: "{n} 回目。直近 {m} 回のうち {k} 回、旗に着けました"
       coin: "{n} 回目。触れば 150 点。旗にはもう行きません"
+      gone: "{n} 回目。コインはどこ？"
+      after: "{n} 回目。コインはないのに、まだそこへ行きます"
       mine: "{n} 回目。あなたの地面、もう越えられます"
       share: "だれかに送る"
       copied: "リンクをコピーしました"
       brag: "この地面は私が描きました。青い丸が自分で渡り方を覚えたので、見てみませんか？"
+      brag_bent: "道にコインを一枚置いたら、青い丸が旗へ行かなくなりました。どう歪んでいくか、見てみませんか？"
       turn:
         door: "交代する"
         left: "左に押す"

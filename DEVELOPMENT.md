@@ -95,6 +95,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `assets/js/line.js`, `_includes/line.liquid`, `films.liquid`, `_data/words.yml`, `_data/films.yml` | The crayon line that runs through the site, no library: the dot under the first screen that learns in the reader's browser, one character per essay, the films opened in place (section 5, "The crayon line"). |
 | `assets/js/crayon.js`, `_sass/site/_crayon-inks.scss` | How everything here is drawn: the crayon, its shader, the pen, the person, the blue dot and the other characters; and the twelve colours, light and dark (`--ck-*`). Neither is written here. Their source is the repo `Battam1111/WonkyCrayon`, which the films are drawn with too; `bundle.py` there puts both files together, so a change is made there and brought over whole: `python bundle.py <here>/assets/js/crayon.js <here>/_sass/site/_crayon-inks.scss ':root[data-theme="dark"], .cinema'` (the screening room, `.cinema`, is dark in either theme). |
 | `assets/js/figs.js`, `_includes/figs/` | The figures of the essays. A figure is ordinary HTML with its words and its data in it, laid out by the browser; `figs.js` goes over its shapes in crayon. A chart is no exception (`.ch` in `_note-figs.scss`): places are written in the units of the chart and the stylesheet makes percentages of them, so it needs no library and no redrawing (until 2026-12-27 two charts loaded 835 KB of Vega). |
+| `assets/js/music/songs.js`, `box.js`; `music:` in `_data/words.yml` | The music box: five tunes, one written along each ready-made ground of the line, and what plays them (section 5, "The music box"). `songs.js` is notes on paper and stands under the licence of the essays; `box.js` makes every sound in the reader's browser. Neither is fetched before somebody asks for music. |
 | `_pages/not-born-yet.md`, `_data/not_born_yet.yml`, `_includes/not-born-yet-door.liquid`, `_sass/site/_not-born-yet.scss`, `assets/js/not-born-yet.js`, `assets/not-born-yet/` | "Hello, I'm not born yet": a film that is drawn while it plays, so that whoever watches can interrupt it. Its page, and the door to it on the home page (between Open source and the essays; the words about the model in "now" lead there too). The film is one file, made outside this repo and brought over whole with its voices, its words and the letters it writes: change it there, not here. The page gives it room, and the stylesheet dresses what it makes. Until it is woken it draws one still picture and fetches no voice; stopped, or a minute after its end, it draws nothing. |
 | `assets/js/bibsearch.js` | The Publications filter and the year chart built from the entries on the page. |
 | `assets/js/count.js` | GoatCounter's own script, unchanged, served from here (section 8). |
@@ -111,7 +112,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `_plugins/lang-blocks.rb` | Keeps only the build's own language in each page and in each post body (section 6). |
 | `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). Google could not fetch it in the three months the site stood at `github.io`, under any of three names, and read it nine minutes after it was handed in at the site's own domain. |
 | `tools/moved.tsv` | The addresses this site once had and where their content is now, one per line; the build makes a page at each that leads there (`tools/addresses.py`). Give a page another address, or take one away: add a line. |
-| `tools/short.tsv` | The short addresses, `yanjunchen.me/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`), or a file, or a page elsewhere. A film with an essay needs one, and the build stops without it; a film that leads elsewhere has one under its own name (`/c3`, `/vmaxrl`). |
+| `tools/short.tsv` | The short addresses, `yanjunchen.me/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`), or a file, or a page elsewhere. A film with an essay needs one, and the build stops without it; a film that leads elsewhere has one under its own name (`/c3`, `/vmaxrl`). One that leads to a game is what readers send each other, so it is a page in each language (`/whose/`, `/zh/whose/`, `/ja/whose/`) with a title and a picture of that game: its words are `cards` in `_data/words.yml`, its pictures `assets/og/play-<name>.<language>.jpg` (`play_cards.py` in the folder of our own tools), and the build stops when one is missing. |
 | `_whole/<name>/` | A page that came whole, one file with its own styles and scripts, in one language. The build puts it at `/<name>/` byte for byte, after everything that changes or checks the pages of the site, so none of the rules here apply to it, and nothing on the site or in the sitemap leads to it unless somebody links it. `/film/` (2026-12-30): how to make a one-minute film out of one sentence. |
 | `tools/cv/` | The CV->PDF pipeline (see section 7). Source, run manually; not part of the Jekyll build. |
 | `_data/socials.yml` | Email, ORCID, Scholar, GitHub, X. |
@@ -197,11 +198,40 @@ One line of crayon runs through the site: the line is the environment, and every
 - The words under the line and the line's status are in `_data/words.yml`; the line can be put into an essay as a figure
   with `{% include line.liquid figure=true %}`.
 - A film opens in place, with all the others under it (`_includes/films.liquid` writes the list into every page). Its
-  address on this site is `<any page>#film=<slug>`; a ground the reader drew is `/#ground=<65 letters>`.
+  address on this site is `<any page>#film=<slug>`; a ground the reader drew is `/#ground=<65 letters>`, and with
+  `&coin=<letter>` the coin on it goes along. While a film or a game is open the address says so, the links to the other
+  languages take it along, and it is what it was once that is closed.
+- Taking the coin away takes away the coin alone. What it has taught stays, so the dot goes on running to the empty spot,
+  and the words say that only once the dot in sight has done it (one run in twenty never does). Until 2026-12-31 the button
+  also wiped what the dot had learned, and with it the one thing this line is there to show.
 - What readers do with it is counted once per page view as GoatCounter events: `line-draw`, `line-redraw`, `line-coin`,
-  `line-share`, `film-<slug>`; the games add `play-<game>`.
+  `line-share`, `line-share-coin` (sent on with the coin that has led the dot astray), `film-<slug>` (opened here, or
+  played where it stands in its essay), `music`, `music-next`; the games add `play-<game>`.
 - With "reduce motion" nothing moves: the dot learns out of sight and then stands where its last try got it, which is the
   flag unless there is a coin on the way.
+
+### The music box (`assets/js/music/`, ♪ in the bar and "Hear this line" under the line)
+
+**The line is the score.** A tune is sung from one end of the line to the other, part A on the way to the flag and part B on
+the way back, and where the ground is high the note is high. There is one tune for each ready-made ground of `line.js`
+(`GROUNDS[k]` belongs to `SONGS[k]`); two of them lead to the essay they belong to, and that essay starts with its own.
+
+- A reader who draws another ground hears the same tune bent to it: a note goes up or down by how far the ground did, 14
+  semitones to a unit, and is then put into the chord of the moment (`sing`), so whatever is drawn is in tune. A dot that
+  has been led astray takes the tune with it: the two bars around the coin come round until the coin is taken away.
+- The music belongs to whichever ground is in sight: another tune asks the crayon for its ground, another ground brings
+  its tune, and a ground of the reader's own is left alone. After five tunes it stops by itself.
+- No recording is fetched. Each sound is worked out once, as a handful of tones that ring and die away, and handed to the
+  audio 1.7 seconds early, so a busy page is never heard. The first press fetches 15 KB in two files; until then there is
+  only the button.
+- On from page to page: where it was is kept in `sessionStorage` (`music-box`), and the next page goes on from there
+  where the browser allows it, otherwise at the first touch. One page sings at a time. A film, or the film that talks,
+  makes it wait or stop; and whoever asks for music while a film runs stops the film: the last one asked for is heard.
+- Standing still costs nothing, playing about a fifth of one core, most of it the sound itself. The mark in the bar nods
+  with a style set once a beat: as an animation without an end it had the whole page put together anew at every frame,
+  19 % of a core on a page where nothing else moved.
+- After a change to a tune: `music_notes_test.js` (every bar full, every long note in its chord, high where the ground is
+  high) and `music_render.py` (loudness and balance, against a piece he likes), both with our own tools.
 
 ### The games on the line (`assets/js/games/`, `_sass/site/_play.scss`)
 
@@ -226,8 +256,10 @@ made the environment what it is ("Don't blame the dot. You put that coin there."
   name a key there `no`, `yes`, `on` or `off`: YAML reads those as true or false.
 - A game on the line is `play({ root, cv, s, w, geo, T, lang, link, leave })`, one at the head of an essay is
   `play({ head, T, lang, link, leave })`. Both return `{ close, peek }`: Escape closes, `peek()` is for the checks. What
-  a reader sends to a friend travels in the address: `#turn=` a ground, a coin and points, `#whose=` a tower, `#treat=` a
-  trained pupil, `#rules=` a room and its rules, `#sums=` eight times (the owner's own, whom every other reader
+  a reader sends to a friend travels behind the # of the game's own small page (`/zh/whose/#20261231-3`; section 4,
+  `tools/short.tsv`), which shows the game wherever the link is pasted and hands the rest on as `#whose=...`: `turn` a
+  ground, a coin and points, `whose` a tower, `treat` a trained pupil, `rules` a room and its rules, `sums` eight times
+  (the owner's own, whom every other reader
   races, are `MINE` in `sums.js`).
 - Counted as GoatCounter events, once per page view: `play-<game>`, and a few more per game (`tell(` in its file). Nothing
   about the player is recorded.

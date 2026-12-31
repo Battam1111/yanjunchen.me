@@ -137,6 +137,69 @@
     });
   }
 
+  // The same page in another language has the same thing open on it: a game, a puzzle, a film (assets/js/line.js keeps it in
+  // the address).
+  document.querySelectorAll(".lang-switch a").forEach(function (a) {
+    ["click", "auxclick"].forEach(function (press) {
+      a.addEventListener(press, function () {
+        a.hash = location.hash;
+      });
+    });
+  });
+
+  // The music box (assets/js/music). Its scripts come when somebody asks for music, or when it was playing on the page
+  // before; the audio itself is opened in the touch, which is what a phone wants to see.
+  var musicBox = document.querySelector("[data-music-src]");
+  if (musicBox) {
+    var bringing;
+    var bring = function () {
+      bringing =
+        bringing ||
+        Promise.all(
+          musicBox.getAttribute("data-music-src").split(" ").map(function (src) {
+            return new Promise(function (ok, no) {
+              var s = document.createElement("script");
+              s.async = false;
+              s.src = src;
+              s.onload = ok;
+              s.onerror = no;
+              document.head.appendChild(s);
+            });
+          })
+        );
+      return bringing.then(function () {
+        return window.MusicBox;
+      });
+    };
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button[data-music]");
+      var Audio = window.AudioContext || window.webkitAudioContext;
+      if (!b || !Audio) return;
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      if (!window.musicContext) window.musicContext = new Audio({ latencyHint: "playback" });
+      window.musicContext.resume();
+      bring().then(function (box) {
+        box[b.getAttribute("data-music")]();
+      });
+    });
+    var playing = false;
+    try {
+      playing = !!sessionStorage.getItem("music-box");
+    } catch (e) {}
+    if (playing) {
+      var goOn = function () {
+        bring().then(function (box) {
+          box.goOn();
+        });
+      };
+      // A page the browser has got ready beforehand (speculationrules in head.liquid) keeps quiet until it is on the screen.
+      if (document.prerendering) {
+        bring();
+        document.addEventListener("prerenderingchange", goOn, { once: true });
+      } else goOn();
+    }
+  }
+
   // Publication panels (abstract, BibTeX, award): one open at a time per entry, below the buttons.
   document.querySelectorAll(".pub__links button[aria-controls]").forEach(function (button) {
     button.addEventListener("click", function () {
