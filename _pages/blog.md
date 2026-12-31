@@ -13,7 +13,7 @@ pagination:
   enabled: true
   collection: posts
   permalink: /page/:num/
-  per_page: 30 # one page: a character, a title and a line each, ten essays at the end of 2026
+  per_page: 30 # one page: a character, a title and a line each, a dozen essays at the end of 2026
   sort_field: date
   sort_reverse: true
   trail:

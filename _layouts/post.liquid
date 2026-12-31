@@ -54,8 +54,9 @@ layout: default
   {% endif %}
 
   {% comment %}
-    Read next: the two essays with a film that came before this one; at the oldest ones, the newest two. An essay that ends
-    by naming the one it goes on in says so in its front matter (read_next: <slug>), and that one comes first.
+    Read next: the two that came before this one, out of the essays with a film or a picture of their own (`line`); at the
+    oldest ones, the newest two. An essay that goes on in another, by name or by subject, says so in its front matter
+    (read_next: <slug>), and that one comes first.
   {% endcomment %}
   {% assign after_this = false %}
   {% assign newer = '' | split: '' %}
