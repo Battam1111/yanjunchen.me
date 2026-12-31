@@ -1,0 +1,176 @@
+// The music box in the corner of the page, there while there is music (assets/js/music/theatre.js draws it and moves it).
+// It stands in the margin of a window wide enough to have one. On a narrower page it lies over the words, so it is shown
+// smaller there once it has introduced itself. One press on it and the music stops. The card over it says which tune this
+// is and holds the other records: for a while when a tune begins, and whenever the case is pointed at. A finger does not
+// point: a phone would take the case for pointed at from the first touch on.
+@mixin looked-at {
+  &:is(.is-new, :has(:focus-visible)) {
+    @content;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@layer components {
+  .music-case {
+    position: fixed;
+    left: max(8px, env(safe-area-inset-left));
+    bottom: env(safe-area-inset-bottom);
+    z-index: 39;
+    width: var(--case-w);
+    height: var(--case-h);
+    font-size: var(--step--2);
+    color: var(--ink-2);
+    transform-origin: 0 100%;
+    pointer-events: none;
+
+    &[hidden] {
+      display: none;
+    }
+
+    > canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    // By night it has a light of its own.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -6% -16% -22% -22%;
+      background: radial-gradient(closest-side, rgb(228 158 76 / 0.2), rgb(228 158 76 / 0.07) 55%, transparent);
+      opacity: 0;
+    }
+
+    :root[data-theme="dark"] &:not(.is-off)::before {
+      opacity: 1;
+    }
+
+    @media (max-width: 1239.98px) {
+      scale: 0.78;
+    }
+
+    @media (max-width: 759.98px) {
+      scale: 0.72;
+
+      // A game has its keys down there, where the thumbs are.
+      :root:has(.is-played) &,
+      :root:has(.is-played) & .music-case__card {
+        visibility: hidden;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: scale 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+
+      &::before {
+        transition: opacity 0.9s;
+      }
+
+      .music-case__card {
+        transition: opacity 0.2s, translate 0.2s, visibility 0s 0.2s;
+      }
+    }
+
+    // Put down on the other side, or high up, it turns its card to where there is room.
+    &.is-right {
+      transform-origin: 100% 100%;
+
+      .music-case__card {
+        left: auto;
+        right: calc(var(--case-w) * 0.06);
+      }
+    }
+
+    &.is-high .music-case__card {
+      top: calc(100% + 2px);
+      bottom: auto;
+    }
+
+    // In the hand it comes nearer, and so it does not start when it passes the middle and leans on the other side.
+    &.is-held {
+      scale: 1;
+
+      .music-case__box {
+        cursor: grabbing;
+      }
+    }
+
+    @include looked-at {
+      scale: 1;
+
+      .music-case__card {
+        visibility: visible;
+        opacity: 1;
+        translate: 0 0;
+        pointer-events: auto;
+        transition-delay: 0s;
+      }
+    }
+  }
+
+  // The part of it one can press: the case itself, not the air over it.
+  .music-case__box {
+    position: absolute;
+    inset: 23% 4% 0 9%;
+    border-radius: 10px;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .music-case__card {
+    position: absolute;
+    left: var(--card-x, 4px);
+    bottom: calc(var(--case-h) * 0.83);
+    width: max-content;
+    padding: 8px 12px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--surface);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 8px;
+
+    p {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.4em;
+
+      button {
+        color: var(--accent);
+        text-decoration: underline;
+        text-decoration-color: var(--accent-line);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
+
+        &:hover {
+          color: var(--accent-strong);
+          text-decoration-color: currentColor;
+        }
+
+        .is-off & {
+          visibility: hidden;
+        }
+      }
+    }
+  }
+
+  .music-case__records {
+    display: flex;
+    gap: 2px;
+    margin: 5px -4px 0;
+
+    canvas {
+      display: block;
+      width: 40px;
+      height: 53px;
+    }
+  }
+}

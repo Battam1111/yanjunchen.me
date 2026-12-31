@@ -8,6 +8,7 @@ description: A crayon film you can interrupt. A model that has yet to be trained
 description_zh: 一支随时可以打断的蜡笔短片：一个还没训出来的模型，先演给你看它该长成什么样。
 description_ja: いつでも「止まって」を押せるクレヨンアニメ。学習前のAIモデルが、めざす姿を演じます。
 card: not-born-yet
+quiet: true
 # The film is assets/js/not-born-yet.js, with its voices, words and letters in assets/not-born-yet/. It makes what is named in
 # data-makes (named there because tools/finish.py leaves out the styles of classes no page or script spells out); this page
 # gives it the room and says what it is. The film writes on its stage in "ZCOOL KuaiLe", cut to the letters it uses; the

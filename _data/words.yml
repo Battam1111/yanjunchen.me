@@ -3,7 +3,8 @@
 # by punctuation is wrapped with it in <span class="nw">, so a line never starts with a comma. The buttons' data-do
 # are the actions of assets/js/line.js.
 #   min         how long an essay takes to read; N is replaced
-#   music       the music box (assets/js/music): the button in the bar, the one under the line of the home page (play, stop),
+#   music       the music box (assets/js/music): the button in the bar, the one under the line of the home page (play, stop), the
+#               short word on the card over the box that stops it (quiet), what the box says when it is pointed at (hold),
 #               the names of its tunes, one to each ready-made ground of that line
 #   line.say    under the line of the home page (two lines on a wide screen, no more: a third one pushes it off a laptop's
 #               first screen)                          line.how    what "How it works" opens
@@ -67,7 +68,8 @@ en:
     name: "Music box"
     play: "Hear this line"
     stop: "Stop the music"
-    next: "Next tune"
+    quiet: "Stop"
+    hold: "Press to stop the music, drag to move the box"
     songs: { uphill: "Uphill", coin: "The Coin", stairs: "Stairs", running: "Still Running", year: "Lucky Year" }
   games:
     treat:
@@ -334,7 +336,8 @@ zh:
     name: "音乐盒"
     play: "听这条线"
     stop: "停下音乐"
-    next: "换一首"
+    quiet: "停下"
+    hold: "点一下停下音乐，按住能拖走"
     songs: { uphill: "《上坡》", coin: "《硬币》", stairs: "《台阶》", running: "《还在跑》", year: "《好运年》" }
   games:
     treat:
@@ -601,7 +604,8 @@ ja:
     name: "オルゴール"
     play: "この線を聴く"
     stop: "音楽を止める"
-    next: "次の曲"
+    quiet: "止める"
+    hold: "押すと音楽が止まり、ドラッグで動かせます"
     songs: { uphill: "「上り坂」", coin: "「コイン」", stairs: "「階段」", running: "「まだ走っている」", year: "「当たり年」" }
   games:
     treat:

@@ -11,7 +11,8 @@ comes from it.
 
 ## The code written for this site
 
-`assets/js/` (except `count.js` and the tunes in `music/songs.js`), `_sass/site/`, `tools/` and the other files of `_plugins/` are under the
+`assets/js/` (except `count.js`, and `songs.js` and `case.js` in `music/`), `_sass/site/`, `tools/` and the other files of
+`_plugins/` are under the
 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Read them, learn from
 them, change them, and use them for anything that is not commercial; schools and universities may use them too. Whoever
 gets a copy from you must get that address and this line with it:
@@ -21,7 +22,8 @@ Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 ## The drawings, the characters, the films, the essays and the tunes
 
 `_posts/`, `_includes/figs/`, `assets/video/`, `assets/not-born-yet/` (its fonts aside), `assets/og/`,
-`assets/img/og-card.png`, the tunes of the music box (`assets/js/music/songs.js`), and the characters that the code draws,
+`assets/img/og-card.png`, the tunes of the music box and its case (`songs.js` and `case.js` in `assets/js/music/`), and the
+characters that the code draws,
 wherever they appear: © 2026 Yanjun Chen, under
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Share them whole, with my name and a link to where
 they come from, unchanged, and not for money. The two parts of `assets/js/crayon.js` that are the characters themselves say

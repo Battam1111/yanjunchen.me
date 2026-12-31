@@ -1,4 +1,6 @@
 {%- assign music_words = site.data.words[site.active_lang].music -%}
+{%- assign music_parts = 'songs case theatre box' | split: ' ' -%}
+{%- capture music_src -%}{%- for part in music_parts -%}{%- capture src -%}/assets/js/music/{{ part }}.js{%- endcapture -%}{{ src | relative_url | bust_file_cache | append: ' ' }}{%- endfor -%}{%- endcapture -%}
 <header class="site-header" id="site-header">
   <div class="site-header__bar wrap">
     <a class="site-title{% if page.permalink == '/' %} site-title--home{% endif %}" href="{{ site.baseurl }}/" aria-label="{{ site.first_name }} {{ site.last_name }}">
@@ -64,15 +66,15 @@
         {% endfor %}
       </ul>
       <!-- On a phone the bar is full: the music box is in the sheet, under the pages. -->
-      <p class="site-nav__music"><button type="button" data-music="toggle" aria-pressed="false">{% include icons/note.svg %}{{ music_words.name }}</button> <span class="music__now"><span data-music-name></span> <button type="button" data-music="next">{{ music_words.next }}</button></span></p>
+      <p class="site-nav__music"><button type="button" data-music="toggle" aria-pressed="false">{% include icons/note.svg %}{{ music_words.name }}</button></p>
     </nav>
 
     <div class="site-tools">
-      <!-- The music box (assets/js/music): its scripts come when somebody asks for music. While it plays, the card under the
-           button says which tune this is and leads on to the next one. -->
-      <div class="music" data-music-src="{{ '/assets/js/music/songs.js' | relative_url | bust_file_cache }} {{ '/assets/js/music/box.js' | relative_url | bust_file_cache }}">
+      <!-- The music box (assets/js/music) plays by itself, from the first touch of the page on, until somebody stops it; the
+           page fetches its scripts once it has nothing else to do (site.js). `quiet: true` in the front matter: this is a page
+           to read in silence, and there it plays only when it is asked to. -->
+      <div class="music"{% if page.quiet %} data-quiet{% endif %} data-music-src="{{ music_src | strip }}">
         <button class="icon-button" type="button" data-music="toggle" aria-pressed="false" title="{{ music_words.name }}" aria-label="{{ music_words.name }}">{%- include icons/note.svg -%}</button>
-        <p class="music__card music__now"><span data-music-name></span> <button type="button" data-music="next">{{ music_words.next }}</button></p>
         <script type="application/json" id="music-words">{{ music_words | jsonify }}</script>
       </div>
       <!-- Language switcher (EN / 中 / 日): each link goes to this page in that language (polyglot builds /zh/ and /ja/).

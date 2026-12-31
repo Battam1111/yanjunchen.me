@@ -224,9 +224,11 @@ if (window.Crayon) window.LineKit = (({ studio, CAST, clamp, lerp, seg, hash, E 
     }
     // Where it is and in which row, one of each for every FRAME from the moment `from` on. The last ones stay; the next call takes over from this one wherever it is.
     go(way, rows, from) {
-      const n = way.length - 1, R = rows.map(r => `translateY(${-r * this.H}px)`); this.play('box', way.map(([x, y]) => ({ transform: `translate(${(x - this.ox).toFixed(2)}px,${(y - this.oy).toFixed(2)}px)` })), n, from);
+      const n = way.length - 1, R = rows.map(r => `translateY(${-r * this.H}px)`); this.spot = way[n]; this.play('box', way.map(([x, y]) => ({ transform: `translate(${(x - this.ox).toFixed(2)}px,${(y - this.oy).toFixed(2)}px)` })), n, from);
       this.play('pose', [...jumps(R.slice(0, n)), { offset: 1, transform: R[R.length - 1] }], n, from);
     }
+    // One nod to the music: a little lower and wider on its feet, `low` under where it is, and up again.
+    nod(low = 0) { const [x, y] = this.spot || [0, 0]; this.box.style.transformOrigin = `${x}px ${y + low}px`; this.box.animate({ scale: ['1 1', '1.08 .86', '1 1'] }, { duration: 300, easing: 'ease-in-out' }); }
     play(part, K, n, from) {
       let a = this.a[part]; const end = K[K.length - 1].transform; this[part].style.transform = end; if (K.every(k => k.transform === end)) { a?.cancel(); return; }
       const duration = n * FRAME; if (a) { a.effect.setKeyframes(K); a.effect.updateTiming({ duration }); } else a = this.a[part] = this[part].animate(K, { duration, fill: 'both' }); a.startTime = from;
@@ -362,11 +364,13 @@ if (window.Crayon) window.LineKit = (({ studio, CAST, clamp, lerp, seg, hash, E 
     const act = (d, b, k) => { rewind(); DO[d](b, k); shots = [shot()]; text(); if (!still.matches) wake(); else { if (ready) { lay(); show(); } settle(); } };
     const draw = () => { measure(); lay(); face(); others(); show(); point(); line.fresh?.(); }, fit = () => { const b = cv.getBoundingClientRect(); if (ready && !guest && (Math.round(b.width) !== W || Math.round(b.height) !== H || grain(W, H) !== L.r)) draw(); };
     // For the music box (assets/js/music/box.js), which sings this ground and has a note walk along it. soon: what the dot
-    // is about to do between two moments of the page's clock. ground: on to another tune, so to another ground, unless this
+    // is about to do between two moments of the page's clock. nod: a beat, for whoever stands there with nothing else to do.
+    // ground: on to another tune, so to another ground, unless this
     // one is the reader's own; out of sight it is there at once, in sight the crayon draws it.
     const line = root.line = {
       w, air, Puppet, FRAME, now, X: x => G.X(x), Y: x => G.Y(g(x)), get L() { return L; }, get small() { return G.small; }, get kind() { return kind; }, get own() { return mine || given; }, get seen() { return ready && close && !guest && !document.hidden; }, get bent() { return said !== 'plain' && said !== 'coin' && !guest; },
       soon: (from, to) => awake ? shots.flatMap((s, i) => { const t = t0 + i * FRAME; return t < from || t >= to ? [] : s.bounce === 0 && w.coin != null ? [[t, 'coin']] : s.mode === 'cheer' && s.since === 0 ? [[t, 'flag']] : []; }) : [],
+      nod() { if (!ready || guest || !close) return; if (mode !== 'cheer') who.nod(); if (mode === 'rest') dot.nod(G.R); },
       ground(k) { if (k === kind || mine || given || guest || hand || !ready) return; if (close || still.matches) act('redraw', null, k); else { rewind(); kind = k; w.valley(k); stale = true; shots = [shot()]; } },
     };
     // The first time the pictures are drawn one after another, the ground before anything that stands on it, so that a touch

@@ -147,56 +147,121 @@
     });
   });
 
-  // The music box (assets/js/music). Its scripts come when somebody asks for music, or when it was playing on the page
-  // before; the audio itself is opened in the touch, which is what a phone wants to see.
+  // The music box (assets/js/music). It plays by itself, from the first moment the browser lets a page be heard: at once on
+  // a page that follows another one of this site, else from the reader's first touch of the page on. Not on a page to read
+  // in silence (data-quiet), and not once somebody has stopped it: then it waits to be asked. box.js knows the rest.
   var musicBox = document.querySelector("[data-music-src]");
-  if (musicBox) {
+  var Audio = window.AudioContext || window.webkitAudioContext;
+  if (musicBox && Audio) {
+    var kept = function (where, key) {
+      try {
+        return window[where].getItem(key);
+      } catch (e) {
+        return null;
+      }
+    };
+    // Its scripts lean on crayon.js and line.js, which have run by the time the page is read to its end.
+    var whole = new Promise(function (ok) {
+      document.addEventListener("DOMContentLoaded", ok);
+    });
     var bringing;
     var bring = function () {
       bringing =
         bringing ||
-        Promise.all(
-          musicBox.getAttribute("data-music-src").split(" ").map(function (src) {
-            return new Promise(function (ok, no) {
-              var s = document.createElement("script");
-              s.async = false;
-              s.src = src;
-              s.onload = ok;
-              s.onerror = no;
-              document.head.appendChild(s);
-            });
-          })
-        );
+        whole.then(function () {
+          return Promise.all(
+            musicBox
+              .getAttribute("data-music-src")
+              .split(" ")
+              .map(function (src) {
+                return new Promise(function (ok, no) {
+                  var s = document.createElement("script");
+                  s.async = false;
+                  s.src = src;
+                  s.onload = ok;
+                  s.onerror = no;
+                  document.head.appendChild(s);
+                });
+              })
+          );
+        });
       return bringing.then(function () {
         return window.MusicBox;
       });
     };
-    document.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("button[data-music]");
-      var Audio = window.AudioContext || window.webkitAudioContext;
-      if (!b || !Audio) return;
-      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    var resume = function () {
       if (!window.musicContext) window.musicContext = new Audio({ latencyHint: "playback" });
-      window.musicContext.resume();
+      return window.musicContext.resume();
+    };
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest("button[data-music]")) return;
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      resume();
       bring().then(function (box) {
-        box[b.getAttribute("data-music")]();
+        box.toggle();
       });
     });
-    var playing = false;
-    try {
-      playing = !!sessionStorage.getItem("music-box");
-    } catch (e) {}
-    if (playing) {
-      var goOn = function () {
+
+    var going = kept("sessionStorage", "music-box");
+    if (!musicBox.hasAttribute("data-quiet") && (going || kept("localStorage", "music") !== "off")) {
+      var touches = ["pointerdown", "pointerup", "touchend", "click"];
+      var begin = function () {
         bring().then(function (box) {
-          box.goOn();
+          if (!box.auto()) return;
+          // Until the audio goes, every further touch asks it again: Safari does not count them all.
+          (box.on ? resume() : Promise.resolve()).then(function () {
+            touches.forEach(function (t) {
+              removeEventListener(t, touch, true);
+            });
+          });
         });
       };
-      // A page the browser has got ready beforehand (speculationrules in head.liquid) keeps quiet until it is on the screen.
-      if (document.prerendering) {
+      // A mouse counts when its button goes down, a finger when it is lifted (the HTML standard, activation triggering input
+      // events). A key does not: who has the page read out gets no music over the words. Nor does a touch that is about
+      // something with a sound of its own, or that leads away from here.
+      var touch = function (e) {
+        if (e.type === "pointerdown" ? e.pointerType !== "mouse" : e.type === "click" && !e.detail) return;
+        var own = e.target.closest && e.target.closest("[data-music], .music-case, video, audio, dialog, .nby, a[href]");
+        if (own && !(own.hash && own.href.split("#")[0] === location.href.split("#")[0])) return;
+        var allowed = resume();
+        // The audio may need two seconds to wake; the box opens in the touch itself, where the browser says that it counts.
+        if (navigator.userActivation && navigator.userActivation.isActive) begin();
+        else allowed.then(begin);
+      };
+      touches.forEach(function (t) {
+        addEventListener(t, touch, true);
+      });
+      // Who comes from outside has not touched this site yet, and no browser lets such a page be heard: the audio, which takes
+      // up to a third of a second to set up, is left for the first touch. A page that follows another one of this site tries
+      // once its first picture is on the screen; if it was got ready beforehand (speculationrules in head.liquid) or opened
+      // behind another one, when it is seen.
+      var near = going || document.referrer.indexOf(location.origin + "/") === 0;
+      var free = function () {
+        if (document.prerendering || document.hidden) return;
+        document.removeEventListener("visibilitychange", free);
+        document.removeEventListener("prerenderingchange", free);
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            resume().then(begin);
+          });
+        });
+      };
+      if (near) {
+        document.addEventListener("visibilitychange", free);
+        document.addEventListener("prerenderingchange", free);
+      }
+      if (going) {
         bring();
-        document.addEventListener("prerenderingchange", goOn, { once: true });
-      } else goOn();
+        free();
+      } else {
+        addEventListener("load", function () {
+          (window.requestIdleCallback || setTimeout)(function () {
+            if (navigator.connection && navigator.connection.saveData) return;
+            bring();
+            if (near) free();
+          });
+        });
+      }
     }
   }
 
