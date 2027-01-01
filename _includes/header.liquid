@@ -1,5 +1,5 @@
 {%- assign music_words = site.data.words[site.active_lang].music -%}
-{%- assign music_parts = 'songs case theatre box' | split: ' ' -%}
+{%- assign music_parts = 'bank scores songs case theatre box' | split: ' ' -%}
 {%- capture music_src -%}{%- for part in music_parts -%}{%- capture src -%}/assets/js/music/{{ part }}.js{%- endcapture -%}{{ src | relative_url | bust_file_cache | append: ' ' }}{%- endfor -%}{%- endcapture -%}
 <header class="site-header" id="site-header">
   <div class="site-header__bar wrap">

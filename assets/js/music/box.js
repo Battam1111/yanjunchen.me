@@ -2,113 +2,84 @@
 Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0
 */
-// The music box: it plays the tunes of songs.js along the crayon line. There is no recording to download: every sound is
-// worked out here, in the reader's browser.
+// The music box: it plays the tunes of songs.js along the crayon line. What is heard are recordings of real instruments, one
+// for every few notes, laid end to end on a tape (bank.js says where each of them lies); which note sounds when, how loud and
+// for how long is settled here, a moment before it is heard.
 (function (root) {
   'use strict';
-  const away = !root.document; if (away) importScripts(location.hash.slice(1)); // this same file, at work in a worker: see Band.fetch
-  const { SONGS, FORM, sing, band, under, chordAt, hash } = root.Songs, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const { SONGS, sing, band, swung, chordAt, hash } = root.Songs, BANK = root.MusicBank, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
-  // ---------- The instruments ----------
-  // A sound is a sum of tones that ring and die away, each at its own pace, the high ones first: what makes a plucked or
-  // struck thing sound real is less which tones there are than how soon the high ones are gone.
-  const ring = (b, sr, f, a, tau, from = 0) => { if (f > sr * .42) return; const w = 2 * Math.PI * f / sr, r = Math.exp(-1 / (tau * sr)), c = 2 * r * Math.cos(w), d = -r * r; let y0 = 0, y1 = a * r * Math.sin(w); for (let i = from + 1; i < b.length; i++) { b[i] += y1; const y2 = c * y1 + d * y0; y0 = y1; y1 = y2; } };
-  const ease = (b, sr, up, down = .03) => { const n = up * sr | 0, m = down * sr | 0; for (let i = 0; i < n; i++) b[i] *= .5 - .5 * Math.cos(Math.PI * i / n); for (let i = 0; i < m; i++) b[b.length - 1 - i] *= i / m; return b; };
-  const hz = p => 440 * 2 ** ((p - 69) / 12);
-  const MAKE = {
-    // A steel tooth held at one end: its tones are 1 : 6.27 : 17.55. Two of the first, a hair apart, so that it breathes; the
-    // wooden box under it. Kept dark: next to nothing above two thousand hertz.
-    box: { from: 57, to: 93, step: 3, long: 2.6, make(b, sr, f) { const k = (523 / f) ** .5; ring(b, sr, f * .9996, .62, .42 * k); ring(b, sr, f * 1.0005, .38, .95 * k); ring(b, sr, 2 * f, .07, .16 * k); ring(b, sr, 3 * f, .022, .09 * k); ring(b, sr, 6.27 * f, .05, .045 * k); ring(b, sr, 17.55 * f, .006, .012); ring(b, sr, 212, .05, .022); ring(b, sr, 437, .035, .016); ease(b, sr, .0022); } },
-    // An electric piano: a fork that sings a round tone, with a short bell on top when it is struck.
-    keys: { long: 3, make(b, sr, f) { const k = (262 / f) ** .5; ring(b, sr, f * .9997, .6, 1.25 * k); ring(b, sr, f * 1.0004, .4, .6 * k); ring(b, sr, 2 * f, .27, .42 * k); ring(b, sr, 3 * f, .085, .24 * k); ring(b, sr, 4 * f, .03, .15 * k); ring(b, sr, 7.1 * f, .022, .045); ring(b, sr, 96, .05, .02); ease(b, sr, .004); } },
-    bass: { from: 32, to: 60, step: 4, long: 1.7, make(b, sr, f) { ring(b, sr, f, .72, .75); ring(b, sr, f * 1.012, .13, .05); ring(b, sr, 2 * f, .6, .42); ring(b, sr, 3 * f, .28, .22); ring(b, sr, 4 * f, .11, .11); ring(b, sr, 5 * f, .035, .06); ease(b, sr, .006); } },
-    pluck: { from: 60, to: 92, step: 4, long: .9, make(b, sr, f) { const k = (523 / f) ** .4; ring(b, sr, f, .7, .16 * k); ring(b, sr, 3 * f, .06, .05 * k); ring(b, sr, 2 * f, .1, .07 * k); ease(b, sr, .004); } },
-    kick: { long: .42, make(b, sr) { let u = 0; for (let i = 0; i < b.length; i++) { const t = i / sr; u += 2 * Math.PI * (47 + 62 * Math.exp(-t / .024)) / sr; b[i] = Math.sin(u) * Math.exp(-t / .105); } ease(b, sr, .003, .08); } },
-    // The stick laid across the rim of the drum: wood, no hiss.
-    rim: { long: .16, make(b, sr) { ring(b, sr, 392, .5, .02); ring(b, sr, 815, .4, .013); ring(b, sr, 1490, .16, .007); ease(b, sr, .0012); } },
-    // Something like a shaker, far back: a breath of noise with neither bottom nor top.
-    soft: { long: .11, make(b, sr) { let l = 0, h = 0; const c = 1 - Math.exp(-2 * Math.PI * 5200 / sr), e = 1 - Math.exp(-2 * Math.PI * 2600 / sr); for (let i = 0; i < b.length; i++) { const t = i / sr, x = hash(i, 7) * 2 - 1; l += c * (x - l); h += e * (l - h); b[i] = (l - h) * (1 - Math.exp(-t / .006)) * Math.exp(-t / .022); } ease(b, sr, .002, .02); } },
-  };
-  // One recording for every few notes; what lies between is played a little faster or slower. A chord is one recording too, its
-  // four notes laid down one after another by a hand that is in no hurry.
-  const cut = (k, p) => { const M = MAKE[k]; return k + (M.step ? clamp(M.from + Math.round((p - M.from) / M.step) * M.step, M.from, M.to) : 0); };
-  const record = (id, sr) => {
-    if (id === 'room') return room(1.1, sr); const [, k, q] = /^([a-z]+)(.*)$/.exec(id), M = MAKE[k === 'chord' ? 'keys' : k], d = new Float32Array(M.long * sr | 0); if (k !== 'chord') { M.make(d, sr, hz(+q)); return [d]; }
-    q.split(',').forEach((p, i) => { const one = new Float32Array(d.length), from = i * .009 * sr | 0; M.make(one, sr, hz(+p)); for (let j = from; j < d.length; j++) d[j] += one[j - from] * (.88 + .04 * i); }); return [d];
-  };
-  // The room: noise that dies away, duller as it goes, with a few early steps of its own on either side.
-  const room = (s, sr) => [0, 1].map(c => { const n = s * sr | 0, d = new Float32Array(n); let y = 0, z = 0; for (let i = 0; i < n; i++) { const t = i / sr, k = .5 * Math.exp(-t * 2.6) + .05; y += k * (hash(i, c + 1) * 2 - 1 - y); z += .02 * (y - z); d[i] = (y - z) * Math.exp(-t / .3) * Math.min(1, t / .012) * (1 - t / s); } let e = 0; for (let i = 0; i < n; i++) e += d[i] * d[i]; const m = .62 / Math.sqrt(e); for (let i = 0; i < n; i++) d[i] *= m; for (const t of [.011, .019, .027, .041]) d[(t + c * .0031) * sr | 0] += .09; return d; });
+  // ---------- The tapes ----------
+  // trio: the piano, the double bass and the brushes. guests: a vibraphone and an electric piano, which sit in on a tune or two;
+  // until they have come the piano plays for them. Some browsers put a few hundredths of a second in front of what they have
+  // unpacked, so each tape has a mark on it, MARK seconds from its beginning.
+  const MARK = .05, HERE = document.currentScript?.src || '', KINDS = document.createElement('audio').canPlayType('audio/ogg; codecs=opus') ? ['ogg', 'm4a'] : ['m4a', 'ogg'], raw = {};
+  const bring = async (name, kind) => { const r = await fetch(HERE.replace(/js[/]music[/].*$/, 'audio/') + name + '.' + kind + '?' + BANK.v, { priority: 'low' }); if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); };
 
-  // In the worker: what tune k needs, in the order it needs it from bar `from` on, and after each bar how many are ready. Then it is gone.
-  if (away) {
-    onmessage = ({ data: { k, from, sr, have } }) => {
-      const s = SONGS[k], made = new Set(have), give = id => { if (made.has(id)) return; made.add(id); const a = record(id, sr); postMessage({ id, a }, a.map(v => v.buffer)); }; give('room'); for (const p of [72, 75, 78, 81, 69, 84, 66, 87, 63, 90, 60, 93, 57]) give('box' + p);
-      const all = FORM.length * s.bars; for (let j = 0; j < all; j++) { const i = (from + j) % all, turn = i / s.bars | 0; for (const e of band(s, FORM[turn], i % s.bars, turn)) if (e.i !== 'pad') give(e.i === 'keys' ? 'chord' + e.p : cut(e.i, e.p)); postMessage({ done: j + 1 }); } close();
-    }; return;
-  }
-  const SRC = root.Worker && document.currentScript?.src, SCORE = document.querySelector('script[src*="/music/songs.js"]')?.src;
-
-  // How loud each of them is, and how much of it goes into the room and into the echo.
-  const MIX = { box: [.42, .3, .2], hum: [.13, .34, .12], keys: [.17, .2, 0], bass: [.34, .02, 0], pluck: [.13, .3, .34], pad: [.052, .3, 0], kick: [.3, .02, 0], rim: [.17, .16, 0], soft: [.05, .1, 0] };
+  // ---------- The band ----------
+  // How loud each of them is, and how much of it goes into the room.
+  const MIX = { piano: [1, .36], vibes: [.74, .4], wurli: [.72, .32], bass: [.36, .04], tap: [.08, .35], ride: [.04, .35], foot: [.03, .2], stir: [.036, .25] };
+  // The room, a small one with a wooden floor: a few early steps of its own on either side, then noise that dies away, duller as it goes.
+  const room = (sr, s = .9) => [0, 1].map(c => { const n = s * sr | 0, d = new Float32Array(n); let y = 0, z = 0; for (let i = 0; i < n; i++) { const t = i / sr, k = .42 * Math.exp(-t * 5) + .05; y += k * (hash(i, c + 1) * 2 - 1 - y); z += .03 * (y - z); d[i] = (y - z) * Math.exp(-t / .15) * Math.min(1, t / .02) * (1 - t / s); } let e = 0; for (let i = 0; i < n; i++) e += d[i] * d[i]; const m = .55 / Math.sqrt(e); for (let i = 0; i < n; i++) d[i] *= m; for (const [t, v] of [[.0071, .3], [.0113, -.22], [.0167, .2], [.0231, -.15], [.0313, .12], [.0409, .08]]) d[(t + c * .0023) * sr | 0] += v; return d; });
 
   class Band {
     constructor(ac, out) {
-      this.ac = ac; this.on = new Set(); this.bank = {}; this.far = {}; this.helper = null; const g = v => { const n = ac.createGain(); n.gain.value = v; return n; }, f = (type, hz, v = 0) => { const n = ac.createBiquadFilter(); n.type = type; n.frequency.value = hz; n.Q.value = .6; if (v) n.gain.value = v; return n; };
-      const main = this.main = g(.6), tilt = this.tilt = f('highshelf', 2600, -4); main.connect(f('highpass', 34)).connect(tilt).connect(out);
-      const hall = this.hall = ac.createConvolver(), wet = g(1); hall.normalize = false; if (!SRC) hall.buffer = this.get('room'); wet.connect(hall).connect(main);
-      const echo = g(1), a = ac.createDelay(1.5), b = ac.createDelay(1.5), dull = f('lowpass', 1900), again = g(.34), L = ac.createStereoPanner(), R = ac.createStereoPanner(); L.pan.value = -.55; R.pan.value = .55; this.delays = [a, b]; echo.connect(dull).connect(a); a.connect(L).connect(main); a.connect(b); b.connect(R).connect(main); b.connect(again).connect(a);
-      this.bus = {}; for (const k in MIX) { const [v, w, e] = MIX[k], n = this.bus[k] = g(v); n.connect(main); if (w) n.connect(g(w)).connect(wet); if (e) n.connect(g(e)).connect(echo); }
-      this.side = [-.32, 0, .32].map(x => { const n = ac.createStereoPanner(); n.pan.value = x; n.connect(this.bus.box); return n; });
-      // The electric piano sways a little from side to side; the strings are kept under a lid.
-      const sway = ac.createStereoPanner(), turn = ac.createOscillator(), far = g(.16); turn.frequency.value = 1.05; turn.connect(far).connect(sway.pan); turn.start(); this.keys = sway; sway.connect(this.bus.keys);
-      this.lid = f('lowpass', 820); this.lid.connect(this.bus.pad);
-      this.wave = { hum: ac.createPeriodicWave(new Float32Array(6), new Float32Array([0, 1, .14, .07, .015, .008])), pad: ac.createPeriodicWave(new Float32Array(9), new Float32Array([0, 1, .5, .3, .18, .1, .06, .04, .02])) };
+      this.ac = ac; this.on = new Set(); this.tape = {}; this.late = {}; this.row = {}; const g = v => { const n = ac.createGain(); n.gain.value = v; return n; }, f = (type, hz, v = 0, q = .7) => { const n = ac.createBiquadFilter(); n.type = type; n.frequency.value = hz; n.Q.value = q; if (v) n.gain.value = v; return n; }, pan = v => { const n = ac.createStereoPanner(); n.pan.value = v; return n; };
+      for (const tape of ['trio', 'guests']) for (const [k, p, at, d, c, v] of BANK[tape]) (this.row[k] ||= []).push({ tape, p, at, d, c, v });
+      // All of it goes through one gentle hand that holds the loudest moments back a little, whatever ground is drawn.
+      const main = this.main = g(1), hold = ac.createDynamicsCompressor(); hold.threshold.value = -22; hold.knee.value = 14; hold.ratio.value = 2.4; hold.attack.value = .012; hold.release.value = .22; main.connect(f('highpass', 32)).connect(hold).connect(out); const hall = ac.createConvolver(), wet = g(1), r = room(ac.sampleRate), b = ac.createBuffer(2, r[0].length, ac.sampleRate); r.forEach((d, i) => b.copyToChannel(d, i)); hall.normalize = false; hall.buffer = b; wet.connect(hall).connect(main);
+      // The piano leaves the bass its place below; high notes come a little from the right, low ones from the left, as they do for who plays.
+      // All of them are kept dark, as in a small room late in the evening.
+      const tone = { piano: [f('peaking', 240, -2), f('highshelf', 1500, -9)], vibes: [f('highshelf', 2400, -6)], wurli: [f('peaking', 240, -2), f('highshelf', 1800, -6)], bass: [f('lowshelf', 80, -3.5)], stir: [f('lowpass', 3200)], tap: [f('lowpass', 4200)], ride: [f('lowpass', 5200)] }, where = { tap: .1, ride: .34, foot: -.24, stir: -.06 };
+      this.bus = {}; for (const k in MIX) { const [v, w] = MIX[k], n = this.bus[k] = g(v), last = (tone[k] || []).reduce((a, b) => a.connect(b), n); last.connect(main); last.connect(g(w)).connect(wet); if (where[k]) { const p = this.bus[k] = pan(where[k]); p.connect(n); } }
+      this.side = {}; for (const k of ['piano', 'vibes', 'wurli']) this.side[k] = [-.3, -.16, 0, .16, .3].map(x => { const n = pan(x); n.connect(this.bus[k]); return n; });
     }
-    // Recordings are made by this same file in a worker, so that the page stays free for the reader; what has not come by the
-    // time it is due is made here. (All of it was made here at first: on a phone the page stood still for a third of a second.)
-    get(id) { return this.bank[id] ||= this.hold(record(id, this.ac.sampleRate)); }
-    hold(a) { const b = this.ac.createBuffer(a.length, a[0].length, this.ac.sampleRate); a.forEach((d, i) => b.copyToChannel(d, i)); return b; }
-    fetch(k, from = 0) {
-      if (this.sought === k) return; this.sought = k; this.helper?.terminate(); this.helper = null; if (SRC) try { this.helper = new Worker(SRC + '#' + SCORE); } catch (e) { /* made here, then */ } const w = this.helper, alone = () => { this.helper = null; this.hall.buffer ||= this.get('room'); }; if (!w) { alone(); return; }
-      w.onerror = alone; w.onmessage = ({ data: { id, a, done } }) => { if (id) this.bank[id] ||= this.hold(a); else this.far[k] = [from, done]; if (id === 'room') this.hall.buffer ||= this.bank.room; }; w.postMessage({ k, from, sr: this.ac.sampleRate, have: Object.keys(this.bank) });
-    }
-    ready(k, bar) { const [from, done] = this.far[k] || [0, 0], all = FORM.length * SONGS[k].bars; return !this.helper || (bar - from + all) % all < done; } // whether bar `bar` of tune k can be played without making anything here
-    tone(k, p) { const id = cut(k, p); return [this.get(id), MAKE[k].step ? 2 ** ((p - id.slice(k.length)) / 12) : 1]; }
-    chord(voice) { return this.get('chord' + voice); }
+    // A tape is fetched once and unpacked once. False when there is no getting it.
+    async load(name) { if (this.tape[name]) return true; for (const kind of KINDS) try { this.take(name, await this.ac.decodeAudioData(await (raw[name + kind] ||= bring(name, kind)))); raw[name + kind] = null; return true; } catch (e) { raw[name + kind] = null; } return false; }
+    take(name, b) { const d = b.getChannelData(0), n = .3 * b.sampleRate | 0; let i = 0; while (i < n && Math.abs(d[i]) < .3) i++; this.late[name] = i < n ? i / b.sampleRate - MARK : 0; this.tape[name] = b; }
     keep(n, end, more = []) { this.on.add(n); n.onended = () => { this.on.delete(n); for (const m of [n, ...more]) m.disconnect(); }; n.stop(end); return n; }
-    // Plays a recording into bus `to`; d: how long the key is held, 0 for what rings out by itself.
-    sound(buffer, rate, at, v, d, to) { const { ac } = this, s = ac.createBufferSource(), g = ac.createGain(), end = at + buffer.duration / rate; s.buffer = buffer; s.playbackRate.value = rate; g.gain.value = v; if (d) g.gain.setTargetAtTime(0, at + d, .09); s.connect(g).connect(to); s.start(at); return this.keep(s, d ? Math.min(end, at + d + .7) : end, [g]); }
-    hit(k, at, p, v, to = this.bus[k]) { const [b, rate] = this.tone(k, p); return this.sound(b, rate, at, v, 0, to); }
-    // Somebody humming along: a held tone that begins to waver after a while, and slides up or down to it from the last one.
-    hum(at, p, v, d, slide) {
-      const { ac } = this, o = ac.createOscillator(), g = ac.createGain(), w = ac.createOscillator(), a = ac.createGain(); o.setPeriodicWave(this.wave.hum); o.frequency.value = hz(p); if (slide) { o.detune.setValueAtTime(clamp(slide, -3, 3) * 100, at); o.detune.setTargetAtTime(0, at + .01, .035); }
-      w.frequency.value = 5.1; a.gain.setValueAtTime(0, at); a.gain.setTargetAtTime(11, at + .28, .2); w.connect(a).connect(o.detune); g.gain.setValueAtTime(0, at); g.gain.setTargetAtTime(v, at, .035); g.gain.setTargetAtTime(v * .8, at + .15, .4); g.gain.setTargetAtTime(0, at + d, .07); o.connect(g).connect(this.bus.hum); o.start(at); w.start(at); return [this.keep(o, at + d + .5, [g]), this.keep(w, at + d + .5, [a])];
+    who(k) { return this.tape[this.row[k][0].tape] ? k : 'piano'; }
+    // Note p of an instrument, held for d seconds: the nearest one on the tape, a little faster or slower. Struck harder it is not only louder but brighter.
+    note(k, at, p, v, d) {
+      k = this.who(k); const { ac } = this, r = this.row[k].reduce((a, b) => Math.abs(b.p - p) < Math.abs(a.p - p) ? b : a), rate = 2 ** ((p - r.p) / 12 - r.c / 1200), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), rest = k === 'bass' ? .05 : k === 'vibes' ? .14 : .085, end = Math.min(at + d + rest * 7, at + r.d / rate); at = Math.max(at, ac.currentTime);
+      s.buffer = this.tape[r.tape]; s.playbackRate.value = rate; f.type = 'highshelf'; f.frequency.value = k === 'bass' ? 700 : 1500; f.gain.value = clamp((v - .74) * 18, -8, 5); g.gain.setValueAtTime(r.v * v ** 1.6, at); if (at + d < end) g.gain.setTargetAtTime(0, at + d, rest); s.connect(f).connect(g).connect(this.side[k] ? this.side[k][clamp(Math.round((p - 48) / 10), 0, 4)] : this.bus[k]); s.start(at, r.at + this.late[r.tape], r.d); return this.keep(s, end, [f, g]);
     }
-    pad(at, voice, v, d) { const { ac } = this, g = ac.createGain(); g.gain.setValueAtTime(0, at); g.gain.setTargetAtTime(v, at, .3); g.gain.setTargetAtTime(0, at + d, .35); g.connect(this.lid); voice.forEach((p, i) => { const o = ac.createOscillator(); o.setPeriodicWave(this.wave.pad); o.frequency.value = hz(p); o.detune.value = i % 2 ? 6 : -5; o.connect(g); o.start(at); this.keep(o, at + d + 1.6, i ? [] : [g]); }); }
-    // One event of songs.js at time `at`; `u` is how long a sixteenth is.
-    play(e, at, u) { if (e.i === 'pad') this.pad(at, e.p, e.v, e.d * u); else if (e.i === 'keys') this.sound(this.chord(e.p), 1, at, e.v, e.d * u, this.keys); else if (e.i === 'bass') this.sound(...this.tone('bass', e.p), at, e.v, e.d * u, this.bus.bass); else this.hit(e.i, at, e.p, e.v); }
-    // A note of the tune. It comes from where the note is on the line: from the left, the middle or the right. Hands back
-    // what is sounding, so that a note can be taken back while it is still to come.
-    lead(n, at, u, how, low, prev) {
-      const side = Math.round(clamp((n.x - 5) / 3.4, -1, 1)), v = clamp(.6 + (n.p - 76) * .012 + (n.t % 4 === 0 ? .07 : 0) + .05 * (n.d > 3), .38, .85), on = [this.hit('box', at, n.p, v, this.side[side + 1])];
-      if (how === 2) on.push(...this.hum(at, n.p - 12, v, Math.max(.12, n.d * u * .92), prev && prev.t + prev.d === n.t ? prev.p - n.p : 0)); if (how === 3) on.push(this.hit('box', at + .012, low, v * .55, this.side[1 - side])); return on;
+    // The drums. A tap, the cymbal and the foot are struck; a stir is a stroke of the brush round the skin, which swells and dies away.
+    drum(k, at, v, w) {
+      const { ac } = this, n = Math.round(at * 50), R = this.row[k], r = R[k === 'tap' || k === 'ride' ? Math.min(R.length - 1, hash(n, 3) * R.length | 0) : 0], s = ac.createBufferSource(), g = ac.createGain(); at = Math.max(at, ac.currentTime + .07); s.buffer = this.tape[r.tape]; s.playbackRate.value = .97 + .06 * hash(n, 5); s.connect(g).connect(this.bus[k]);
+      if (k !== 'stir') { g.gain.value = r.v * v; s.start(at, r.at + this.late[r.tape], r.d); return this.keep(s, at + r.d, [g]); }
+      const from = hash(n, 9) * (r.d - 1.1); g.gain.setValueAtTime(0, at - .06); g.gain.linearRampToValueAtTime(r.v * v, at + .05); g.gain.setTargetAtTime(0, at + .07, w * .2); s.start(at - .06, r.at + this.late[r.tape] + from, 1.1); return this.keep(s, at + Math.min(1, w * 1.2), [g]);
     }
-    // A song and its own echo, from `at` on; `u` is how long a sixteenth is.
-    set(s, u, at) { for (const d of this.delays) d.delayTime.setValueAtTime(3 * u, at); this.main.gain.setTargetAtTime(.6 * (s.loud || 1), at, .015); }
+    // How loud a part is played, and within it how a phrase of four bars swells and sinks.
+    level(F, t, per) { return (.6 + .56 * F.v) * (1 + .09 * Math.sin(Math.PI * (t % (4 * per)) / (4 * per))) * (.97 + .06 * hash(t * 12, 7)); }
+    // One event of songs.js at time `at`; `u` is how long an eighth is. A chord is laid down from below, by a hand that is in no hurry.
+    play(e, at, u, F, per) {
+      const L = this.level(F, e.t, per); if (e.i === 'hand') e.p.forEach((p, i) => this.note(F.hand || 'piano', at + i * (.006 + .007 * hash(e.t, i)), p, .47 * L * e.v * (i === e.p.length - 1 ? 1.06 : i ? .9 : .96), e.d * u)); else if (e.i === 'bass') this.note('bass', at - .014, e.p[0], (.5 + .32 * L) * e.v, e.d * u); else this.drum(e.i, at, e.v * (.55 + .45 * L), 2 * u);
+    }
+    // A note of the tune, or a few at once, the highest in front. Hands back what is sounding, so that a note can be taken back while it is still to come.
+    lead(n, at, u, F, per) { const top = n.p.length - 1, v = this.level(F, n.t, per) * n.v; return n.p.map((p, i) => this.note(F.who || 'piano', at + (top - i) * .005, p, i === top ? clamp(v * (.7 + (p - 76) * .005 + (n.d >= 3 ? .04 : 0) + (n.t % 2 === 1 && n.d > 1 ? .03 : 0)), .3, 1.02) : v * .5, n.d * u + .02)); }
+    // A bell: what the dot on the line does is heard too.
+    bell(at, p, v) { return this.note('vibes', at, p, v, .5); }
+    set(s, at) { this.main.gain.setTargetAtTime(s.loud || 1, at, .015); }
     // Everything that sounds, and everything still to come, is over at `at`.
     quiet(at) { for (const n of this.on) try { n.stop(at); } catch (e) { /* it has ended by now */ } }
   }
 
-  const late = (s, t) => t + (Math.floor(t) % 2 ? s.swing : 0); // an offbeat sixteenth comes late
-  root.Band = Band; root.late = late; if (!document.getElementById('music-words')) return; // on a bench, for listening and measuring (07_homepage/05_tools/music_render.py)
+  // Seconds by which a note of the tune comes after its place in the beat. Who sings lags a little on the beat and not at all
+  // off it, and that is what makes it swing (Nelias and others 2022); nobody is ever quite exact.
+  const lag = (s, n) => { const f = n.t / 2 % 1; return (s.swing > .55 && !n.even ? .028 * Math.max(0, 1 - 2 * f) : .006) + .008 * (hash(n.t * 12, 11) - .5); };
+  // How much longer than the others beat q of bar n is: at the end of a song everybody slows down together.
+  const ease = (s, turn, n, q) => turn === s.form.length - 1 && n >= s.bars - 2 ? 1 + .034 * ((n - s.bars + 2) * s.beats + q + 1) * 4 / s.beats : 1;
+  Object.assign(root, { Band, MusicTime: { lag, ease } }); if (!document.getElementById('music-words')) return; // on a bench, for listening and measuring (07_homepage/05_tools/music_render.py)
 
   // ---------- On a page ----------
   // The audio keeps the time. What is to be heard is handed over AHEAD seconds early, so that a busy page is never heard;
   // a note of the tune that is still to come is taken back and sung anew when the reader changes the ground under it.
+  (raw['trio' + KINDS[0]] = bring('trio', KINDS[0])).catch(() => {}); // on its way before the first touch: this file is only here when there will be music
   const KEY = 'music-box', ASKED = 'music-asked', AHEAD = 1.7, LAPS = SONGS.length, HOP = 420, words = JSON.parse(document.getElementById('music-words').textContent), still = matchMedia('(prefers-reduced-motion: reduce)');
   const kept = (where, k) => { try { return root[where].getItem(k); } catch (e) { return null; } }, keep = (where, k, v) => { try { if (v == null) root[where].removeItem(k); else root[where].setItem(k, v); } catch (e) { /* a private window keeps nothing */ } };
   const stage = () => document.querySelector('[data-shared]')?.line, base = [], first = k => base[k] ||= root.LINE.shape(k), later = (f, at) => setTimeout(f, Math.max(0, at - ac.currentTime) * 1000);
-  let ac = null, B = null, out = null, on = false, cur = null, coming = [], timer = 0, left = 0, own = null, walker = null, heard = 0, hushed = false, round = 0;
+  let ac = null, B = null, out = null, on = false, cur = null, coming = [], timer = 0, left = 0, own = null, walker = null, heard = 0, hushed = false, round = 0, lost = false;
 
   // The page's clock and the audio's: when a sound of the one is heard on the other.
   const pair = () => { const t = ac.getOutputTimestamp?.(); return t && t.contextTime > 0 ? [t.contextTime, t.performanceTime] : [ac.currentTime - (ac.outputLatency || 0), performance.now()]; };
@@ -116,48 +87,45 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
 
   // The ground that is sung: the one on this page, or the one the reader drew on the home page, or the song's own.
   const ground = () => { const l = stage(); return l && (l.own || l.kind === cur.k) ? l.w.y : own || first(cur.k); };
-  const tune = (s, h) => sing(s, h, ground(), first(cur.k));
-  const voice = c => { c.on = B.lead(c.n, c.at, c.u, c.how, c.how === 3 ? under(c.s, c.h, c.n) : 0, c.prev); return c; };
+  const tune = (s, turn) => sing(s, turn, ground(), first(cur.k));
+  const voice = c => { c.on = B.lead(c.n, c.at, c.u, c.s.form[c.turn], c.s.per); return c; };
 
   // What is being heard at this very moment, for whoever dances to it (theatre.js): how many beats into the tune, how many
   // voices sing, where on the score the tune is and how high it is in the hop to its next note.
   let beats = []; const hear = () => {
     if (!on || hushed || !beats.length) return null; const t = sounds(performance.now()); let i = beats.length - 1; while (i >= 0 && beats[i].at > t) i--; if (i < 0) return null; if (i > 8) { beats = beats.slice(i - 4); i = 4; } const b = beats[i], f = (t - b.at) / b.w; if (f > 1.05) return null;
-    let j = coming.length - 1; while (j >= 0 && coming[j].at > t) j--; const a = coming[j], z = coming[j + 1], X = c => (c.x ?? c.n.x) / 10; let x = a ? X(a) : null, leap = 0; if (a && z) { const d = Math.min(HOP / 1000, z.at - a.at), v = (t - z.at + d) / d; if (v > 0) { x += (X(z) - x) * v; leap = 4 * v * (1 - v); } }
-    const beat = (b.turn * b.bars + b.n) * b.per + b.q + f; return { k: b.k, beat, per: b.per, bar: beat / b.per, done: (b.turn + (b.n + (b.q + f) / b.per) / b.bars) / FORM.length, voices: b.voices, stuck: b.stuck, x, leap, note: a?.n && a.at };
+    let j = coming.length - 1; while (j >= 0 && coming[j].at > t) j--; const a = coming[j], z = coming[j + 1], X = c => c.n.x / 10; let x = a ? X(a) : null, leap = 0; if (a && z) { const d = Math.min(HOP / 1000, z.at - a.at), v = (t - z.at + d) / d; if (v > 0) { x += (X(z) - x) * v; leap = 4 * v * (1 - v); } }
+    const s = SONGS[b.k], beat = (b.turn * s.bars + b.n) * s.beats + b.q + f; return { k: b.k, beat, per: s.beats, bar: beat / s.beats, done: beat / (s.form.length * s.bars * s.beats), voices: b.voices, stuck: b.stuck, x, leap, note: a && a.at };
   };
 
   const begin = (k, at, turn = 0, n = 0, q = 0) => {
-    const s = SONGS[k]; cur = { k, s, turn, n, q, at, u: 15 / s.bpm, F: FORM[turn], stuck: 0, x: null }; B.fetch(k, turn * s.bars + n); B.set(s, cur.u, at); later(() => { if (on && cur?.k === k) show(); }, at);
+    const s = SONGS[k]; cur = { k, s, turn, n, q, at, u: 30 / s.bpm, stuck: 0 }; B.set(s, at); later(() => { if (on && cur?.k === k) show(); }, at);
   };
   // One beat of everybody.
   function beat() {
-    const { s, F, u, n, q } = cur, from = q * 4, bar = cur.at - from * u, w = 4 * u; if (s.bar === 16 || !q) nod(cur.at); beats.push({ at: cur.at, w, k: cur.k, turn: cur.turn, n, q, per: s.bar / 4, bars: s.bars, voices: F.l, stuck: cur.stuck });
-    if (!q || !cur.band) { cur.band = band(s, F, n, cur.turn); keep('sessionStorage', KEY, JSON.stringify({ k: cur.k, turn: cur.turn, n, at: Date.now() + (bar - ac.currentTime) * 1000, left, own: own && [...own].map(v => +v.toFixed(2)) })); }
-    for (const e of cur.band) if (e.t >= from && e.t < from + 4) B.play(e, bar + late(s, e.t) * u, u);
-    if (F.l) { const T = tune(s, F.h); T.forEach((m, i) => { const t = m.t - n * s.bar; if (t >= from && t < from + 4) coming.push(voice({ i, n: m, at: bar + late(s, t) * u + .008, u, s, h: F.h, how: F.l, prev: T[i - 1] })); }); }
-    else { // nobody sings: the note walks over to where the next phrase begins, a step to the beat
-      if (cur.x == null) cur.x = coming.length ? coming[coming.length - 1].x ?? coming[coming.length - 1].n.x : .4; const to = F.last ? cur.x : (FORM[cur.turn + 1] || F).h === 'B' ? 9.7 : .3, all = s.bars * s.bar / 4, i = n * s.bar / 4 + q + 1; coming.push({ x: cur.x + (to - cur.x) * i / all, at: cur.at + w });
-    }
-    cur.at += w; if (++cur.q * 4 < s.bar) return; cur.q = 0; cur.n++;
+    const { s, turn, n, q } = cur, F = s.form[turn], from = (n * s.beats + q) * 2, u = cur.u * ease(s, turn, n, q), w = 2 * u, here = e => e.t >= from && e.t < from + 2; if (s.beats === 4 || !q) nod(cur.at); beats.push({ at: cur.at, w, k: cur.k, turn, n, q, voices: F.l, stuck: cur.stuck });
+    if (!q || !cur.band) { cur.band = band(s, turn, n); keep('sessionStorage', KEY, JSON.stringify({ k: cur.k, turn, n, at: Date.now() + (cur.at - q * w - ac.currentTime) * 1000, left, own: own && [...own].map(v => +v.toFixed(2)) })); }
+    for (const e of cur.band) if (here(e)) B.play(e, cur.at + (swung(s, e) - from) * u, u, F, s.per);
+    tune(s, turn).forEach((m, i) => { if (here(m)) coming.push(voice({ i, n: m, at: cur.at + (swung(s, m) - from) * u + lag(s, m), u, s, turn, how: F.l, h: F.h })); });
+    cur.at += w; if (++cur.q < s.beats) return; cur.q = 0; cur.n++;
     // A dot that has gone astray takes the tune with it: the two bars around the coin come round again and again, until
     // somebody takes the coin away.
-    const l = stage(); if (l?.bent && F.l && cur.stuck < 12) { const x = l.w.coin / 10, b = clamp(Math.round((F.h === 'B' ? 1 - x : x) * s.bars) - 1, 0, s.bars - 2); if (cur.n === b + 2) { cur.n = b; cur.stuck++; } } else if (!l?.bent) cur.stuck = 0;
-    if (cur.n < s.bars) return; cur.n = 0; cur.x = null; if (++cur.turn < FORM.length) { cur.F = FORM[cur.turn]; return; }
-    const end = cur.at, k = (cur.k + 1) % SONGS.length; if (--left > 0) { later(() => { if (on && cur?.k === k) root.Theatre?.needle(root.Theatre.swap(k)); }, end + .3); begin(k, end + 1.45); } else { cur = null; later(() => { if (on && !cur) Box.stop('done'); }, end + 1.5); } // the spring has run down
+    const l = stage(); if (l?.bent && cur.stuck < 12) { const x = l.w.coin / 10, b = clamp(Math.round((F.h === 'B' ? 1 - x : x) * s.bars) - 1, 0, s.bars - 2); if (cur.n === b + 2) { cur.n = b; cur.stuck++; } } else if (!l?.bent) cur.stuck = 0;
+    if (cur.n < s.bars) return; cur.n = 0; if (++cur.turn < s.form.length) return;
+    const end = cur.at, k = (cur.k + 1) % SONGS.length; if (--left > 0) { later(() => { if (on && cur?.k === k) root.Theatre?.needle(root.Theatre.swap(k)); }, end + .9); begin(k, end + 2.05); } else { cur = null; later(() => { if (on && !cur) Box.stop('done'); }, end + 2); } // the spring has run down
   }
 
-  // What the dot on the line does is heard too: a coin rings, and at the flag there is a run up to it.
-  function ring2(what, at) { const c = chordAt(cur.s.H[cur.F.h], (cur.n % cur.s.bars) * cur.s.bar + cur.q * 4), P = []; for (let p = 79; p < 96; p++) if (c.hand.some(i => (c.root + i - p) % 12 === 0)) P.push(p); if (what === 'coin') [P[1], P[2]].forEach((p, i) => B.hit('box', at + i * .075, p, .3)); else P.slice(0, 4).forEach((p, i) => B.hit('box', at + i * .07, p, .26 + i * .04)); }
+  // A coin rings when the dot on the line touches it, and at the flag there is a run up to it.
+  function ring2(what, at) { const c = chordAt(cur.s.form[cur.turn].C, (cur.n * cur.s.beats + cur.q) * 2), P = []; for (let p = 77; p < 92; p++) if (c.core.includes(p % 12)) P.push(p); if (what === 'coin') [P[1], P[2]].forEach((p, i) => B.bell(at + i * .075, p, .5)); else P.slice(0, 4).forEach((p, i) => B.bell(at + i * .07, p, .44 + i * .04)); }
 
   const tick = () => {
-    if (!on || hushed || ac.state !== 'running') return; while (cur && cur.at < ac.currentTime + (B.ready(cur.k, cur.turn * cur.s.bars + cur.n) ? AHEAD : .3)) beat(); while (coming.length > 1 && coming[1].at < ac.currentTime - .5) coming.shift(); const l = stage(); if (!l || !cur) return;
+    if (!on || hushed || ac.state !== 'running') return; while (cur && cur.at < ac.currentTime + AHEAD) beat(); while (coming.length > 1 && coming[1].at < ac.currentTime - .5) coming.shift(); const l = stage(); if (!l || !cur) return;
     if (!l.own && l.kind !== cur.k && cur.at - ac.currentTime < AHEAD + .5) l.ground(cur.k); own = l.own ? l.w.y : null; if (!l.moved) { l.moved = moved; l.fresh = () => walker?.draw(); }
     const now = performance.now(), to = now + 260; for (const [t, what] of l.soon(Math.max(heard, now), to)) ring2(what, sounds(t)); heard = to; if (!still.matches && (walker || l.seen)) (walker ||= new Walker(l)).step(); // before it is seen the line has no measure to walk by
   };
   // The ground has moved: what has not been heard yet is sung as the ground is now.
   let last = 0; const moved = drawing => {
-    walker?.step(true); const t = performance.now(); if (!drawing && t - last < 1200 || t - last < 110 || !cur) return; last = t; const T = {}; for (const c of coming) if (c.on && c.at > ac.currentTime + .05 && c.s === cur.s) { const n = (T[c.h] ||= tune(c.s, c.h))[c.i]; if (n.p !== c.n.p) { for (const s of c.on) try { s.stop(); } catch (e) { /* over already */ } c.n = n; voice(c); } }
+    walker?.step(true); const t = performance.now(); if (!drawing && t - last < 1200 || t - last < 110 || !cur) return; last = t; const T = {}; for (const c of coming) if (c.on && c.at > ac.currentTime + .05 && c.s === cur.s) { const n = (T[c.turn] ||= tune(c.s, c.turn))[c.i]; if (n.p.join() !== c.n.p.join()) { for (const s of c.on) try { s.stop(); } catch (e) { /* over already */ } c.n = n; voice(c); } }
   };
 
   // ---------- The note that sings: it walks along the line, a hop to a note, with a smaller one behind it while two voices sing ----------
@@ -176,7 +144,7 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
     // Worked out for the next second and a half and handed to the browser; again when that runs short, or the ground has moved.
     step(force) {
       const { l } = this, now = l.now(); if (!l.seen || !on || hushed) { if (!this.p.box.hidden) this.hide(); return; } if (!force && this.until - now > 700) return;
-      const L = coming.map(c => [c.x ?? c.n.x, seen(c.at), c]), end = now + 1500, unit = l.X(1) - l.X(0); if (!L.length) return;
+      const L = coming.map(c => [c.n.x, seen(c.at), c]), end = now + 1500, unit = l.X(1) - l.X(0); if (!L.length) return;
       // Where it is at t and in which pose, dx to the side of the tune.
       const spot = (t, dx = 0) => {
         let i = L.findIndex(q => q[1] > t); if (i < 0) i = L.length; const a = L[i - 1] || this.at || [L[0][0], -1e9], b = L[i], since = t - a[1], d = b ? Math.min(HOP, b[1] - a[1]) : 1, f = b ? (t - b[1] + d) / d : 0, A = clamp(a[0] + dx, 0, 10); if (!dx && t <= now + l.FRAME) this.at = a;
@@ -200,6 +168,7 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
     if (on && k != null) each('[data-music-name]', b => name(b, SONGS[k])); if (!on) mark?.style.removeProperty('rotate');
   };
   const open = () => { if (B) return; if (asked && navigator.audioSession) navigator.audioSession.type = 'playback'; ac = root.musicContext ||= new AudioContext({ latencyHint: 'playback' }); out = ac.createGain(); out.connect(ac.destination); B = new Band(ac, out); };
+  const unpack = () => { lost = false; B.load('trio').then(ok => { lost = !ok; if (ok) B.load('guests'); }); };
 
   // ---------- Who is played to ----------
   // Whoever asks for music has it as loud as it is meant to be, and it goes on behind another tab. To everybody else it plays
@@ -219,19 +188,19 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   // Where the tune of the page before has got to, had it never stopped: its next beat, and how many seconds until that comes.
   // After a longer silence it takes up the next bar at once.
   const onward = m => {
-    const s = SONGS[m.k], w = 60 / s.bpm, per = s.bar / 4, gone = (Date.now() - m.at) / 1000, j = gone < 30 ? Math.ceil((gone + .12) / w) : per, wait = gone < 30 ? j * w - gone : .15; let { turn } = m, n = m.n + Math.floor(j / per);
+    const s = SONGS[m.k], w = 60 / s.bpm, per = s.beats, gone = (Date.now() - m.at) / 1000, j = gone < 30 ? Math.ceil((gone + .12) / w) : per, wait = gone < 30 ? j * w - gone : .15; let { turn } = m, n = m.n + Math.floor(j / per);
     while (n >= s.bars) { n -= s.bars; turn++; } while (n < 0) { n += s.bars; turn--; } return turn < 0 ? { turn: 0, n: 0, q: 0, wait: -gone } : { turn, n, q: (j % per + per) % per, wait };
   };
 
   // The case opens at once, for whoever has touched the page wants to see that something happens. The needle comes down when the
-  // clock of the audio goes, which on some machines takes two seconds (measured 2026-12-31: the loudspeaker has to be woken),
-  // and no note comes before it is down. m: what was playing on the page before; then there is no needle to wait for.
+  // tape is there and the clock of the audio goes, which on some machines takes two seconds (measured 2026-12-31: the loudspeaker
+  // has to be woken), and no note comes before it is down. m: what was playing on the page before; then there is no needle to wait for.
   const start = (k, m) => {
-    on = true; hushed = false; cur = null; beats = []; coming = []; clearInterval(timer); const mine = ++round, t0 = performance.now(), c0 = ac.currentTime, ready = root.Theatre?.raise(k, !!m) ?? 0; let tries = 0; B.fetch(k, m ? m.turn * SONGS[k].bars + m.n : 0); show(k); channel?.postMessage('on');
+    on = true; hushed = false; cur = null; beats = []; coming = []; clearInterval(timer); const mine = ++round, t0 = performance.now(), c0 = ac.currentTime, ready = root.Theatre?.raise(k, !!m) ?? 0; let tries = 0; unpack(); show(k); channel?.postMessage('on');
     const go = () => {
-      if (!on || mine !== round) return; const t = ac.currentTime; if (hushed || !(t > c0)) { if (!hushed && ++tries > 320) Box.stop('elsewhere'); else setTimeout(go, 25); return; }
-      let { turn, n, q, wait } = m ? onward(m) : { turn: 0, n: 0, q: 0, wait: root.Theatre?.needle(ready - (performance.now() - t0) / 1000) ?? .15 }; if (turn >= FORM.length) { turn = FORM.length - 1; n = SONGS[k].bars - 1; }
-      const from = t + Math.max(wait, .05); out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(0, t); out.gain.setTargetAtTime(level(), Math.max(t + .02, from - .1), m ? .2 : asked ? .06 : .9); begin(k, from, turn, n, q); timer = setInterval(tick, 100); show(); tick(); if (waits()) hush(true);
+      if (!on || mine !== round) return; const t = ac.currentTime, woken = t > c0; if (hushed || !woken || !B.tape.trio) { if (!hushed && ++tries > (woken ? 2400 : 320) || lost) Box.stop('elsewhere'); else setTimeout(go, 25); return; }
+      let { turn, n, q, wait } = m ? onward(m) : { turn: 0, n: 0, q: 0, wait: root.Theatre?.needle(ready - (performance.now() - t0) / 1000) ?? .15 }; const s = SONGS[k]; if (turn >= s.form.length) { turn = s.form.length - 1; n = s.bars - 1; }
+      const from = t + Math.max(wait, .05); out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(0, t); out.gain.setTargetAtTime(level(), Math.max(t + .02, from - .1), m ? .2 : asked ? .06 : .5); begin(k, from, turn, n, q); timer = setInterval(tick, 100); show(); tick(); if (waits()) hush(true);
     }; go();
   };
   // Another tune: this one dies away first.
@@ -253,12 +222,12 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
     auto() {
       if (on) return true; const m = before(); if (!m && kept('localStorage', 'music') === 'off') return true; if (!root.LINE || waits()) return false; open(); ac.resume(); if (!m) { left = LAPS; start(here()); root.LineKit?.tell('music-auto'); return true; }
       left = m.left; own = m.own && Float32Array.from(m.own); if (!m.turn && !m.n && Date.now() - m.at < 500) start(m.k); // the needle had hardly come down
-      else if (onward(m).turn >= FORM.length) start((m.k + 1) % SONGS.length); else start(m.k, m); return true;
+      else if (onward(m).turn >= SONGS[m.k].form.length) start((m.k + 1) % SONGS.length); else start(m.k, m); return true;
     },
     // why: 'elsewhere', another page sings now; 'done', the spring has run down; else the reader has had enough of it. Then the
     // record runs down, and the tune with it.
     stop(why) {
-      if (!on) return; on = false; clearInterval(timer); const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0, t, why ? .09 : .2); if (!why) for (const s of B.on) if (s.playbackRate) s.playbackRate.setTargetAtTime(s.playbackRate.value * .45, t, .24); else { s.detune.cancelScheduledValues(t); s.detune.setTargetAtTime(-1400, t, .24); }
+      if (!on) return; on = false; clearInterval(timer); const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0, t, why ? .09 : .2); if (!why) for (const s of B.on) s.playbackRate.setTargetAtTime(s.playbackRate.value * .45, t, .24);
       B.quiet(t + .8); setTimeout(() => { if (!on) ac.suspend(); }, 900); walker?.hide(); root.Theatre?.lower(why === 'elsewhere' ? 0 : 2600); if (why !== 'elsewhere') keep('sessionStorage', KEY); if (!why) { keep('localStorage', 'music', 'off'); root.LineKit?.tell('music-off'); } show();
     },
   };
@@ -268,4 +237,4 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
   document.addEventListener('click', e => { if (on && e.target.closest?.('.nby')) Box.stop('elsewhere'); }, true); // the crayon film that talks (not-born-yet.js) has been woken: it has a voice and a sound of its own
   // A page the browser has kept and brings back goes on where the reader has got to since, and is quiet if they have stopped it.
   addEventListener('pagehide', () => { channel?.close(); channel = null; if (on) { on = false; clearInterval(timer); ac.suspend(); } }); addEventListener('pageshow', e => { if (!e.persisted) return; dial(); B?.quiet(ac.currentTime); if (before() && (B || !document.querySelector('[data-quiet]'))) Box.auto(); else if (B) { root.Theatre?.lower(0); show(); } });
-})(typeof window === 'undefined' ? globalThis : window);
+})(window);

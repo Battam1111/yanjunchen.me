@@ -95,7 +95,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `assets/js/line.js`, `_includes/line.liquid`, `films.liquid`, `_data/words.yml`, `_data/films.yml` | The crayon line that runs through the site, no library: the dot under the first screen that learns in the reader's browser, one character per essay, the films opened in place (section 5, "The crayon line"). |
 | `assets/js/crayon.js`, `_sass/site/_crayon-inks.scss` | How everything here is drawn: the crayon, its shader, the pen, the person, the blue dot and the other characters; and the twelve colours, light and dark (`--ck-*`). Neither is written here. Their source is the repo `Battam1111/WonkyCrayon`, which the films are drawn with too; `bundle.py` there puts both files together, so a change is made there and brought over whole: `python bundle.py <here>/assets/js/crayon.js <here>/_sass/site/_crayon-inks.scss ':root[data-theme="dark"], .cinema'` (the screening room, `.cinema`, is dark in either theme). |
 | `assets/js/figs.js`, `_includes/figs/` | The figures of the essays. A figure is ordinary HTML with its words and its data in it, laid out by the browser; `figs.js` goes over its shapes in crayon. A chart is no exception (`.ch` in `_note-figs.scss`): places are written in the units of the chart and the stylesheet makes percentages of them, so it needs no library and no redrawing (until 2026-12-27 two charts loaded 835 KB of Vega). |
-| `assets/js/music/` (`songs.js`, `case.js`, `theatre.js`, `box.js`), `_sass/site/_music.scss`; `music:` in `_data/words.yml` | The music box: five tunes, one written along each ready-made ground of the line, and the case in the corner of the page that plays them (section 5, "The music box"). `songs.js` is notes on paper and `case.js` a drawing: both stand under the licence of the essays. `theatre.js` moves the case, `box.js` makes every sound in the reader's browser. They are fetched once the page has nothing else to do. |
+| `assets/js/music/` (`bank.js`, `scores.js`, `songs.js`, `case.js`, `theatre.js`, `box.js`), `assets/audio/`, `_sass/site/_music.scss`; `music:` in `_data/words.yml` | The music box: five tunes for a small jazz trio, one written along each ready-made ground of the line, and the case in the corner of the page that plays them (section 5, "The music box"). `scores.js` is notes on paper and `case.js` a drawing: both stand under the licence of the essays. `songs.js` reads the scores, `box.js` plays them note by note from two short tapes of recorded single notes (`assets/audio/`, `bank.js` says what lies where), `theatre.js` moves the case. They are fetched once the page has nothing else to do. |
 | `_pages/not-born-yet.md`, `_data/not_born_yet.yml`, `_includes/not-born-yet-door.liquid`, `_sass/site/_not-born-yet.scss`, `assets/js/not-born-yet.js`, `assets/not-born-yet/` | "Hello, I'm not born yet": a film that is drawn while it plays, so that whoever watches can interrupt it. Its page, and the door to it on the home page (between Open source and the essays; the words about the model in "now" lead there too). The film is one file, made outside this repo and brought over whole with its voices, its words and the letters it writes: change it there, not here. The page gives it room, and the stylesheet dresses what it makes. Until it is woken it draws one still picture and fetches no voice; stopped, or a minute after its end, it draws nothing. |
 | `assets/js/bibsearch.js` | The Publications filter and the year chart built from the entries on the page. |
 | `assets/js/count.js` | GoatCounter's own script, unchanged, served from here (section 8). |
@@ -216,6 +216,8 @@ One line of crayon runs through the site: the line is the environment, and every
 **The line is the score.** A tune is sung from one end of the line to the other, part A on the way to the flag and part B on
 the way back, and where the ground is high the note is high. There is one tune for each ready-made ground of `line.js`
 (`GROUNDS[k]` belongs to `SONGS[k]`); two of them lead to the essay they belong to, and that essay starts with its own.
+They are small jazz: a piano that sings and leaves room, a double bass, brushes; now and then a vibraphone or an electric
+piano sits in. Each has a shape of its own (`form`): the tune, somebody making something up over its chords, the tune again.
 
 - **It plays by itself**, from the first moment the browser lets a page be heard (`site.js`): at once on a page that follows
   another one of this site, else from the reader's first touch of the page. Then it is lower, comes in slowly, and waits
@@ -237,20 +239,28 @@ the way back, and where the ground is high the note is high. There is one tune f
   coin is taken away.
 - The music belongs to whichever ground is in sight: another tune asks the crayon for its ground, another ground brings
   its tune, and a ground of the reader's own is left alone. After five tunes it stops by itself.
-- No recording is fetched. Each sound is worked out once, as a handful of tones that ring and die away, by `box.js` itself in
-  a worker (made on the page they held a slow phone up for a third of a second), and handed to the audio 1.7 seconds early,
-  so a busy page is never heard. The four files are 30 KB; where the reader saves data they come with the first touch.
+- What is heard are recordings of real instruments, one for every few notes, laid end to end on a tape and played a little
+  faster or slower for what lies between: that way the tune can still bend to any ground, go round a coin and go on from page
+  to page, which no finished recording could. (The sounds were worked out in the browser at first; the overtones of a music
+  box are not in tune with one another, its notes ring into each other, and it sounded out of tune.) `trio` is 280 KB and is
+  fetched after the scripts; `guests`, 130 KB, once `trio` has come, and until then the piano plays for them. The needle
+  waits for the tape. Whose recordings they are: `assets/LICENSES.md`. Each note is handed to the audio 1.7 seconds early,
+  so a busy page is never heard. Where the reader saves data, scripts and tapes come with the first touch.
 - On from page to page: where it was is kept in `sessionStorage` (`music-box`), and the next page goes on from the next beat
   where the browser allows it, otherwise at the first touch. One page sings at a time. A film, or the film that talks,
   makes it wait or stop; and whoever asks for music while a film runs stops the film: the last one asked for is heard.
-- Standing still costs nothing. Playing takes 18 % of one core on the page of an essay, 11 of them the sound itself, and 29
-  on the home page while the notes walk along the line (measured 2026-12-31). The mark in the bar nods with a style set
-  once a beat: as an animation without an end it had the whole page put together anew at every frame, 19 % of a core on a
-  page where nothing else moved.
-- After a change to a tune: `music_notes_test.js` (every bar full, every long note in its chord, high where the ground is
-  high) and `music_render.py` (loudness and balance, against a piece he likes). After a change to how it opens, plays, gives
-  way or is moved: `music_case_check.py`, which does what readers do in a browser that keeps its own rules about sound. All
-  three are our own tools.
+- Standing still costs nothing. What playing costs was measured in turn with the version before the recordings, on a busy
+  machine (2027-01-02): 28 % of one core on the page of an essay against 22, and no difference on the home page while the
+  notes walk along the line (42 and 40). On a quiet machine that version took 18 and 29 (2026-12-31), 11 of them the sound
+  itself. The mark in the bar nods with a style set once a beat: as an animation without an end it had the whole page put
+  together anew at every frame, 19 % of a core on a page where nothing else moved.
+- The tunes are not edited here: `scores.js` is written by `jazz_songs.js` from the scores one works on, `bank.js` and the
+  tapes by `music_bank.py`. After a change to a tune: `jazz_check.js` (no two notes that rub, enough silence),
+  `music_notes_test.js` (high where the ground is high, in tune on any ground) and `music_render.py` (every single note
+  recognised again in the sound that comes out; balance and roughness next to a finished recording of this kind, and a
+  picture of both, for what no number shows). After a change to how it opens, plays, gives way or is moved:
+  `music_case_check.py`, which does what readers do in a browser that keeps its own rules about sound. All of them are our
+  own tools.
 
 ### The games on the line (`assets/js/games/`, `_sass/site/_play.scss`)
 

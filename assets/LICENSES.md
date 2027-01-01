@@ -26,6 +26,19 @@ are under the same license.
 The modified versions (subsets, a fixed weight) carry the original names only as the files' internal names; the
 site declares them as "Noto Serif SC Display" and "Noto Serif JP Display".
 
+## Recordings (`assets/audio/`, played by the music box)
+
+Single notes, cut short, tuned, evened out and laid end to end for this site (the bass and the piano cleaned of what is not
+the string); which note lies where is in `js/music/bank.js`. What is played with them is ours (`js/music/scores.js`).
+
+| On the tape | Whose recordings | License |
+|-------------|------------------|---------|
+| Piano (`trio`) | Splendid Grand Piano, a Steinway recorded by Akai, mapped by kinwie (https://github.com/sfzinstruments/SplendidGrandPiano) | Public domain |
+| Double bass (`trio`) | Sneakybass, a 1958 Otto Rubner played and recorded by D. Smolken, Karoryfer (https://github.com/sfzinstruments/karoryfer.sneakybass) | CC0 1.0 |
+| Brushes, cymbal and hi-hat (`trio`) | Swirly Drums, Karoryfer (https://github.com/sfzinstruments/karoryfer.swirly-drums) | CC0 1.0 |
+| Vibraphone (`guests`) | Versilian Community Sample Library, Versilian Studios (https://github.com/sgossner/VCSL) | CC0 1.0 |
+| Electric piano (`guests`) | Wurlitzer EP200 from Greg Sullivan's E-Pianos, by Greg Sullivan, mapped by kinwie (https://github.com/sfzinstruments/GregSullivan.E-Pianos); changed as said above | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) |
+
 ## Scripts
 
 | File | What | License |
