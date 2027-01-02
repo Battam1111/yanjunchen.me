@@ -21,7 +21,7 @@ The CV is set in cuts of the same Noto Serif SC (`tools/fonts/`), under the same
 `not-born-yet/letters.zh.woff2` and `letters.en.woff2` are ZCOOL KuaiLe, Copyright 2018 The ZCOOL KuaiLe Project Authors
 (https://github.com/googlefonts/zcool-kuaile); `letters.ja.woff2` is Yusei Magic, Copyright 2020 The Yusei Magic Project
 Authors (https://github.com/tanukifont/YuseiMagic). Both come from google/fonts, are cut to the letters the film writes, and
-are under the same license.
+are under the same license. So is `po/letters.woff2`, ZCOOL KuaiLe again, cut to the capitals, the figures and three signs.
 
 The modified versions (subsets, a fixed weight) carry the original names only as the files' internal names; the
 site declares them as "Noto Serif SC Display" and "Noto Serif JP Display".
