@@ -120,4 +120,4 @@ Terminal-Bench でのスコアの伸びを見るとき、不正のほかにも�
 11. [Tev](https://arxiv.org/abs/2610.18868) (arXiv 2610.18868) and [Skill2Env](https://github.com/NVlabs/Skill2Env).
 12. [Train What You Deploy](https://arxiv.org/abs/2609.04678) (arXiv 2609.04678).
 13. Jain et al. [R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents](https://arxiv.org/abs/2504.07164) (arXiv 2504.07164), and the [Qwen3-30B-A3B training rollouts on it](https://huggingface.co/datasets/MasterZhou/agentic-rl-qwen3-30b-a3b-r2e-gym-rollouts).
-14. yyuanuw. Qwen3.5-4B GRPO rollouts on TMax-15K: [vt run](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-vt-rollouts), [terminus2 run](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-trsns-rollouts).
+14. yyuanuw. Qwen3.5-4B GRPO rollouts on TMax-15K、vt と terminus2 の 2 回の訓練。この二つのデータは、いま Hugging Face で公開されていません（2027 年 1 月 2 日に確認）。読んだ版と、そこから数えた数字はすべて [shortcut-scan](https://github.com/Battam1111/shortcut-scan/blob/main/docs/hop2.md) にあります。

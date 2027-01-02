@@ -393,8 +393,7 @@
 .yr-model { position: absolute; left: 0; right: 0; bottom: -4px; color: var(--accent); font-size: 0.875rem; line-height: 1.4; }
 .yr-letter { position: absolute; left: 50%; top: 50%; width: min(118px, 82%); aspect-ratio: 3 / 2; transform: translate(-50%, -50%) rotate(-2.9deg); container-type: inline-size; background: #efe6d3; color: #14110e; }
 .yr-paper { position: absolute; left: 0; right: 0; bottom: 5%; font-size: max(0.6875rem, 16cqw); line-height: 1.2; }
-.yr-no { position: absolute; right: 7%; top: 8%; width: 40cqw; height: 40cqw; border-radius: 50%; display: grid; place-items: center; background: #ad4428; color: #fff; font-size: max(0.6875rem, 21cqw); line-height: 1; transform: rotate(-8.6deg); }
-.yr-no:lang(en) { font-size: max(0.625rem, 16cqw); }
+.yr-no { position: absolute; right: 7%; top: 8%; width: 40cqw; height: 40cqw; border-radius: 50%; display: grid; place-items: center; background: #ad4428; color: #fff; font-size: max(0.625rem, 16cqw); line-height: 1; transform: rotate(-8.6deg); }
 .yr-when { margin-top: 12px; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
 .yr-under { display: block; height: 124px; margin-top: -24px; }
 .yr-q { margin: 0 0 4px; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); }

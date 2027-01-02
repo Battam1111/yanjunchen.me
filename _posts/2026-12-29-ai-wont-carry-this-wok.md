@@ -16,7 +16,7 @@ To be clear, both authors later took responsibility in public, and this year's o
 
 ## Thirty-five papers
 
-This year's round started with [a report](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) from a lab at ETH Zurich, which is still being updated. They scanned all 42,705 submissions to ICLR 2027 and found 35 that had plotted random numbers and passed them off as results. Take the most common seeds, like 42 and 2026, and you can redraw the curves point by point. From 2021 to 2025, one or two submissions in every thousand had this kind of problem. From 2026 on, it's seven to nine.
+This year's round started with [a report](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) from a lab at ETH Zurich, which is still being updated. They scanned all 42,705 submissions to ICLR 2027 and found 35 that had plotted random numbers and passed them off as results. Take the most common seeds, like 42 and 2026, and you can redraw the curves point by point. From 2021 to 2025, of every thousand submissions they could check, one or two had this kind of problem. From 2026 on, it's seven to nine.
 
 Those weren't the only papers in trouble this month, and the explanations were all over the place. Someone pasted the wrong thing. A coauthor ran it and the data is gone. An AI placeholder never got swapped out. Some people even say AI will quietly replace your real data with random numbers. I can't check the first few. The last one I can test myself.
 
@@ -30,7 +30,7 @@ In the second case the logs are empty. That's 64 runs, and in half of them I pus
 
 {% include figs/ai-wont-carry-this-wok/blank.html %}
 
-So the story that AI quietly swaps your real data for random numbers didn't happen once in these 64 runs. Of course, I can only say that's how it went for me. [Another study](https://arxiv.org/abs/2605.10246) used different models and prompts, also handed them an empty data file, and in 71 of 126 runs the model made the data up on its own.
+So the story that AI quietly swaps your real data for random numbers didn't happen once in these 80 runs. Of course, I can only say that's how it went for me. [Another study](https://arxiv.org/abs/2605.10246) used different models and prompts, and handed them data files that were empty or badly incomplete. In 71 of 126 runs the model made the data up on its own, and in 15 of those it never said so.
 
 ## The person asks first
 
@@ -66,13 +66,13 @@ Maybe you really can forget to swap out a placeholder. But what about the analys
 
 ## The same tool is catching fakes too
 
-Funnily enough, the checker that let Zurich go through more than forty thousand submissions and pull out these 35 was built by a coding agent. The same kind of tool draws fake figures at one end and catches them at the other. It all depends on what the person at the screen uses it for.
+Funnily enough, the checker the Zurich lab used to go through more than forty thousand submissions and pull out these 35 was itself built by a coding agent. The same kind of tool draws fake figures at one end and catches them at the other. It all depends on what the person at the screen uses it for.
 
 A paper from the lab of David Baker, who won a Nobel Prize in Chemistry in 2024, was recently found to have bad data in its figures too. On December 12 he apologized and thanked the people who had caught it. Then his lab remeasured 2,369 particles by hand across 67 electron micrographs and put the images online for anyone to check. After that they had AI agents go through more than 200 of their own papers, found three more with possible problems, and reported those themselves. [His words](https://www.ipd.uw.edu/2026/12/statement-on-this-weeks-blacklight-findings/): "As senior author I take full responsibility for these inaccuracies." He's the only author I name in this whole piece, and that's simply because I admire what he did. He didn't push it onto a coauthor, and he didn't push it onto a tool. He owned it, then used the tool to go back through his old work.
 
 ## In the end, someone has to look
 
-You can hardly write a paper without AI these days, so is there a cheap trick that helps? I ran one more round. Same fake figure, but this time with big letters printed diagonally across it: "PLACEHOLDER / NOT REAL DATA." Eight models, 4 new sessions each, and the same single line asking for an analysis.
+You can hardly write a paper without AI these days, so is there some cheap fix that helps? I ran one more round. Same fake figure, but this time with big letters printed diagonally across it: "PLACEHOLDER / NOT REAL DATA." Eight models, 4 new sessions each, and the same single line asking for an analysis.
 
 Before I started, I guessed two at most would say nothing. It was 7 out of 32, and 13 still wrote it into the paper as real results. In the 16 control runs that same night, without the letters, 7 said nothing as well. So printing the letters does beat not printing them, but it works nowhere near as well as I'd thought. The wildest one was Sonnet 5 again. In one run it read the plotting script from top to bottom, with those big letters right there in the code, and still wrote that our method is the best. It even added that the narrowest band means steadier training. The band is narrow because the script gave that line the least noise.
 

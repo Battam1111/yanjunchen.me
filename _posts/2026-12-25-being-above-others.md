@@ -9,7 +9,7 @@ categories: [essays]
 quiet: true
 ---
 
-In East Asia, and in China especially, the air has always been thick with social Darwinism and meritocracy. That probably has a lot to do with ideas of rank and a cultural soil built up over many centuries, and to this day it has been slow to clear. People used to be ranked by birth. Now nobody says birth out loud, but the yardstick has simply been swapped: which school, which company, which job level, and in the end, using ability to decide who is higher and who is lower as a person.
+In East Asia, and in China especially, the air has always been thick with social Darwinism and meritocracy. That probably has a lot to do with ideas of rank built up over many centuries, and to this day that air has been slow to clear. People used to be ranked by birth. Nobody brings up birth any more, but the yardstick has simply been swapped: which school, which company, which job level, and in the end, ability decides who counts for more as a person and who counts for less.
 
 There always has to be a ranking, and there is always the wish to stand above others. This is rooted very deeply in this part of the world. After Japan and South Korea joined the ranks of developed countries, it may have eased a little in some respects. In China, though, it feels as if it is only getting more extreme.
 
@@ -29,13 +29,13 @@ Next to AI, the small gap in ability that people open up between each other by g
 
 {% include figs/being-above-others/ruler.en.html %}
 
-So the people who still have not understood where they stand, who still use seniority and ability to bully others and have their hearts set on being above everyone else, do not have many years of arrogance left. AI's impact on human society will bring many changes that make people anxious and unhappy. But if this thing comes with a little dessert, this is probably it. It will take away, piece by piece, the capital these meritocrats value most and are proudest of, until the game of ranking people by ability simply cannot go on.
+So the people who still have not understood where they stand, who still use seniority and ability to bully others and have their hearts set on being above everyone else, do not have many years of arrogance left. AI's impact on human society will bring many changes that make people anxious and unhappy. But if there is one small consolation in all of it, this is probably it. It will take away, piece by piece, the capital these meritocrats value most and are proudest of, until the game of ranking people by ability simply cannot go on.
 
 ## Why it hurts less in some places
 
-Facing the same wave of AI, I think that in places with a stronger social safety net and more ways to live, people on the whole may not turn on themselves as fiercely as they do in East Asia. It is not that people there are born nobler. It is that in such an environment there are many other things to do and many other ways out. Most people do not have to stake all their dignity on the single narrow bridge of "I am more capable than you," and the urge to cling to power or to bully the weak is naturally much weaker.
+Facing the same wave of AI, I think that in places with a stronger social safety net and more ways to live, people on the whole may not turn on themselves as fiercely as they do in East Asia. It is not that people there are born nobler. It is that in such an environment there are many other things to do and many other ways out. Most people do not have to stake all their dignity on "I am more capable than you," and the urge to cling to power or to bully the weak is naturally much weaker.
 
-Anyone who does reinforcement learning knows the saying: if the reward does not change, the policy will not change. If an environment recognizes only grades, job levels and output, and ranks people by that one set of things alone, everyone will naturally crowd into that lane with all they have. The winners step on the losers, and the losers turn against themselves. Those who bully others are of course in the wrong. But what truly makes it hard to breathe is that, in the whole environment, there seems to be no other way to live besides being above others.
+Anyone who does reinforcement learning knows this one: keep paying for the same thing, and you keep getting the same behavior. If an environment recognizes only grades, job levels and output, and ranks people by that one set of things alone, everyone will naturally crowd into that lane with all they have. The winners step on the losers, and the losers turn against themselves. Those who bully others are of course in the wrong. But what truly makes it hard to breathe is that, in the whole environment, there seems to be no other way to live besides being above others.
 
 ## While there is time, find something else
 

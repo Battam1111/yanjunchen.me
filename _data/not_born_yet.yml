@@ -8,7 +8,7 @@ en:
   title: Hello, I’m not born yet
   door: A model that has yet to be trained says hello, in crayon. Wake it up, and interrupt it whenever you like.
   meta: About a minute, with sound
-  lede: A model that has yet to be trained acts out, in crayon, what it is meant to become. It listens, looks, talks and works all at once, and you can interrupt it at any moment.
+  lede: In crayon, a model that has yet to be trained acts out what it is meant to become, one that listens, looks, talks and works all at once. You can interrupt it at any moment.
   noscript: This one is drawn as it plays, so it needs JavaScript.
 zh:
   title: 你好，<wbr>我还没出生

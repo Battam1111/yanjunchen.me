@@ -120,4 +120,4 @@ D.6 节里 Terminal-Bench 上的那几个假程序，是不是从训练里的这
 11. [Tev](https://arxiv.org/abs/2610.18868) (arXiv 2610.18868) and [Skill2Env](https://github.com/NVlabs/Skill2Env).
 12. [Train What You Deploy](https://arxiv.org/abs/2609.04678) (arXiv 2609.04678).
 13. Jain et al. [R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents](https://arxiv.org/abs/2504.07164) (arXiv 2504.07164), and the [Qwen3-30B-A3B training rollouts on it](https://huggingface.co/datasets/MasterZhou/agentic-rl-qwen3-30b-a3b-r2e-gym-rollouts).
-14. yyuanuw. Qwen3.5-4B GRPO rollouts on TMax-15K: [vt run](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-vt-rollouts), [terminus2 run](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-trsns-rollouts).
+14. yyuanuw. Qwen3.5-4B GRPO rollouts on TMax-15K，vt 和 terminus2 两次训练。这两份数据在 Hugging Face 上已经不公开了（2027 年 1 月 2 日看的）；我读的是哪一版、从里面数出来的每个数，都在 [shortcut-scan](https://github.com/Battam1111/shortcut-scan/blob/main/docs/hop2.md)。

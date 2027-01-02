@@ -87,11 +87,13 @@ layout: default
           {% for paper in page.papers %}
             {% assign paper_url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
             {% assign figure_path = paper.image | prepend: 'assets/img/' %}
+            {% assign alt_key = 'alt_' | append: site.active_lang %}
+            {% assign paper_alt = paper[alt_key] | default: paper.alt %}
             <article class="paper-card">
               <a class="paper-card__figure" href="{{ paper_url }}" rel="external noopener" target="_blank">
                 {%
                   include figure.liquid loading="lazy" path=figure_path width=paper.width height=paper.height
-                  sizes="(min-width: 760px) 488px, 92vw" alt=paper.alt
+                  sizes="(min-width: 760px) 488px, 92vw" alt=paper_alt
                 %}
               </a>
               <p class="paper-card__venue">{{ paper.venue }} · <span lang="en">First author</span><span lang="zh">第一作者</span><span lang="ja">筆頭著者</span></p>

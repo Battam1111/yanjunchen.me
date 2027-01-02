@@ -31,7 +31,7 @@ role: >
   <span lang="en"><span class="role-part"><strong>PhD Candidate</strong>, <a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a> (expected 2028)</span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>Research Intern</strong>, Microsoft Research Asia, Singapore</span></span><span lang="zh"><span class="role-part"><strong>博士生</strong>，<a href="https://www.polyu.edu.hk/">香港理工大学</a>（预计 2028 年毕业）</span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>研究实习生</strong>，微软亚洲研究院（新加坡）</span></span><span lang="ja"><span class="role-part"><strong>博士候補者</strong>、<a href="https://www.polyu.edu.hk/">香港理工大学</a>（2028 年修了予定）</span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>リサーチインターン</strong>、Microsoft Research Asia（シンガポール）</span></span>
 # A no-break space before each dot: a line that wraps ends with it, never starts with it.
 affiliation: >
-  <span lang="en"><a href="https://www.polyu.edu.hk/en/comp/">Department of Computing</a>&nbsp;<span class="sep" aria-hidden="true">·</span> advised by Prof. <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> and Prof. <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a>&nbsp;<span class="sep" aria-hidden="true">·</span> joint with EIT, Ningbo</span><span lang="zh"><a href="https://www.polyu.edu.hk/en/comp/">计算学系</a>&nbsp;<span class="sep" aria-hidden="true">·</span> 师从 <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> 教授与 <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a> 教授&nbsp;<span class="sep" aria-hidden="true">·</span> 与东方理工（EIT，宁波）联合培养</span><span lang="ja"><a href="https://www.polyu.edu.hk/en/comp/">コンピューティング学科</a>&nbsp;<span class="sep" aria-hidden="true">·</span> 指導教員は <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> 教授と <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a> 教授&nbsp;<span class="sep" aria-hidden="true">·</span> 東方理工（EIT、寧波）との共同育成</span>
+  <span lang="en"><a href="https://www.polyu.edu.hk/en/comp/">Department of Computing</a>&nbsp;<span class="sep" aria-hidden="true">·</span> advised by Prof. <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> and Prof. <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a>&nbsp;<span class="sep" aria-hidden="true">·</span> joint with <a href="https://www.eitech.edu.cn/en/">EIT, Ningbo</a></span><span lang="zh"><a href="https://www.polyu.edu.hk/en/comp/">计算学系</a>&nbsp;<span class="sep" aria-hidden="true">·</span> 师从 <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> 教授与 <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a> 教授&nbsp;<span class="sep" aria-hidden="true">·</span> 与<a href="https://www.eitech.edu.cn/">东方理工</a>（EIT，宁波）联合培养</span><span lang="ja"><a href="https://www.polyu.edu.hk/en/comp/">コンピューティング学科</a>&nbsp;<span class="sep" aria-hidden="true">·</span> 指導教員は <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> 教授と <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a> 教授&nbsp;<span class="sep" aria-hidden="true">·</span> <a href="https://www.eitech.edu.cn/en/">東方理工</a>（EIT、寧波）との共同育成</span>
 # The thesis: what he works on, and no more (the owner's pick, 2026-12-26, evening). Two went before it that day: a maxim
 # ("An agent becomes what its environment teaches it"), and a purpose ("so that agents come out of them with real
 # skills"), whose Chinese sounded odd to him and whose "skills" may be read as the skill files of an agent. It says
@@ -43,7 +43,7 @@ thesis: >
 # What he is working on now, as his own direction (never the topic of the internship). It names no particular method
 # and draws no contrast with what others do.
 now: >
-  <span lang="en">Working out how these environments can keep getting better with training. I am also going through <a href="/not-born-yet/">every stage of making a model</a> myself, from pretraining to RL.</span><span lang="zh">在琢磨这些环境怎样才能越训越好。<a href="/not-born-yet/">模型从预训练到 RL 这一整条路</a>，我正在亲手走一遍。</span><span lang="ja">こうした環境を、訓練とともにどう良くしていくかを探っています。事前学習から RL まで、<a href="/not-born-yet/">モデルができるまでの全工程</a>も、いま自分の手で通っています。</span>
+  <span lang="en">Working out how to make agents as good as they can be, from the environment's side. I am also going through <a href="/not-born-yet/">every stage of making a model</a> myself, from pretraining to RL.</span><span lang="zh">在琢磨怎么从环境这一侧，把 Agent 做到最好。<a href="/not-born-yet/">模型从预训练到 RL 这一整条路</a>，我正在亲手走一遍。</span><span lang="ja">環境の側から、エージェントをどこまで良くできるかを探っています。事前学習から RL まで、<a href="/not-born-yet/">モデルができるまでの全工程</a>も、いま自分の手で通っています。</span>
 photo: prof_pic.jpg
 # The content platforms (the Chinese ones and YouTube), after the academic links of the first screen. WeChat has no
 # address, so it is text only. A label that reads the same in all three languages carries no lang spans.
@@ -70,6 +70,8 @@ papers:
     width: 1600
     height: 915
     alt: "Figure 1 of the paper: credit from predicted counterfactuals, beside credit from executed counterfactuals when the trace is the state"
+    alt_zh: "论文图 1：靠猜出来的另一种结果算功劳，和 trace 就是 state 时真跑出另一种结果再算功劳，两种并排"
+    alt_ja: "論文の図1。予測した別の結果から求める貢献度と、trace が state であるとき実際に走らせて求める貢献度を並べたもの"
     venue: ICLR 2027
     arxiv: "2603.06859"
     code: https://github.com/EIT-EAST-Lab/C3
@@ -78,12 +80,14 @@ papers:
     finding: >
       <span lang="en">In the physical world a past step is gone, so a critic guesses what another move would have brought. When everything an agent team reads is in the trace, the trace is the state: go back to any message, change it, and run on to the end. What a message was worth no longer has to be guessed.</span><span lang="zh">现实里走过的一步回不去，换个做法会怎样，只能训 critic 去猜。可一队 Agent 只要读到的都写在 trace 里，trace 就是 state，想回到哪一步都行，把那句话换掉，再真跑到底。每句话值多少，不用再猜。</span><span lang="ja">現実では過ぎた一手に戻れず、別の手ならどうなったかは critic に推測させるしかありません。けれどエージェントのチームなら、読むものがすべて trace に書かれていれば、trace がそのまま state です。どの発言にも戻れて、言葉を替えて最後まで本当に走らせられます。一言ごとの価値を、もう推測しなくて済みます。</span>
     note: >
-      <span lang="en">Trained on credit found this way, a two-agent team reaches 82.8% on MATH500. The stronger baseline, MAGRPO, reaches 74.5%.</span><span lang="zh">用这样跑出来的功劳去训练，双 Agent 团队在 MATH500 上做到 82.8%，两个 baseline 里更强的 MAGRPO 是 74.5%。</span><span lang="ja">こうして求めた貢献度で訓練した二体のチームは MATH500 で 82.8%。比較した中で強いほうのベースライン MAGRPO は 74.5% です。</span>
+      <span lang="en">Trained on credit found this way, a two-agent team reaches 82.8% on MATH500. The stronger of the two baselines, MAGRPO, reaches 74.5%.</span><span lang="zh">用这样跑出来的功劳去训练，双 Agent 团队在 MATH500 上做到 82.8%，两个 baseline 里更强的 MAGRPO 是 74.5%。</span><span lang="ja">こうして求めた貢献度で訓練した二体のチームは MATH500 で 82.8%。比較した中で強いほうのベースライン MAGRPO は 74.5% です。</span>
   - title: "The Accuracy Paradox in RLHF: When Better Reward Models Don't Yield Better Language Models"
     image: paper-paradox-fig1.png
     width: 1600
     height: 799
     alt: "Figure 1 of the paper: language model performance over reward model accuracy and training steps, highest at moderate accuracy"
+    alt_zh: "论文图 1：语言模型的表现随 reward model 的准确率和训练步数怎么变，准确率中等时最高"
+    alt_ja: "論文の図1。reward model の正確さと訓練ステップ数に対する言語モデルの性能。正確さがほどほどのときに最も高い"
     venue: EMNLP 2024
     arxiv: "2410.06554"
     code: https://github.com/EIT-NLP/AccuracyParadox-RLHF
