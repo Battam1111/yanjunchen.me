@@ -140,8 +140,8 @@
   {
    "n": "3",
    "name": "DPPO",
-   "zh": "不看概率比，直接看整个分布变了多少",
-   "en": "Watches how much the whole distribution moved, not the ratio"
+   "zh": "该不该截，看分布变了多少，不看概率比",
+   "en": "Clips by how much the distribution moved, not by the ratio"
   },
   {
    "n": "3",

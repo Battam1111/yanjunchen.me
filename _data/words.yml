@@ -48,6 +48,8 @@
 #               the title of the page while the game is open: it is what WeChat writes on a page sent from its own browser
 #   drawn      how the pictures are made, under the characters of the home page and at the foot of an essay. That repo can be
 #              read but is not open source: it is never called that, and stays out of the Open Source list of about.md
+#   po_door    on the home page, under "Is your PO taken?"; PAPERS becomes how many there are (_data/po.json, where the other
+#              words of it are). As many lines as the door beside it has (_data/not_born_yet.yml)
 #   read, paper, code   where a film leads; TITLE is replaced
 en:
   min: N&nbsp;min&nbsp;read
@@ -61,6 +63,7 @@ en:
   essays: Essays
   all_essays: All Essays
   drawn: 'Drawn by code, crooked on purpose, in <a href="https://github.com/Battam1111/WonkyCrayon" rel="noopener" target="_blank">Wonky Crayon</a>.'
+  po_door: Naming your RL method <span class="nw">something-PO?</span> At least PAPERS papers have. Call yours and see who stands up.
   name: Yanjun Chen
   about: PhD candidate at The Hong Kong Polytechnic University, research intern at Microsoft Research Asia, Singapore. I work on RL environments for long-horizon agents.
   home: Home
@@ -329,6 +332,7 @@ zh:
   essays: 文章
   all_essays: 全部文章
   drawn: '画都是程序画的，故意画歪，画法叫<a href="https://github.com/Battam1111/WonkyCrayon" rel="noopener" target="_blank">歪蜡笔</a>。'
+  po_door: 给 RL 方法起名前先点个名：至少 PAPERS 篇论文的方法已经叫 XXPO。
   name: 陈彦筠
   about: 香港理工大学博士生，微软亚洲研究院（新加坡）研究实习生。研究长程 Agent 的 RL 环境。
   home: 首页
@@ -597,6 +601,7 @@ ja:
   essays: エッセイ
   all_essays: すべてのエッセイ
   drawn: '絵はプログラムで描き、わざと歪ませています。画風の名前は <a href="https://github.com/Battam1111/WonkyCrayon" rel="noopener" target="_blank">Wonky Crayon</a>。'
+  po_door: 2024 年以降、<span class="nw">「〇〇PO」</span>という名前で新しい手法を提案した論文は、arXiv だけで少なくとも PAPERS 本。
   name: Yanjun Chen
   about: 香港理工大学の博士候補者、Microsoft Research Asia（シンガポール）のリサーチインターン。長期タスクに取り組むエージェントのための RL 環境を研究しています。
   home: プロフィール

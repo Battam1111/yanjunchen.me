@@ -237,7 +237,7 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
 // These files are drawings that happen to be written down as code: pass them on whole, and do not change them.
 (function (root) {
   'use strict';
-  const { lerp, seg, hash, E: { io2: io, out3: out } } = root.Crayon;
+  const { lerp, seg, hash, E: { io2: io, out3: out, back } } = root.Crayon;
   const there = (u, a = .22, b = .72) => io(seg(u, 0, a)) * (1 - io(seg(u, b, 1))); // goes there, stays, comes back
 
   // About 100 units tall, standing at (0, 0).
@@ -307,6 +307,17 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
       });
       if (k < 1) for (const [X, l] of [[-6, 5], [5, 7], [16, 4]]) if (l * (1 - k) > 1.5) p.bar([X + 2.4, y - H / 2 - 4 - l * (1 - k)], [X + 1, y - H / 2 - 4], 2.6, C.line, { seed: X + 9 }); // it is falling
       if (v > 0 && v < .42) for (const [s, q] of [[-1, 1], [1, 1.1], [-.46, 1.24], [.5, 1.3]]) p.dot(1 + s * (15 + 116 * v), -92 - 150 * q * v + 760 * v * v, 3.4, C.sun);
+    },
+    // One name is called, and three of them stand up. Look, and they sit down, it is called again, and up they all come,
+    // each of them looking at the other two.
+    roll(p, u) {
+      const C = p.C, WOOD = '#a07f55', top = -31, r = 16.5, sat = u ? io(seg(u, .02, .18)) : 0, v = u - .34, call = v > 0 && v < .34 ? Math.sin(v * 52) * Math.exp(-v * 10) : 0, met = u > .62 ? Math.sin(seg(u, .62, .96) * Math.PI * 2) : 0;
+      for (const g of [p.A, p.B]) { g.save(); g.beginPath(); g.rect(-90, -170, 180, 170 + top); g.clip(); } // whoever sits is behind the desk
+      [-43, 0, 43].forEach((x, i) => { const k = !u ? 1 : u < .4 ? 1 - sat : back(seg(u, .4 + i * .03, .56 + i * .03)), at = i === 1 ? (met < -.2 ? 1 : -1) : i ? -1 : 1; p.agent(x, lerp(top + 6, top - r + 2, k), r, { look: k < .5 ? [0, -1] : [at * .9, -.1], blink: u > .3 && u < .33 || u > .8 + i * .03 && u < .83 + i * .03 }); });
+      for (const g of [p.A, p.B]) g.restore();
+      p.bar([-70, top + 3], [70, top + 1], 8, WOOD, { seed: 2, on: p.B }); for (const s of [-1, 1]) p.bar([s * 55, top + 6], [s * 58, 0], 6, WOOD, { seed: s + 5, on: p.B });
+      const O = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * 2 * Math.PI - 1.9; O.push([22 + 14 * Math.cos(a), 17 * Math.sin(a)]); }
+      p.turn(-1, -92 - 3 * Math.abs(call), .05 + .15 * call, () => { p.bar([-31, -18], [-32, 19], 7.6, C.hot, { seed: 1 }); p.path([[-31, -16], [-17, -17], [-8, -12], [-7, -5], [-14, 1], [-30, 3]], 7, C.hot); p.path(O, 7.2, C.hot); });
     },
     // The ground itself has eyes: the environment that learns along.
     ground(p, u) { const C = p.C, k = u ? there(u, .3, .7) : 0, h = 34 + 26 * k, P = []; for (let i = 0; i <= 24; i++) { const x = -44 + i * 3.4; P.push([x, 1.5 - h * Math.exp(-(((x + 4) / 20) ** 2))]); } p.fill([...P, [38, 6], [-44, 6]], C.line); for (const s of [-1, 1]) u > .84 && u < .9 ? p.bar([-4 + s * 6 - 3, 14 - h], [-4 + s * 6 + 3, 14 - h], 2, C.eye, { on: p.B }) : p.dot(-4 + s * 6 + 1.5, 14 - h, 2.6, C.eye, p.B); p.agent(50 + 3 * k, -14, 14, { look: [-.9, -.3 * k] }); },

@@ -1,109 +1,15 @@
-// "Hello. I'm not born yet.": its door on the home page, and its own page.
+// The page of "Hello. I'm not born yet.". Its door on the home page is in _doors.scss.
 @layer components {
-  // ---------- The door: asleep on a line of its own, and what it is beside it ----------
-  .nby-door {
-    position: relative;
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    column-gap: var(--space-6);
-    align-items: end;
-
-    > canvas {
-      pointer-events: none;
-    }
-
-    // The whole door is the link, as a cell of the cast is (.cast__title in _line.scss).
-    &:hover .cast__title {
-      color: var(--accent);
-    }
-  }
-
-  // The ground of a character lies 20/142 of its height above the foot of its canvas (line.js); the long line is laid there.
-  .nby-door__who {
-    width: 200px;
-    height: 178px;
-  }
-
-  .nby-door__line {
-    position: absolute;
-    bottom: 0;
-    left: calc(50% - 50vw);
-    width: 100vw;
-    max-width: none;
-    height: 50px;
-  }
-
-  .nby-door__words {
-    padding-bottom: 52px;
-
-    > * {
-      max-width: 40em;
-      margin: 0;
-    }
-
-    .cast__title {
-      margin: 0;
-      font-size: var(--step-2);
-    }
-
-    > p {
-      margin-top: 8px;
-      text-wrap: pretty;
-      color: var(--ink-2);
-    }
-
-    > .cast__meta {
-      margin-top: 6px;
-      color: var(--ink-3);
-    }
-  }
-
-  :root:lang(zh) .nby-head h1,
-  :root:lang(ja) :is(.nby-head h1, .nby-door .cast__title) {
+  :root:is(:lang(zh), :lang(ja)) .nby-head h1 {
     word-break: keep-all; // it breaks where its words say (<wbr> in _data/not_born_yet.yml)
     overflow-wrap: anywhere;
   }
 
-  :root:lang(ja) :is(.nby, .nby-door) p {
+  :root:lang(ja) .nby p {
     word-break: auto-phrase;
   }
 
-  @media (max-width: 759.98px) {
-    .nby-door {
-      grid-template-columns: 128px minmax(0, 1fr);
-      column-gap: var(--space-4);
-      grid-template-rows: auto 1fr auto;
-    }
-
-    .nby-door__who {
-      grid-area: 2 / 1 / 4;
-      width: 128px;
-      height: 121px;
-    }
-
-    .nby-door__line {
-      height: 34px;
-    }
-
-    .nby-door__words {
-      display: contents;
-
-      > h2 {
-        grid-column: 1 / -1;
-      }
-
-      > p {
-        grid-column: 2;
-        margin-top: 10px;
-      }
-
-      > .cast__meta {
-        margin: 4px 0 34px;
-      }
-    }
-  }
-
-  // ---------- The page: the stage as large as the window lets it be, what is said under it, the keys at hand ----------
+  // ---------- The stage as large as the window lets it be, what is said under it, the keys at hand ----------
   // The film puts its own things in here (assets/not-born-yet/not-born-yet.js): the stage with its canvas and what is pressed
   // on it, the caption, the keys, a hint, and what it is. Until it has come, the room of the stage is kept dark.
   .nby {

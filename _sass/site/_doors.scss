@@ -1,0 +1,135 @@
+// The two doors of the home page (_includes/home-doors.liquid): "Is your PO taken?" and "Hello, I'm not born yet", on one line.
+@layer components {
+  .doors {
+    --gap: var(--space-7);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  // Side by side they share their three rows (the name, what it is, the small line): they begin and end together.
+  .door {
+    position: relative;
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: var(--space-5);
+
+    > canvas {
+      pointer-events: none;
+    }
+
+    // The whole door is the link, as a cell of the cast is (.cast__title in _line.scss).
+    &:hover .cast__title {
+      color: var(--accent);
+    }
+  }
+
+  // The ground of a character lies 20/142 of its height above the foot of its canvas (line.js); the long line is laid there.
+  .door__who {
+    grid-area: 1 / 1 / -1;
+    align-self: end;
+    width: 168px;
+    height: 150px;
+  }
+
+  // One line under both, from one side of the window to the other: the first door has it.
+  .door__line {
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + var(--gap) / 2 - 50vw);
+    width: 100vw;
+    max-width: none;
+    height: 42px;
+
+    .door + .door > & {
+      display: none;
+    }
+  }
+
+  .door__words {
+    display: contents;
+
+    > * {
+      grid-column: 2;
+      max-width: 40em;
+      margin: 0;
+    }
+
+    .cast__title {
+      margin: 0;
+      font-size: clamp(1.4rem, 1.1rem + 0.75vw, 1.65rem); // 你的 PO 有人起过了吗 stays on one line
+    }
+
+    > p {
+      margin-top: 8px;
+      text-wrap: pretty;
+      color: var(--ink-2);
+    }
+
+    > .cast__meta {
+      margin: 6px 0 44px;
+      color: var(--ink-3);
+    }
+  }
+
+  :root:lang(ja) .door p {
+    word-break: auto-phrase;
+  }
+
+  // One under the other, each on a line of its own.
+  @media (max-width: 1023.98px) {
+    .doors {
+      display: block;
+    }
+
+    .door {
+      grid-template-rows: auto auto auto;
+
+      + .door {
+        margin-top: var(--space-6);
+      }
+    }
+
+    .door__line {
+      left: calc(50% - 50vw);
+
+      .door + .door > & {
+        display: block;
+      }
+    }
+  }
+
+  @media (max-width: 759.98px) {
+    .door {
+      grid-template-columns: 128px minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      column-gap: var(--space-4);
+    }
+
+    .door__who {
+      grid-area: 2 / 1 / 4;
+      width: 128px;
+      height: 121px;
+    }
+
+    .door__line {
+      height: 34px;
+    }
+
+    .door__words {
+      > h2 {
+        grid-column: 1 / -1;
+      }
+
+      > p {
+        margin-top: 10px;
+      }
+
+      > .cast__meta {
+        margin: 4px 0 34px;
+      }
+    }
+  }
+}
