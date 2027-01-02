@@ -182,7 +182,7 @@
               "familyName": {{ site.last_name | jsonify }},
               "url": {{ home_url | jsonify }},
               "image": {{ home_url | append: 'assets/img/prof_pic.jpg' | jsonify }},
-              "description": {{ says | jsonify }},
+              "description": {{ site.bio | jsonify }},
               "jobTitle": "PhD Candidate",
               "email": {{ 'mailto:' | append: site.data.socials.email | jsonify }},
               "affiliation": {

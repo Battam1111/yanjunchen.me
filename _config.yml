@@ -44,6 +44,9 @@ contact_note: >
 # the front matter of _pages/about.md.
 description: >
   Yanjun Chen (陈彦筠), PhD candidate, HK PolyU. I work on reinforcement learning (RL) environments for long-horizon agents. Papers, essays and open source.
+# Who he is, in the third person, for the block search engines and assistants read (_includes/metadata.liquid): the pages
+# themselves speak in the first person, which leaves the pronoun to be guessed.
+bio: Yanjun Chen (陈彦筠) is a PhD candidate at The Hong Kong Polytechnic University. He works on reinforcement learning (RL) environments for long-horizon agents.
 footer_text: >
   <span lang="en"><a href="https://github.com/Battam1111/yanjunchen.me">Source on GitHub</a>.</span><span lang="zh"><a href="https://github.com/Battam1111/yanjunchen.me">源代码在 GitHub</a>。</span><span lang="ja"><a href="https://github.com/Battam1111/yanjunchen.me">ソースは GitHub にて公開</a>。</span>
 keywords: reinforcement learning, RLHF, RLVR, reward models, verifiers, curriculum, credit assignment, LLM post-training, RL environments, PolyU
