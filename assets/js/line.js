@@ -155,7 +155,7 @@ if (window.Crayon) window.LineKit = (({ studio, CAST, clamp, lerp, seg, hash, E 
   }
   function tick(now) {
     raf = 0; if (!studio.ready()) { next(); return; } let any = false; const from = performance.now(); for (const s of todo) { todo.delete(s); if (!s.done) s.paint(); if (performance.now() - from > 6) break; } // the first drawing of each, a few per frame
-    // A slow device draws fewer frames: drawing never takes more than a quarter of the time.
+    // A slow device draws fewer frames: from one drawing of a sheet to the next, four times as long goes by as its last ones took (1.6 times while somebody steers).
     for (const s of sheets) if (s.live) { any = true; if (!s.t0) s.t0 = now; if (now - s.last >= Math.max(s.gap || 60, s.cost * (s.keen ? 1.6 : 4)) && (s.keen || now - rolled > 150)) { s.last = now; s.paint((now - s.t0) / 1000); } } // keen: somebody is steering, so every frame counts; the others hold still while the page scrolls
     if (todo.size || any && !document.hidden) next();
   }

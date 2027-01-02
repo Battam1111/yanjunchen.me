@@ -4,51 +4,53 @@
   address here, but Google had not been back at any of them by 2027-01-02, and for as long as it has not, it takes a page
   here for a copy of the old one and leaves it out (seven were missing for that, the most read one among them). A site
   that moves hands in both lists of pages (https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes);
-  Google cannot read one at github.io, and takes one that names another site of the same owner, so this one stands here.
-  Handed in by itself in Search Console. Take it away when Search Console has none of these addresses left.
+  the old one was never read in the three months it stood at github.io, and a list may name the pages of another site of
+  the same owner, so this one stands here, handed in by itself in Search Console. That asks Google to look; it does not
+  have to. The day is the last time the pages there changed (they lead on by a refresh since then, before by a script).
+  Take it away when Search Console has none of these addresses left.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://battam1111.github.io/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/news/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/news/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/news/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/publications/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/publications/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/publications/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/why-measurement-comes-first/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/why-measurement-comes-first/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/why-measurement-comes-first/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/making-the-environment-trainable/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/making-the-environment-trainable/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/making-the-environment-trainable/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/shortcut-never-touches-grader/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/shortcut-never-touches-grader/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/chinese-llms-and-rl/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/chinese-llms-and-rl/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/chinese-llms-and-rl/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/llm-input-coding-output/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/llm-input-coding-output/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/llm-input-coding-output/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/credit-assignment-outdated/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/credit-assignment-outdated/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/credit-assignment-outdated/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/big-bench-world-compression/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/big-bench-world-compression/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/big-bench-world-compression/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/do-humans-need-to-learn/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/do-humans-need-to-learn/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/do-humans-need-to-learn/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/is-smart-still-worth-it/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/is-smart-still-worth-it/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/is-smart-still-worth-it/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/blog/2026/being-above-others/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/zh/blog/2026/being-above-others/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/ja/blog/2026/being-above-others/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://battam1111.github.io/assets/pdf/cv.pdf</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://battam1111.github.io/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/news/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/news/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/news/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/publications/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/publications/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/publications/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/why-measurement-comes-first/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/why-measurement-comes-first/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/why-measurement-comes-first/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/making-the-environment-trainable/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/making-the-environment-trainable/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/making-the-environment-trainable/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/shortcut-never-touches-grader/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/shortcut-never-touches-grader/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/chinese-llms-and-rl/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/chinese-llms-and-rl/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/chinese-llms-and-rl/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/llm-input-coding-output/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/llm-input-coding-output/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/llm-input-coding-output/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/credit-assignment-outdated/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/credit-assignment-outdated/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/credit-assignment-outdated/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/big-bench-world-compression/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/big-bench-world-compression/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/big-bench-world-compression/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/do-humans-need-to-learn/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/do-humans-need-to-learn/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/do-humans-need-to-learn/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/is-smart-still-worth-it/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/is-smart-still-worth-it/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/is-smart-still-worth-it/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/blog/2026/being-above-others/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/zh/blog/2026/being-above-others/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/ja/blog/2026/being-above-others/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://battam1111.github.io/assets/pdf/cv.pdf</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
