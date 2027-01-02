@@ -377,7 +377,9 @@ and often longer, by path and days.
 **Where readers come from.** The apps of most platforms do not say, so the link does: put `?ref=x` behind any address
 of the site (before a `#`), with a word of its own for each platform. `site.js` counts it once, as the event `from-x`, and
 takes it out of the address bar, so that it does not travel on with a link the reader shares. Page counts are not split by
-it (`count.js` counts under the canonical address). Who comes by a short address is counted under its name (`from-smart`).
+it (`count.js` counts under the canonical address). Who comes by a short address is counted under the site the link stood on,
+when the browser tells which (`from-hn`, `from-reddit`; `tools/addresses.py`), and under the name of the address when it does
+not (`from-smart`): typed by hand, or opened from an app.
 
 ## 9. Content inventory (where each user-facing string lives)
 

@@ -57,8 +57,12 @@ SHORT = """<!DOCTYPE html>
 <body><p><a href="{to}">{to}</a></p></body>
 </html>
 """
-OURS = """  var to = {pages}, q = location.search;
-  if (!/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref={name}";
+# The mark says where the reader came from: the site the link stood on, when the browser tells (the longest word of its name;
+# three go by another one here), and the name of this address when it does not: it was typed, or opened from an app.
+OURS = """  var to = {pages}, q = location.search, site = document.referrer.split("/")[2] || "";
+  var by = site === location.host ? "" : site.split(".").slice(0, -1).sort(function (a, b) {{ return b.length - a.length; }})[0] || "";
+  by = {{ t: "x", ycombinator: "hn", lnkd: "linkedin" }}[by] || by;
+  if (!/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref=" + (/^[a-z][a-z0-9-]{{0,15}}$/.test(by) ? by : "{name}");
   location.replace((to[(navigator.language || "").slice(0, 2).toLowerCase()] || to.en) + q + (location.hash || "{part}"));"""
 # Nobody counts there, so it is counted on the way, by the rules of count.js: not at home, not for a robot, not for who opted out.
 AWAY = """  try {{
