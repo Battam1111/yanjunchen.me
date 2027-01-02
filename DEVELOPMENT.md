@@ -227,7 +227,8 @@ piano sits in. Each has a shape of its own (`form`): the tune, somebody making s
   while nobody looks at the page; whoever asks for it (♪) has it at its full loudness, behind another tab too. Once it has
   been stopped (`localStorage`: `music` is `off`) it waits to be asked. A key is not a touch: who has the page read out gets
   no music over the words. `quiet: true` in the front matter keeps a page silent, and stops what the reader brought along:
-  Is Being Above Others Still Worth It?, and the film that talks.
+  Is Being Above Others Still Worth It?, the film that talks, and "Is your PO taken?", where the first thing one does is to
+  write on the board. ♪ still plays there.
 - What one sees is `case.js` (what it looks like) and `theatre.js` (what moves). It opens in the touch itself, and the record
   turns; some machines need two seconds to wake their loudspeaker, so the needle comes down (`Theatre.needle`) when the clock
   of the audio goes, and no note comes before it is down. The person and the dot on

@@ -8,6 +8,7 @@ description: "Naming your RL method something-PO? More than 2,300 arXiv papers s
 description_zh: "给 RL 方法起名前先查个重：2024 年以来，arXiv 上有 2,300 多篇论文给自己的方法起名叫 XXPO。输入 PO 前面的字母，看看有没有人用过。"
 description_ja: "強化学習の手法に「〇〇PO」と名づける前に。2024 年以降、arXiv の論文 2,300 本以上が自分の手法にそう名づけました。PO の前の文字を入れると、先に使った論文がわかります。"
 card: is-your-po-taken
+quiet: true # no music by itself: the first thing one does here is to write on the board, and many open it at work
 # A blackboard where a visitor writes a name and the papers that gave it to themselves stand up (the short address is /po).
 # Everything of it is made elsewhere and brought here by 07_homepage/05_tools/po_take.py of our own repo: the program and its
 # data in assets/po/, its styles in _sass/site/_po.scss, its words and the numbers in them in _data/po.json. What stands below
