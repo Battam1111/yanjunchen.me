@@ -26,8 +26,10 @@
 <link rel="canonical" href="https://yanjunchen.me/blog/2026/credit-assignment-outdated/">
 <script>
 (function () {
-  var to = {"en": "/blog/2026/credit-assignment-outdated/", "zh": "/zh/blog/2026/credit-assignment-outdated/", "ja": "/ja/blog/2026/credit-assignment-outdated/"}, q = location.search;
-  if (!/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref=credit";
+  var to = {"en": "/blog/2026/credit-assignment-outdated/", "zh": "/zh/blog/2026/credit-assignment-outdated/", "ja": "/ja/blog/2026/credit-assignment-outdated/"}, q = location.search, site = document.referrer.split("/")[2] || "";
+  var by = site === location.host ? "" : site.split(".").slice(0, -1).sort(function (a, b) { return b.length - a.length; })[0] || "";
+  by = { t: "x", ycombinator: "hn", lnkd: "linkedin" }[by] || by;
+  if (!/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref=" + (/^[a-z][a-z0-9-]{0,15}$/.test(by) ? by : "credit");
   location.replace((to[(navigator.language || "").slice(0, 2).toLowerCase()] || to.en) + q + (location.hash || ""));
 })();
 </script>
