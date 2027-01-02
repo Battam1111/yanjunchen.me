@@ -1,0 +1,359 @@
+{
+ "makes": "po-big po-board po-by po-chairs po-chip po-chip--go po-chips po-copy po-desks po-field po-fig po-head po-hide po-hot po-how po-known po-lede po-left po-list po-n po-notes po-part po-read po-row po-say po-seats po-shift po-soft po-stage po-sub po-tag po-tag--free po-tag--long po-tags po-verdict po-x",
+ "facts": {
+  "papers": "2,308",
+  "one": 2,
+  "two": 386,
+  "a": 4,
+  "b": 27,
+  "c": 47,
+  "d": 14,
+  "known": 27
+ },
+ "known": [
+  {
+   "n": "14",
+   "name": "GRPO",
+   "zh": "同一道题做好几遍，跟组内平均分比，不用 critic",
+   "en": "Answers one problem several times and compares with the group mean, no critic"
+  },
+  {
+   "n": "13",
+   "name": "DPO",
+   "zh": "直接从一好一坏两条回答里学，省掉奖励模型",
+   "en": "Learns from a good and a bad answer directly, no reward model"
+  },
+  {
+   "n": "13",
+   "name": "Dr. GRPO",
+   "zh": "不除以组内标准差，也不按回答长短平均",
+   "en": "Drops the division by group std and by answer length"
+  },
+  {
+   "n": "13",
+   "name": "GSPO",
+   "zh": "概率比按整条回答算，不再逐个 token 算",
+   "en": "Takes the probability ratio over the whole answer, not per token"
+  },
+  {
+   "n": "12",
+   "name": "CISPO",
+   "zh": "只截断权重，被截到的 token 照样参与学习",
+   "en": "Clips only the weight, so clipped tokens still teach something"
+  },
+  {
+   "n": "12",
+   "name": "PPO",
+   "zh": "给新旧策略的概率比设上下限，一步别迈太大",
+   "en": "Limits how far the policy can move in one step"
+  },
+  {
+   "n": "11",
+   "name": "DAPO",
+   "zh": "概率比的上限放宽一截，全对全错的题扔掉",
+   "en": "Raises the upper clip and throws out problems that are all right or all wrong"
+  },
+  {
+   "n": "11",
+   "name": "IPO",
+   "zh": "好坏的分差拉到定好的值就停，不无限拉大",
+   "en": "Pulls the preference gap to a fixed target and stops there"
+  },
+  {
+   "n": "7",
+   "name": "Dual-Clip PPO",
+   "zh": "给坏动作再加一道下限，免得罚过头",
+   "en": "Adds a second bound so bad actions are not punished too hard"
+  },
+  {
+   "n": "6",
+   "name": "GDPO",
+   "zh": "几种奖励先各自归一化，再加到一起",
+   "en": "Normalizes each reward on its own before adding them up"
+  },
+  {
+   "n": "6",
+   "name": "ORPO",
+   "zh": "一边做 SFT 一边拉开好坏，不用参考模型",
+   "en": "Does SFT and preference in one go, no reference model"
+  },
+  {
+   "n": "6",
+   "name": "SAPO",
+   "zh": "偏得越远权重越小，慢慢压下去，不一刀切",
+   "en": "Fades out far-off tokens smoothly instead of cutting them"
+  },
+  {
+   "n": "6",
+   "name": "SimPO",
+   "zh": "比每个 token 的平均对数概率，不用参考模型",
+   "en": "Compares average log probabilities, no reference model"
+  },
+  {
+   "n": "5",
+   "name": "APO",
+   "zh": "不光拉开好坏，还定好两条回答各自往哪边动",
+   "en": "Also decides which way each of the two answers should move"
+  },
+  {
+   "n": "5",
+   "name": "LD-DPO",
+   "zh": "两条回答一长一短，长出来的那截少算",
+   "en": "Counts less of what one answer has beyond the other's length"
+  },
+  {
+   "n": "5",
+   "name": "SPPO",
+   "zh": "跟自己对弈，按每条回答的胜率来学",
+   "en": "Plays against itself and learns from win rates"
+  },
+  {
+   "n": "4",
+   "name": "BNPO",
+   "zh": "损失除以本机这一批的有效 token 数",
+   "en": "Divides the loss by the active tokens in the local batch"
+  },
+  {
+   "n": "4",
+   "name": "CPO",
+   "zh": "既学好回答，也学分好坏，不用参考模型",
+   "en": "Imitates the good answer and tells it from the bad, no reference model"
+  },
+  {
+   "n": "4",
+   "name": "RPO",
+   "zh": "比好坏之外，再加一份模仿好回答的损失",
+   "en": "Adds a loss for imitating the good answer"
+  },
+  {
+   "n": "3",
+   "name": "cDPO",
+   "zh": "给偏好标签留一点标反的可能",
+   "en": "Leaves room for preference labels that are flipped"
+  },
+  {
+   "n": "3",
+   "name": "Decoupled PPO",
+   "zh": "采样用的策略，和限幅时当参照的策略，分成两个",
+   "en": "Separates the policy that samples from the one it stays close to"
+  },
+  {
+   "n": "3",
+   "name": "DPPO",
+   "zh": "不看概率比，直接看整个分布变了多少",
+   "en": "Watches how much the whole distribution moved, not the ratio"
+  },
+  {
+   "n": "3",
+   "name": "GMPO",
+   "zh": "概率比改用几何平均，少受极端值影响",
+   "en": "Uses the geometric mean of ratios, so outliers matter less"
+  },
+  {
+   "n": "3",
+   "name": "LitePPO",
+   "zh": "组内减平均分，全批算标准差，按 token 平均",
+   "en": "Group mean, batch std, token-level average"
+  },
+  {
+   "n": "3",
+   "name": "MPO",
+   "zh": "模仿、比好坏、判单条好不好，三样一起学",
+   "en": "Learns imitation, comparison and single-answer quality together"
+  },
+  {
+   "n": "3",
+   "name": "VESPO",
+   "zh": "按整条回答的概率比，平滑压低跑偏样本的权重",
+   "en": "Smoothly lowers the weight of answers that drifted"
+  },
+  {
+   "n": "3",
+   "name": "WPO",
+   "zh": "旧回答越像现在的模型会写的，权重越高",
+   "en": "Trusts old pairs more when the current model would write them"
+  }
+ ],
+ "plain": {
+  "en": {
+   "lede": "Since 2024, at least 2,308 papers on arXiv have called their own method something-PO. Call a name and see who stands up.",
+   "h1": "One letter and PO: 2 seats left",
+   "h2": "Two letters and PO: 386 seats left out of 676",
+   "p3": "Credit assignment decides which step, and which token, earned the one score at the end. In early 2024, 4% of the new POs worked on it. In late 2026, 27% did, more than on any other step. Tuning preference pairs, the DPO way, went from 47% to 14%.",
+   "mine": "I have a paper on it, <a href=\"https://arxiv.org/abs/2603.06859\">The Trace Is the State</a> (ICLR 2027), and an essay, <a href=\"/blog/2026/credit-assignment-outdated/\">Is Credit Assignment Outdated?</a>",
+   "h4": "Learn these 27, look up the rest",
+   "by": "Counted and drawn by <a href=\"/\">Yanjun Chen</a>. I work on RL environments for long-horizon agents."
+  },
+  "zh": {
+   "lede": "2024 年以来，arXiv 上至少有 2,308 篇论文给自己的方法起名叫 XXPO。点个名，看看有几个站起来。",
+   "h1": "一个字母加 PO，还剩 2 把空椅子",
+   "h2": "两个字母加 PO，676 个座位还剩 386 个",
+   "p3": "模型忙活半天只拿到一个分数，这个分数该算在哪一步、哪个 token 头上，就是 credit assignment。2024 年上半年，只有 4% 的 PO 在管它。到了 2026 年下半年涨到 27%，比改哪一步的都多。走 DPO 那一路去改偏好对的，从 47% 掉到了 14%。",
+   "mine": "我自己有一篇论文做这个，<a href=\"https://arxiv.org/abs/2603.06859\">The Trace Is the State</a>（ICLR 2027），还写过一篇<a href=\"/blog/2026/credit-assignment-outdated/\">《Credit Assignment 过时了？》</a>",
+   "h4": "先认这 27 个，剩下的用到再查",
+   "by": "我是<a href=\"/\">陈彦筠</a>，研究长程 Agent 的 RL 环境。这一页是我数的，也是我画的。"
+  },
+  "ja": {
+   "lede": "2024 年以降、「〇〇PO」という名前で新しい手法を提案した論文は、arXiv だけで少なくとも 2,308 本。名前を呼んで、どの論文が立ち上がるか見てみましょう。",
+   "h1": "英字 1 文字＋PO、残り 2 席",
+   "h2": "英字 2 文字＋PO、676 席のうち残り 386 席",
+   "p3": "モデルが最後に受け取る点数はひとつだけです。その点数にどれだけ貢献したかを、ステップごと、token ごとに見積もるのが credit assignment です。2024 年前半に発表された PO のうち、この問題に取り組んだのは 4% でした。2026 年後半にはその割合が 27% に上がり、最も多くの PO がこの問題に取り組むようになりました。一方、DPO のように選好ペアに手を加える PO の割合は、47% から 14% に下がりました。",
+   "mine": "私もこの問題について、論文 <a href=\"https://arxiv.org/abs/2603.06859\">The Trace Is the State</a>（ICLR 2027）とエッセイ<a href=\"/blog/2026/credit-assignment-outdated/\">『Credit Assignment は時代遅れなのか』</a>を書きました。",
+   "h4": "まずはこの 27 個を覚えて、あとは必要なときに調べよう",
+   "by": "数えて描いたのは <a href=\"/\">Yanjun Chen</a> です。長期タスクに取り組むエージェントのための RL 環境を研究しています。"
+  }
+ },
+ "en": {
+  "title": "Is your PO taken?",
+  "lede": "Since 2024, at least {papers} papers on arXiv have called their own method something-PO. Call a name and see who stands up.",
+  "field": "The letters before PO",
+  "hint": "Type the letters before PO",
+  "anyone": "call anyone",
+  "many": "{name} has been taken {n} times since 2024.",
+  "manyOld": "{name} has been taken {n} times, {m} of them since 2024.",
+  "apart": "No two stand for the same thing.",
+  "kinds": "They stand for {d} different things.",
+  "oldOnly": "{name} was taken before 2024.",
+  "once": "{name} is taken.",
+  "free": "Nobody stands up. {name} is free.",
+  "freeSub": "I did not see it in any paper up to the end of 2026. Check arXiv before you print the T-shirts.",
+  "check": "Look it up on arXiv",
+  "grand": "{name} is taken, and a good part of this room is named after it.",
+  "empty": "still empty",
+  "inUse": "You can train with it in {fw}.",
+  "inUseMany": "One of that name is ready to use in {fw}.",
+  "list": "What each of them changes",
+  "cited": "cited {n} times",
+  "near": "Easy to mix up with",
+  "spare": "Still free close by",
+  "share": "Copy the link",
+  "shared": "Copied",
+  "shareText": "{name} has been taken {n} times. Is your PO taken?",
+  "shareFree": "{name} is still free. Is your PO taken?",
+  "h1": "One letter and PO: {n} seats left",
+  "p1": "Each dot is a paper that says the name is its own. Point at a pile to read it, press to call it.",
+  "h2": "Two letters and PO: {n} seats left out of 676",
+  "p2": "The row is the first letter, the column the second. A bigger dot has been taken more often.",
+  "cellFree": "{name} is free",
+  "cellTaken": "{name}, taken {n} times",
+  "cellOnce": "{name}, taken once",
+  "h3": "What they fix has changed",
+  "p3": "Credit assignment decides which step, and which token, earned the one score at the end. In early 2024, {a}% of the new POs worked on it. In late 2026, {b}% did, more than on any other step. Tuning preference pairs, the DPO way, went from {c}% to {d}%.",
+  "credit": "credit assignment",
+  "pairs": "preference pairs",
+  "half": [
+   "early {y}",
+   "late {y}"
+  ],
+  "mine": "I have a paper on it, <a href=\"{c3}\">The Trace Is the State</a> (ICLR 2027), and an essay, <a href=\"{essay}\">Is Credit Assignment Outdated?</a>",
+  "h4": "Learn these {n}, look up the rest",
+  "p4": "I read the source of 16 open training frameworks. These are in at least three of them. The number says how many.",
+  "h5": "How I counted",
+  "how": "I took every arXiv abstract from 2024 to 2026 that mentions policy optimization, preference optimization or reinforcement learning, about 41,000 of them. A program picked the ones that seemed to name something XXPO. An AI read each of those abstracts and noted whether the name was the paper's own, what it stood for, and which step of training it changed. A model from another company read 300 of them again. They agreed on whose name it was for 298, and on the step 79% of the time. Names that appear only inside a paper are missing, so the true numbers are higher. Citation counts are from Semantic Scholar, read on January 2, 2027.",
+  "missing": "Is yours missing? <a href=\"https://x.com/YanjunChen1111\">Tell me on X</a> and I will add it.",
+  "data": "All of it, as one file",
+  "by": "Counted and drawn by <a href=\"{home}\">Yanjun Chen</a>. I work on RL environments for long-horizon agents."
+ },
+ "zh": {
+  "title": "你的 PO 有人起过了吗",
+  "lede": "2024 年以来，arXiv 上至少有 {papers} 篇论文给自己的方法起名叫 XXPO。点个名，看看有几个站起来。",
+  "field": "PO 前面的字母",
+  "hint": "输入 PO 前面的字母",
+  "anyone": "随便点一个",
+  "many": "{name} 2024 年以来被起过 {n} 回。",
+  "manyOld": "{name} 被起过 {n} 回，光 2024 年以来就有 {m} 回。",
+  "apart": "意思没有两个一样。",
+  "kinds": "一共 {d} 个意思。",
+  "oldOnly": "{name} 在 2024 年以前就有人了。",
+  "once": "{name} 有人了。",
+  "free": "没人站起来，{name} 还空着。",
+  "freeSub": "到 2026 年底，我没在论文里见过它。用之前最好再去 arXiv 搜一遍。",
+  "check": "去 arXiv 搜",
+  "grand": "{name} 有人了，这屋里有一大片​都是跟着它起的。",
+  "empty": "还空着",
+  "inUse": "{fw}里能直接用。",
+  "inUseMany": "{fw}里有一个叫这名字的，能直接用。",
+  "list": "每个各改了什么",
+  "cited": "被引 {n} 次",
+  "near": "容易跟它弄混的",
+  "spare": "旁边还空着的",
+  "share": "复制链接",
+  "shared": "复制好了",
+  "shareText": "{name} 被起过 {n} 回了，看看你的 PO 有没有人起过",
+  "shareFree": "{name} 还空着，看看你的 PO 有没有人起过",
+  "h1": "一个字母加 PO，还剩 {n} 把空椅子",
+  "p1": "一个点是一篇论文，都说这名字是自己起的。指着哪一摞看它是谁，按一下就点它的名。",
+  "h2": "两个字母加 PO，676 个座位还剩 {n} 个",
+  "p2": "横着一排是第一个字母，竖着一列是第二个。点越大，起过的回数越多。",
+  "cellFree": "{name} 还空着",
+  "cellTaken": "{name}，起过 {n} 回",
+  "cellOnce": "{name}，有人了",
+  "h3": "大家改的地方换了",
+  "p3": "模型忙活半天只拿到一个分数，这个分数该算在哪一步、哪个 token 头上，就是 credit assignment。2024 年上半年，只有 {a}% 的 PO 在管它。到了 2026 年下半年涨到 {b}%，比改哪一步的都多。走 DPO 那一路去改偏好对的，从 {c}% 掉到了 {d}%。",
+  "credit": "credit assignment",
+  "pairs": "改偏好对",
+  "half": [
+   "{y} 上半年",
+   "{y} 下半年"
+  ],
+  "mine": "我自己有一篇论文做这个，<a href=\"{c3}\">The Trace Is the State</a>（ICLR 2027），还写过一篇<a href=\"{essay}\">《Credit Assignment 过时了？》</a>",
+  "h4": "先认这 {n} 个，剩下的用到再查",
+  "p4": "我翻了 16 个开源训练框架的源码，这些名字至少有三家收了。前面的数是收它的有几家。",
+  "h5": "怎么数的",
+  "how": "2024 到 2026 年，arXiv 上凡是摘要里提到 policy optimization、preference optimization 或强化学习的，我全拉了下来，大约四万一千篇。程序先挑出像是给自己起了名的，再由 AI 逐篇读摘要，看这名字是不是它自己起的、全称是什么、改的是训练里的哪一步。另一家公司的模型又重读了其中 300 篇，名字是不是它自己起的，298 篇一致；改的是哪一步，79% 一致。只在正文里出现的名字没算，所以真实的数只会更多。被引次数取自 Semantic Scholar，2027 年 1 月 2 日查的。",
+  "missing": "漏了你的那个？<a href=\"https://x.com/YanjunChen1111\">在 X 上告诉我</a>，我补进去。",
+  "data": "全部数据，一个文件",
+  "by": "我是<a href=\"{home}\">陈彦筠</a>，研究长程 Agent 的 RL 环境。这一页是我数的，也是我画的。"
+ },
+ "ja": {
+  "title": "その PO、もう使われてる？",
+  "lede": "2024 年以降、「〇〇PO」という名前で新しい手法を提案した論文は、arXiv だけで少なくとも {papers} 本。名前を呼んで、どの論文が立ち上がるか見てみましょう。",
+  "field": "PO の前の英字",
+  "hint": "PO の前の英字を入力",
+  "anyone": "誰かを呼ぶ",
+  "many": "{name} は 2024 年以降、{n} 回使われました。",
+  "manyOld": "{name} は {n} 回使われました。うち {m} 回は 2024 年以降です。",
+  "apart": "意味はどれも違います。",
+  "kinds": "意味は {d} 通りです。",
+  "oldOnly": "{name} は 2024 年より前に使われたことがあります。",
+  "once": "{name} は使われています。",
+  "free": "誰も立ち上がりません。{name} は空いています。",
+  "freeSub": "2026 年末までの論文には見当たりませんでした。決める前に、もう一度 arXiv で探してみてください。",
+  "check": "arXiv で探す",
+  "grand": "{name} は使われています。この教室には、その名前にならった PO がたくさんあります。",
+  "empty": "まだ空席",
+  "inUse": "{fw}でそのまま使えます。",
+  "inUseMany": "この名前の手法の一つが、{fw}でそのまま使えます。",
+  "list": "それぞれ何を変えたか",
+  "cited": "被引用 {n} 回",
+  "near": "混同しやすい名前",
+  "spare": "近くの空席",
+  "share": "リンクをコピー",
+  "shared": "コピーしました",
+  "shareText": "{name} は {n} 回使われています。その PO、もう使われてる？",
+  "shareFree": "{name} はまだ空いています。その PO、もう使われてる？",
+  "h1": "英字 1 文字＋PO、残り {n} 席",
+  "p1": "点一つが論文一本です。同じ名前で手法を提案した論文が複数あると、点が積み重なります。点の集まりを指すと名前が出て、押すとその名前を呼べます。",
+  "h2": "英字 2 文字＋PO、676 席のうち残り {n} 席",
+  "p2": "行が一文字目、列が二文字目です。その名前が使われた回数が多いほど、点が大きくなります。",
+  "cellFree": "{name} は空いています",
+  "cellTaken": "{name}、{n} 回",
+  "cellOnce": "{name}、1 回",
+  "h3": "学習のどこに手を加えるかが、3 年で変わった",
+  "p3": "モデルが最後に受け取る点数はひとつだけです。その点数にどれだけ貢献したかを、ステップごと、token ごとに見積もるのが credit assignment です。2024 年前半に発表された PO のうち、この問題に取り組んだのは {a}% でした。2026 年後半にはその割合が {b}% に上がり、最も多くの PO がこの問題に取り組むようになりました。一方、DPO のように選好ペアに手を加える PO の割合は、{c}% から {d}% に下がりました。",
+  "credit": "credit assignment",
+  "pairs": "選好ペア",
+  "half": [
+   "{y} 前半",
+   "{y} 後半"
+  ],
+  "mine": "私もこの問題について、論文 <a href=\"{c3}\">The Trace Is the State</a>（ICLR 2027）とエッセイ<a href=\"{essay}\">『Credit Assignment は時代遅れなのか』</a>を書きました。",
+  "h4": "まずはこの {n} 個を覚えて、あとは必要なときに調べよう",
+  "p4": "オープンソースの学習フレームワーク 16 種類のソースコードを読みました。ここに挙げたのは、そのうち 3 つ以上に登場する名前です。左の数字は、その名前の手法が使えるフレームワークの数です。",
+  "h5": "数え方",
+  "how": "2024 年から 2026 年に arXiv に投稿された論文の要旨で、policy optimization、preference optimization、強化学習のいずれかに触れているものをすべて集めました。およそ 41,000 件です。まず、プログラムで「〇〇PO」という名前の手法を提案していそうな論文を選びました。次に AI がその要旨を一つずつ読み、名前を付けたのはその論文の著者か、何の略か、学習のどの段階に手を加えたかを記録しました。そのうち 300 本は、別の会社のモデルにも要旨を読んでもらいました。著者が付けた名前かどうかについては、二つのモデルの判定が 300 本中 298 本で一致しました。学習のどの段階に手を加えたかについての一致率は 79% でした。本文にしか出てこない名前は数えていないので、実際の数はもっと多いはずです。被引用数は Semantic Scholar のもので、2027 年 1 月 2 日に調べました。",
+  "missing": "抜けている名前があれば、<a href=\"https://x.com/YanjunChen1111\">X で教えてください</a>。一覧に追加します。",
+  "data": "全データ（1 ファイル）",
+  "by": "数えて描いたのは <a href=\"{home}\">Yanjun Chen</a> です。長期タスクに取り組むエージェントのための RL 環境を研究しています。"
+ }
+}

@@ -69,3 +69,5 @@ Closely related is another common line. Seeing that data matters, people neglect
 As for "just use SFT", that is another way around the problem. When the problem gets hard, stop doing that kind of task. But that kind of task is exactly what agents are for.
 
 Methods go out of date; problems do not. In the era of long-horizon tasks and agents, credit assignment is not an old question to put down but one there is no way around.
+
+(Added in January 2027.) I have since counted the arXiv papers from 2024 on that named their own method something-PO, 2,308 of them. In early 2024, 4% worked on credit assignment; in late 2026, 27% did, more than on any other step of training. [Here they all are, by name](/is-your-po-taken/).

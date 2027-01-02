@@ -1,0 +1,86 @@
+// Written by 07_homepage/05_tools/po_take.py from the po.css of the page; not by hand.
+@layer components {
+/* "Is your PO taken?" (po.js). The colours, faces and spaces are the site's own (--bg, --ink, --font-display …); what comes
+   after the comma is for where the site is not around. Required Notice: Copyright 2027 Yanjun Chen (https://yanjunchen.me) */
+.po { --po-ink: var(--ink, #211e1a); --po-soft: var(--ink-2, #57514a); --po-mute: var(--ink-3, #6d665c); --po-rule: var(--rule, rgb(33 30 26 / .13)); --po-link: var(--accent, #1d5270); --po-hot: var(--hot, #b04e27); --po-fill: var(--surface, #f6f5f1);
+  color: var(--po-ink); max-width: 1040px; margin-inline: auto; font-family: var(--font-text, Inter, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif); line-height: 1.6; }
+.po *, .po *::before { box-sizing: border-box; }
+.po h1, .po h2, .po-verdict { font-family: var(--font-display, Newsreader, Georgia, "Songti SC", "Microsoft YaHei UI", serif); font-weight: 600; line-height: 1.16; text-wrap: balance; margin: 0; }
+.po h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 3.9rem); letter-spacing: -.015em; }
+.po h2 { font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.1rem); letter-spacing: -.01em; }
+.po:lang(zh) :is(h1, h2, .po-verdict) { letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; }
+.po:lang(ja) { word-break: auto-phrase; }
+.po p { margin: 0; }
+.po a { color: var(--po-link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.po-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.po canvas { display: block; width: 100%; }
+
+.po-head { display: grid; gap: 10px; margin-bottom: 18px; }
+.po-lede { color: var(--po-soft); max-width: 46em; font-size: 1.0625rem; text-wrap: pretty; }
+.po-stage, .po-desks { position: relative; }
+.po-desks { transition: height .32s cubic-bezier(.22, .8, .24, 1); margin-top: 14px; }
+.po-stage canvas, .po-desks canvas { position: absolute; inset: 0 0 auto; }
+.po-board { position: absolute; background: #23201c radial-gradient(120% 130% at 50% 35%, #332e28, transparent 70%); display: grid; align-items: end; justify-items: center; padding-bottom: 9px; }
+.po-board span { color: #a59b8b; font-size: .8125rem; line-height: 1.2; }
+.po-field input { position: absolute; z-index: 2; margin: 0; padding: 0; border: 0; background: none; color: transparent; caret-color: #f3ecdf; outline: 0; font-family: "ZCOOL KuaiLe", "PO Chalk", sans-serif; text-transform: uppercase; line-height: 1; cursor: text; }
+.po-field input::selection { background: rgb(224 138 94 / .35); color: transparent; }
+.po-tags { position: absolute; inset: 0; pointer-events: none; }
+.po-tag { position: absolute; display: grid; justify-items: center; padding: 0 6px; text-align: center; line-height: 1.22; pointer-events: auto; animation: po-in .35s var(--d, 0s) both; }
+.po a.po-tag { color: var(--po-ink); text-decoration: none; }
+.po-tag b { font-size: .9375rem; font-weight: 650; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.po-tag--long b { font-size: .6875rem; overflow-wrap: normal; }
+.po-tag i { font-style: normal; color: var(--po-hot); }
+.po-tag small { font-size: .75rem; color: var(--po-mute); font-variant-numeric: tabular-nums; }
+.po a.po-tag:hover b { text-decoration: underline; text-underline-offset: .2em; }
+.po-tag--free b { color: var(--po-hot); }
+.po-tag:only-child b { font-size: 1.125rem; }
+@keyframes po-in { from { opacity: 0; transform: translateY(6px); } }
+
+.po-say { display: grid; gap: 4px; margin-top: 10px; min-height: 4.5em; align-content: start; }
+.po-verdict { font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.05rem); }
+.po-sub { color: var(--po-soft); text-wrap: pretty; }
+.po-chips { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 12px; align-items: center; }
+.po-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.po-row > span { color: var(--po-mute); font-size: .8125rem; margin-right: 4px; }
+.po-chip { font: 600 .875rem/1 var(--font-text, Inter, system-ui, sans-serif); color: var(--po-ink); background: var(--po-fill); border: 1px solid var(--po-rule); border-radius: 6px; padding: 9px 11px; cursor: pointer; }
+.po-chip:hover { border-color: var(--po-hot); }
+.po-copy { font: inherit; font-size: .875rem; color: var(--po-ink); background: var(--po-fill); border: 1px solid var(--po-rule); border-radius: 6px; padding: 7px 10px; width: min(30rem, 80vw); }
+.po-chip--go { color: var(--po-link); background: none; }
+.po :is(button, a, summary):focus-visible { outline: 2px solid var(--po-hot); outline-offset: 2px; border-radius: 4px; }
+.po-list { margin-top: 18px; border-top: 1px solid var(--po-rule); padding-top: 12px; }
+.po-list summary { cursor: pointer; font-weight: 600; width: fit-content; }
+.po-list ol { list-style: none; margin: 14px 0 0; padding: 0; columns: 2 300px; column-gap: 40px; }
+.po-list li { break-inside: avoid; padding-bottom: 14px; color: var(--po-soft); font-size: .9375rem; line-height: 1.45; }
+.po-list li a { font-weight: 600; }
+.po-list small { color: var(--po-mute); white-space: nowrap; }
+
+.po-part { margin-top: clamp(64px, 9vw, 104px); display: grid; gap: 12px; }
+.po-part > p { color: var(--po-soft); max-width: 46em; text-wrap: pretty; }
+.po-fig { position: relative; margin-top: 10px; min-width: 0; }
+.po-chairs canvas, .po-seats canvas { cursor: pointer; touch-action: pan-y; }
+.po-part > .po-read { min-height: 1.6em; color: var(--po-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.po-shift > .po-read { font-weight: 400; color: var(--po-soft); }
+.po-notes { position: absolute; inset: 0; pointer-events: none; }
+.po-notes span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 650; font-size: .9375rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.po-notes .po-left { transform: none; }
+.po-notes .po-x { font-size: .8125rem; font-weight: 500; color: var(--po-mute); }
+.po-notes .po-soft { color: var(--po-mute); }
+.po-notes .po-hot { color: var(--po-hot); }
+.po-notes .po-big { font-size: 1.625rem; }
+.po-known ol { list-style: none; margin: 8px 0 0; padding: 0; columns: 2 380px; column-gap: 48px; }
+.po-known li { break-inside: avoid; display: grid; grid-template-columns: 2.1rem 8.2rem 1fr; gap: 0 8px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--po-rule); }
+.po-known .po-n { font-variant-numeric: tabular-nums; color: var(--po-hot); text-align: right; padding-right: 6px; }
+.po-known button { all: unset; cursor: pointer; font-weight: 650; color: var(--po-ink); }
+.po-known button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.po-known span { color: var(--po-soft); font-size: .9375rem; line-height: 1.45; }
+.po-how p + p { margin-top: 2px; }
+.po-by { margin-top: 14px !important; }
+@media (max-width: 640px) {
+  .po-board { padding-bottom: 7px; }
+  .po-board span { font-size: .6875rem; }
+  .po-tag b { font-size: .8125rem; }
+  .po-known li { grid-template-columns: 1.9rem 6.6rem 1fr; }
+  .po-say { min-height: 6.6em; }
+}
+@media (prefers-reduced-motion: reduce) { .po-tag { animation: none; } .po-desks { transition: none; } }
+}

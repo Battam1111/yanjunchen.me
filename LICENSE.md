@@ -11,7 +11,7 @@ comes from it.
 
 ## The code written for this site
 
-`assets/js/` (except `count.js`, and `scores.js` and `case.js` in `music/`), `_sass/site/`, `tools/` and the other files of
+`assets/js/` (except `count.js`, and `scores.js` and `case.js` in `music/`), `assets/po/po.js`, `_sass/site/`, `tools/` and the other files of
 `_plugins/` are under the
 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Read them, learn from
 them, change them, and use them for anything that is not commercial; schools and universities may use them too. Whoever
@@ -21,7 +21,7 @@ Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 
 ## The drawings, the characters, the films, the essays and the tunes
 
-`_posts/`, `_includes/figs/`, `assets/video/`, `assets/not-born-yet/` (its fonts aside), `assets/og/`,
+`_posts/`, `_includes/figs/`, `assets/video/`, `assets/not-born-yet/` (its fonts aside), the lists in `assets/po/`, `assets/og/`,
 `assets/img/og-card.png`, the tunes of the music box and its case (`scores.js` and `case.js` in `assets/js/music/`), and the
 characters that the code draws,
 wherever they appear: © 2026 Yanjun Chen, under
