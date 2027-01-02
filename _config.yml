@@ -16,9 +16,12 @@ name_ja: 陳彦筠
 # homepage's JSON-LD "sameAs" so search engines tie the Chinese platforms to this site.
 # The Wikidata item (created 2026-12-13) is here and not in _data/socials.yml as wikidata_id:
 # jekyll-socials would also draw an icon for that key in the contact row, and the item is for
-# search engines to tell this Yanjun Chen from the others, not for people to click.
+# search engines to tell this Yanjun Chen from the others, not for people to click. So are the ACL Anthology
+# and dblp, which both keep him apart from his namesakes (the Anthology by his ORCID, clean since 2027-01-02).
 same_as_extra:
   - https://www.wikidata.org/wiki/Q142544864
+  - https://aclanthology.org/people/yanjun-chen/
+  - https://dblp.org/pid/28/3921-1
   - https://www.xiaohongshu.com/user/profile/640ae5a5000000000f011e55
   - https://space.bilibili.com/8378592
   - https://www.zhihu.com/people/yanjunchen1111
@@ -52,7 +55,7 @@ languages: ["en", "zh", "ja"]
 default_lang: "en"
 # Written once at the root and never prefixed: the asset tree (css, js, images, PDFs, films) and the root
 # files that only make sense once.
-exclude_from_localization: ["assets", "CNAME", "robots.txt", "sitemap.xml", "feed.xml", "b7d3bf4ebb505c273f1876f024b317a2.txt"]
+exclude_from_localization: ["assets", "CNAME", "robots.txt", "sitemap.xml", "old-addresses.xml", "feed.xml", "b7d3bf4ebb505c273f1876f024b317a2.txt"]
 # Serial: polyglot's own advice when other plugins share the build.
 parallel_localization: false
 icon: favicon.svg   # the agent of the crayon line, the same mark as in the bar (al-folio prepends assets/img/ automatically)
