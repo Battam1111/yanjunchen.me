@@ -20,7 +20,7 @@
   {
    "n": "13",
    "name": "DPO",
-   "zh": "直接从一好一坏两条回答里学，省掉奖励模型",
+   "zh": "直接从一好一坏两条回答里学，省掉 reward model",
    "en": "Learns from a good and a bad answer directly, no reward model"
   },
   {
@@ -74,7 +74,7 @@
   {
    "n": "6",
    "name": "ORPO",
-   "zh": "一边做 SFT 一边拉开好坏，不用参考模型",
+   "zh": "一边做 SFT 一边拉开好坏，不用 reference model",
    "en": "Does SFT and preference in one go, no reference model"
   },
   {
@@ -86,7 +86,7 @@
   {
    "n": "6",
    "name": "SimPO",
-   "zh": "比每个 token 的平均对数概率，不用参考模型",
+   "zh": "比每个 token 的平均对数概率，不用 reference model",
    "en": "Compares average log probabilities, no reference model"
   },
   {
@@ -110,19 +110,19 @@
   {
    "n": "4",
    "name": "BNPO",
-   "zh": "损失除以本机这一批的有效 token 数",
+   "zh": "loss 除以本机这一批的有效 token 数",
    "en": "Divides the loss by the active tokens in the local batch"
   },
   {
    "n": "4",
    "name": "CPO",
-   "zh": "既学好回答，也学分好坏，不用参考模型",
+   "zh": "既学好回答，也学分好坏，不用 reference model",
    "en": "Imitates the good answer and tells it from the bad, no reference model"
   },
   {
    "n": "4",
    "name": "RPO",
-   "zh": "比好坏之外，再加一份模仿好回答的损失",
+   "zh": "比好坏之外，再加一份模仿好回答的 loss",
    "en": "Adds a loss for imitating the good answer"
   },
   {
@@ -176,7 +176,7 @@
  ],
  "plain": {
   "en": {
-   "lede": "Since 2024, at least 2,308 papers on arXiv have called their own method something-PO. Call a name and see who stands up.",
+   "lede": "PO is policy optimization, or preference optimization. Since 2024, at least 2,308 papers on arXiv have called their own method <span class=\"nw\">something-PO</span>. Call a name and see who stands up.",
    "h1": "One letter and PO: 2 seats left",
    "h2": "Two letters and PO: 386 seats left out of 676",
    "p3": "Credit assignment decides which step, and which token, earned the one score at the end. In early 2024, 4% of the new POs worked on it. In late 2026, 27% did, more than on any other step. Tuning preference pairs, the DPO way, went from 47% to 14%.",
@@ -194,7 +194,7 @@
    "by": "我是<a href=\"/\">陈彦筠</a>，研究长程 Agent 的 RL 环境。这一页是我数的，也是我画的。"
   },
   "ja": {
-   "lede": "2024 年以降、「〇〇PO」という名前で新しい手法を提案した論文は、arXiv だけで少なくとも 2,308 本。名前を呼んで、どの論文が立ち上がるか見てみましょう。",
+   "lede": "PO は policy optimization（方策最適化）または preference optimization（選好最適化）の略です。2024 年以降、<span class=\"nw\">「〇〇PO」</span>という名前で新しい手法を提案した論文は、arXiv だけで少なくとも 2,308 本。名前を呼んで、どの論文が立ち上がるか見てみましょう。",
    "h1": "英字 1 文字＋PO、残り 2 席",
    "h2": "英字 2 文字＋PO、676 席のうち残り 386 席",
    "p3": "モデルが最後に受け取る点数はひとつだけです。その点数にどれだけ貢献したかを、ステップごと、token ごとに見積もるのが credit assignment です。2024 年前半に発表された PO のうち、この問題に取り組んだのは 4% でした。2026 年後半にはその割合が 27% に上がり、最も多くの PO がこの問題に取り組むようになりました。一方、DPO のように選好ペアに手を加える PO の割合は、47% から 14% に下がりました。",
@@ -205,7 +205,7 @@
  },
  "en": {
   "title": "Is your PO taken?",
-  "lede": "Since 2024, at least {papers} papers on arXiv have called their own method something-PO. Call a name and see who stands up.",
+  "lede": "PO is policy optimization, or preference optimization. Since 2024, at least {papers} papers on arXiv have called their own method <span class=\"nw\">something-PO</span>. Call a name and see who stands up.",
   "field": "The letters before PO",
   "hint": "Type the letters before PO",
   "anyone": "call anyone",
@@ -307,7 +307,7 @@
  },
  "ja": {
   "title": "その PO、もう使われてる？",
-  "lede": "2024 年以降、「〇〇PO」という名前で新しい手法を提案した論文は、arXiv だけで少なくとも {papers} 本。名前を呼んで、どの論文が立ち上がるか見てみましょう。",
+  "lede": "PO は policy optimization（方策最適化）または preference optimization（選好最適化）の略です。2024 年以降、<span class=\"nw\">「〇〇PO」</span>という名前で新しい手法を提案した論文は、arXiv だけで少なくとも {papers} 本。名前を呼んで、どの論文が立ち上がるか見てみましょう。",
   "field": "PO の前の英字",
   "hint": "PO の前の英字を入力",
   "anyone": "誰かを呼ぶ",
